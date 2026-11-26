@@ -1864,9 +1864,16 @@
 - Logout by POST
 - Information about logged user
 - Last-Modified header for files
-- Several bug fixes
+- Mark number of rows as approximate for other engines than MyISAM
+- Support # comments in SQL command
+- Refresh the list of databases after CREATE SCHEMA and DROP SCHEMA
+- Fix maxlength of decimal and float inputs
+- Fix displaying added and dropped columns after submitting the table form
+- Fix parsing types of routine parameters, offer collations for them
+- Uncheck auto_increment in added row in IE
 ### Internal
 - Separate stylesheet
+- Own session name
 
 ## phpMinAdmin 1.5.0 (released 2008-01-09)
 - Mass delete
