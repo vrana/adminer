@@ -158,7 +158,7 @@ if (isset($_GET["mongo"])) {
 
 		function get_databases(bool $flush): array {
 			$return = array();
-			foreach (connection()->executeCommand(array('listDatabases' => 1)) as $dbs) {
+			foreach (connection()->executeDbCommand("admin", array('listDatabases' => 1)) as $dbs) { // other databases refuse this command
 				foreach ($dbs->databases as $db) {
 					$return[] = $db->name;
 				}
