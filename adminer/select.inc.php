@@ -224,14 +224,15 @@ if ($_POST && !$error) {
 				driver()->begin();
 				$rows = array();
 				foreach ($csv as $key => $values) {
-					if (!$key && !array_diff($values, $cols)) { //! doesn't work with column names containing ",\n
-						// first row corresponds to column names - use it for table structure
+					if (!$key && (driver()->primary != "" || !array_diff($values, $cols))) { //! doesn't work with column names containing ",\n
+						// first row corresponds to column names - use it for table structure; the drivers without a schema don't know all columns and their order
 						$cols = $values;
 						$affected--;
 					} else {
 						$set = array();
 						foreach ($values as $i => $col) {
-							$set[idf_escape($cols[$i])] = ($col == "" && $fields[$cols[$i]]["null"] ? "NULL" : q(csv_value($col)));
+							$field = idx($fields, $cols[$i], array("null" => true)); // unknown in the drivers without a schema
+							$set[idf_escape($cols[$i])] = ($col == "" && $field["null"] ? "NULL" : q(csv_value($col)));
 						}
 						$rows[] = $set;
 					}
