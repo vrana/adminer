@@ -308,6 +308,12 @@ if (isset($_GET["mongo"])) {
 					"descs" => $descs,
 				);
 			}
+			if (!$return) {
+				// views have no indexes, without this the documents would be identified by all fields but their types are not known
+				foreach (connection()->executeCommand(array('listCollections' => 1, 'filter' => array('name' => $table, 'type' => 'view'))) as $view) {
+					$return["_id_"] = array("type" => "PRIMARY", "columns" => array("_id"), "lengths" => array(), "descs" => array(null));
+				}
+			}
 			return $return;
 		}
 
