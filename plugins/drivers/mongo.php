@@ -104,7 +104,7 @@ if (isset($_GET["mongo"])) {
 						if (is_a($val, 'MongoDB\BSON\Binary')) {
 							$this->types[$key] = 'blob'; // 'binary' is not recognized by is_blob()
 						}
-						$row[$key] = format_value($val);
+						$row[$key] = ($key === '_id' ? format_id($val) : format_value($val));
 					}
 					$this->rows[] = $row;
 					foreach ($row as $key => $val) {
@@ -161,6 +161,35 @@ if (isset($_GET["mongo"])) {
 				(is_object($val) || is_array($val) ? json_encode($val, JSON_UNESCAPED_UNICODE | 1024) : // 1024 - JSON_PRESERVE_ZERO_FRACTION available since PHP 5.6.6
 				$val))))) // MongoMinKey, MongoMaxKey
 			;
+		}
+
+		/** Get the displayed _id, every value is displayed differently because it identifies the document
+		* @param mixed $val
+		*/
+		function format_id($val): string {
+			if (is_a($val, 'MongoDB\BSON\ObjectID')) {
+				return format_value($val);
+			}
+			if (is_string($val)) {
+				json_decode($val);
+				if (json_last_error() && !preg_match('~^MongoDB\\\\BSON\\\\ObjectID\(~', $val)) {
+					return $val;
+				}
+				// a string which looks like another type is quoted
+			}
+			return json_encode($val, JSON_UNESCAPED_UNICODE | 1024); // 1024 - JSON_PRESERVE_ZERO_FRACTION
+		}
+
+		/** Get _id from the displayed value, inverse function to format_id()
+		* @return mixed
+		* @throws \Exception
+		*/
+		function decode_id(string $val) {
+			if (preg_match('~^MongoDB\\\\BSON\\\\ObjectID\("([0-9a-f]{24})"\)$~i', $val, $match)) {
+				return new \MongoDB\BSON\ObjectID($match[1]);
+			}
+			json_decode($val);
+			return (json_last_error() ? $val : decode_json($val));
 		}
 
 		/** Convert the edited value to the type of the original one, inverse function to format_value()
@@ -391,10 +420,13 @@ if (isset($_GET["mongo"])) {
 			if (!is_string($val)) {
 				return null;
 			}
-			if ($col == "_id" && preg_match('~^MongoDB\\\\BSON\\\\ObjectID\("([0-9a-f]{24})"\)$~i', $val, $match)) {
-				$val = new \MongoDB\BSON\ObjectID($match[1]);
-			}
-			if (preg_match('~^\(f\)(.+)~', $op, $match)) {
+			if ($col == "_id" && preg_match('~^[!<=>]+$~', $op)) {
+				try {
+					$val = decode_id($val);
+				} catch (\Exception $e) { // e.g. {"$oid": ""}
+					return null;
+				}
+			} elseif (preg_match('~^\(f\)(.+)~', $op, $match)) {
 				$val = (float) $val;
 				$op = $match[1];
 			} elseif (preg_match('~^\(date\)(.+)~', $op, $match)) {
@@ -584,6 +616,13 @@ if (isset($_GET["mongo"])) {
 			}
 			if ($set['_id'] == '') {
 				unset($set['_id']);
+			} elseif (is_string($set['_id'])) {
+				try {
+					$set['_id'] = decode_id($set['_id']);
+				} catch (\Exception $e) {
+					$this->conn->error = $e->getMessage();
+					return false;
+				}
 			}
 			$bulk->insert($set);
 			return $this->conn->executeBulkWrite("$db.$table", $bulk, 'getInsertedCount');
