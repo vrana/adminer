@@ -6,6 +6,7 @@
 - PostgreSQL: Don't cast uuid and network columns to text in searching by =, <, IN, … (bug #1394, regression from 6.0.1)
 - PostgreSQL: Skip columns which can't be compared with the value in searching all columns, e.g. integer with 1.5
 - MongoDB: Fix errors and data corruption
+- MongoDB, Elasticsearch: Hide Clone in select, it always failed
 - MongoDB, Elasticsearch: Preserve empty objects in the json function, {} was saved as []
 - MongoDB, SimpleDB: Use the first row of imported CSV as field names, it could be imported as a document
 - Editor: Allow unchecking boolean fields (bug #1391, regression from 5.4.2)
