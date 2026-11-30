@@ -3,6 +3,8 @@
 - MySQL: Allow setting SRID of columns and don't drop it in Alter table
 - MySQL, MariaDB: Display and edit SRID of geometries, e.g. SRID=4326;POINT(1 2)
 - PostgreSQL: Export partitions as PARTITION OF and their rows only once (bug #1389)
+- PostgreSQL: Don't cast uuid and network columns to text in searching by =, <, IN, … (bug #1394, regression from 6.0.1)
+- PostgreSQL: Skip columns which can't be compared with the value in searching all columns, e.g. integer with 1.5
 - Editor: Allow unchecking boolean fields (bug #1391, regression from 5.4.2)
 
 ## Adminer 6.3.1 (released 2026-11-20)

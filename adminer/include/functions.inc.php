@@ -125,6 +125,20 @@ function is_searchable(array $field, array $val): bool {
 	if (preg_match("~$binary~", $type)) {
 		return false; // the value is displayed encoded or it can't be compared with a string at all
 	}
+	if (JUSH == "pgsql" && !preg_match('~' . text_type() . '~', $type)) {
+		$null = "CAST(NULL AS $type)";
+		if (driver()->convertSearch($null, $val, $field) == $null) { // a column converted to text can be compared with anything
+			if ($val["op"] == "SQL") {
+				return false; // don't try the condition, it could have side effects
+			}
+			static $searchable = array();
+			$query = "SELECT " . adminer()->selectSearchCondition($null, $val["op"] ?: "IN", $search); // Editor sends no operator for IN
+			if (!isset($searchable[$query])) {
+				$searchable[$query] = !!connection()->query($query); // comparing with an invalid value fails even for NULL
+			}
+			return $searchable[$query];
+		}
+	}
 	if (preg_match(number_type(), $type)) {
 		$number = '-?\d+(\.\d+)?';
 		$more = '';

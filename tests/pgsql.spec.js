@@ -314,13 +314,22 @@ test('Search in tables', async () => {
 
 test('Search in tables with special types', async () => {
 	const sql = "CREATE TYPE mood AS ENUM ('abc3', 'x');"
-		+ ' CREATE TABLE types (id int PRIMARY KEY, b bytea, o boolean, tm time, r int4range, u uuid, e mood, a text[], t text);'
-		+ " INSERT INTO types VALUES (1, 'abc3', true, '12:34:56', '[1,3)', '00000000-0000-0000-0000-000000000003', 'abc3', '{abc3,x}', 'abc3')";
+		+ ' CREATE TABLE types (id int PRIMARY KEY, b bytea, o boolean, tm time, r int4range, u uuid, i inet, e mood, a text[], t text);'
+		+ " INSERT INTO types VALUES (1, 'abc3', true, '12:34:56', '[1,3)', '00000000-0000-0000-0000-000000000003', '10.0.0.1', 'abc3', '{abc3,x}', 'abc3')";
 	await goto(page, '/adminer/?pgsql=&username=ODBC&db=adminer_test&ns=public&sql=' + encodeURIComponent(sql));
 	await button(page, 'Execute').click();
 	await expect(page.locator('body')).toContainText('Query executed OK');
 	await goto(page, '/adminer/?pgsql=&username=ODBC&db=adminer_test&ns=public');
-	for (const [op, query] of [['LIKE %%', 'abc'], ['LIKE %%', '3'], ['=', 'abc3'], ['~', 'abc'], ['ILIKE %%', 'ABC'], ['BETWEEN', 'abc AND abd']]) {
+	for (const [op, query] of [
+		['LIKE %%', 'abc'],
+		['LIKE %%', '3'],
+		['~', 'abc'],
+		['ILIKE %%', 'ABC'],
+		['BETWEEN', 'abc AND abd'],
+		['=', 'abc3'],
+		['=', '00000000-0000-0000-0000-000000000003'],
+		['=', '10.0.0.1'],
+	]) {
 		await page.locator('[name="op"]').selectOption(op);
 		await page.locator('[name="query"]').fill(query);
 		await page.locator('[name="search"]').click();
@@ -329,7 +338,7 @@ test('Search in tables with special types', async () => {
 		await expect(page.locator("li a[href*='select=types&where']")).toBeVisible(); // the list of the tables holding the value
 	}
 	// whether these values are found depends on the types of the driver, only the missing error is checked
-	for (const query of ['2020-01-03', '12:34:56', 'ěščř']) {
+	for (const query of ['2020-01-03', '2020-99-99', '12:34:56', '1.5', '99999999999', 'ěščř']) {
 		await page.locator('[name="query"]').fill(query);
 		await page.locator('[name="search"]').click();
 		await page.waitForLoadState();

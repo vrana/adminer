@@ -482,11 +482,11 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 							$text_type = preg_match('~' . text_type() . '~', $field["type"]);
 							// the searched value is compared with the value displayed in select, so it is not passed through unconvert_field()
 							$value = q(!$op && $text_type && preg_match('~^[^%]+$~', $val) ? "%$val%" : $val);
-							$conds[] = driver()->convertSearch($name, $where, $field) . ($value == "NULL" ? " IS" . ($op == ">=" ? " NOT" : "") . " $value"
-								: (in_array($op, adminer()->operators($tableStatus)) || $op == "=" ? " $op $value"
-								: ($text_type ? " LIKE $value"
-								: " IN (" . ($value[0] == "'" ? str_replace(",", "', '", $value) : $value) . ")"
-							)));
+							$column = driver()->convertSearch($name, $where, $field);
+							$conds[] = ($value == "NULL" ? "$column IS" . ($op == ">=" ? " NOT" : "") . " $value"
+								: ($text_type && !in_array($op, adminer()->operators($tableStatus)) && $op != "=" ? "$column LIKE $value"
+								: adminer()->selectSearchCondition($column, $op, $val)
+							));
 							if ($key < 0 && $val == "0") {
 								$conds[] = "$name IS NULL";
 							}
@@ -497,6 +497,14 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 			}
 		}
 		return $return;
+	}
+
+	function selectSearchCondition(string $column, string $op, string $val): string {
+		$value = q($val);
+		return "$column " . (in_array($op, adminer()->operators()) || $op == "="
+			? "$op $value"
+			: "IN (" . ($value[0] == "'" ? str_replace(",", "', '", $value) : $value) . ")"
+		);
 	}
 
 	function selectOrderProcess(array $fields, array $indexes): array {

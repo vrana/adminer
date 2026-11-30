@@ -409,11 +409,11 @@ if (isset($_GET["pgsql"])) {
 		}
 
 		function convertSearch(string $idf, array $val, array $field): string {
-			// comparing the text representation never fails, use the column as is only where the text would be compared differently
+			// comparing the text representation never fails but it can't use an index and the text can differ from the displayed value, e.g. 10.0.0.1/32 in inet
 			$pattern = preg_match('(LIKE|^!?~)', $val["op"]); // the parentheses are the delimiters because ~ is an operator
 			// the types are listed instead of matching substrings because a user type can be named e.g. enum and it supports no operator
 			$native = preg_match('~^(character( varying)?|text|citext|bpchar|name)$~', $field["type"])
-				|| (!$pattern && preg_match('~' . number_type() . '|^(date|time|timetz|timestamp|timestamptz|boolean)$~', $field["type"]));
+				|| (!$pattern && preg_match('~' . number_type() . '|^(date|time|timetz|timestamp|timestamptz|boolean|uuid|inet|cidr|macaddr8?)$~', $field["type"]));
 			return ($native && !preg_match('~\[]$~', $field["full_type"]) // an array has the type of its elements
 				? $idf
 				: "CAST($idf AS text)"
