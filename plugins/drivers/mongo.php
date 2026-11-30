@@ -284,7 +284,12 @@ if (isset($_GET["mongo"])) {
 		}
 
 		function drop_databases(array $databases): bool {
-			return false;
+			foreach ($databases as $db) {
+				if (!connection()->executeDbCommand($db, array('dropDatabase' => 1))) {
+					return false;
+				}
+			}
+			return true;
 		}
 
 		function indexes(string $table, ?Db $connection2 = null): array {
