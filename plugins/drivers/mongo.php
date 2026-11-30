@@ -66,6 +66,22 @@ if (isset($_GET["mongo"])) {
 				}
 			}
 
+			/** Find documents
+			* @param mixed[] $where
+			* @param mixed[] $options
+			* @return \MongoDB\Driver\Cursor
+			* @throws \Exception
+			*/
+			function find(string $table, array $where, array $options) {
+				if ($table == "") {
+					throw new \InvalidArgumentException("Invalid collection name."); // libmongoc would abort the whole PHP process
+				}
+				$namespace = "$this->_db_name.$table";
+				return adminer()->executeQuery("$namespace.find(" . json_encode($where) . ", " . json_encode($options) . ")", function () use ($namespace, $where, $options) {
+					return $this->_link->executeQuery($namespace, new \MongoDB\Driver\Query($where, $options));
+				});
+			}
+
 			function executeBulkWrite(string $namespace, \MongoDB\Driver\BulkWrite $bulk, string $counter): bool {
 				try {
 					$results = adminer()->executeQuery("$namespace.bulkWrite(" . $bulk->count() . " operations)", function () use ($namespace, $bulk) {
@@ -510,10 +526,7 @@ if (isset($_GET["mongo"])) {
 				$options['skip'] = $page * $limit;
 			}
 			try {
-				$namespace = $this->conn->_db_name . ".$table";
-				return new Result(adminer()->executeQuery("$namespace.find(" . json_encode($where) . ", " . json_encode($options) . ")", function () use ($namespace, $where, $options) {
-					return $this->conn->_link->executeQuery($namespace, new \MongoDB\Driver\Query($where, $options));
-				}));
+				return new Result($this->conn->find($table, $where, $options));
 			} catch (\Exception $e) {
 				$this->conn->error = $e->getMessage();
 				return false;
@@ -521,7 +534,6 @@ if (isset($_GET["mongo"])) {
 		}
 
 		function update(string $table, array $set, string $queryWhere, int $limit = 0, string $separator = "\n") {
-			$namespace = $this->conn->_db_name . ".$table";
 			$where = sql_query_where_parser($queryWhere);
 			if ($where === null) { // ignoring a part of the condition would modify other documents
 				$this->conn->error = "Unsupported condition: $queryWhere";
@@ -533,10 +545,7 @@ if (isset($_GET["mongo"])) {
 			}
 			$affected = 0;
 			try {
-				$options = array('limit' => $limit);
-				$documents = adminer()->executeQuery("$namespace.find(" . json_encode($where) . ", " . json_encode($options) . ")", function () use ($namespace, $where, $options) {
-					return $this->conn->_link->executeQuery($namespace, new \MongoDB\Driver\Query($where, $options));
-				});
+				$documents = $this->conn->find($table, $where, array('limit' => $limit));
 				$documents->setTypeMap(array('root' => 'array'));
 				foreach ($documents as $document) {
 					// the form sends all fields as strings, save only the changed ones and preserve their types
@@ -550,7 +559,7 @@ if (isset($_GET["mongo"])) {
 				$this->conn->error = $e->getMessage();
 				return false;
 			}
-			$return = (!count($bulk) || $this->conn->executeBulkWrite($namespace, $bulk, 'getMatchedCount'));
+			$return = (!count($bulk) || $this->conn->executeBulkWrite($this->conn->_db_name . ".$table", $bulk, 'getMatchedCount'));
 			$this->conn->affected_rows = $affected; // including the unchanged documents, insertUpdate() inserts the row if nothing was affected
 			return $return;
 		}
