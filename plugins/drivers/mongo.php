@@ -329,6 +329,9 @@ if (isset($_GET["mongo"])) {
 		* @return mixed[]|null null if the condition is not understood
 		*/
 		function sql_query_where_parser(string $queryWhere): ?array {
+			if ($queryWhere == "") { // whole result without a search; WHERE without a condition is refused
+				return array();
+			}
 			$queryWhere = preg_replace('~^\s*WHERE\s+~', "", $queryWhere);
 			$offset = 0;
 			$return = where_parse($queryWhere, $offset);
