@@ -292,8 +292,8 @@ if (isset($_GET["mongo"])) {
 
 		function found_rows(array $table_status, array $where) {
 			$where = where_to_query($where);
-			$toArray = connection()->executeCommand(array('count' => $table_status['Name'], 'query' => $where))->toArray();
-			return $toArray[0]->n;
+			$result = ($where !== null ? connection()->executeCommand(array('count' => $table_status['Name'], 'query' => (object) $where)) : null);
+			return ($result ? $result->toArray()[0]->n : null);
 		}
 
 		/** Convert the condition created by where() and selectSearchProcess() to a filter
@@ -355,22 +355,33 @@ if (isset($_GET["mongo"])) {
 			return (json_last_error() ? null : $return);
 		}
 
-		/** @param list<string> $where conditions joined by AND, a condition which is not understood is ignored */
-		function where_to_query(array $where = array()): array {
-			$data = array();
+		/** Convert conditions joined by AND to a filter
+		* @param list<string> $where
+		* @return mixed[]|null null if a condition is not understood
+		*/
+		function where_to_query(array $where): ?array {
+			$return = array();
 			foreach ($where as $expression) {
-				$condition = where_condition($expression);
-				if ($condition !== null) {
-					$data['$and'][] = $condition;
+				$condition = sql_query_where_parser($expression);
+				if ($condition === null) { // ignoring it would return other documents
+					connection()->error = "Unsupported condition: $expression";
+					return null;
 				}
+				$return['$and'][] = $condition;
 			}
-			return $data;
+			return $return;
 		}
 
 		/** Convert one condition "column operator value" to a filter
 		* @return mixed[]|null null if the condition is not understood
 		*/
 		function where_condition(string $expression): ?array {
+			if ($expression == "1 = 0") { // created by selectSearchProcess()
+				return array('_id' => array('$in' => array()));
+			}
+			if (preg_match('~^(.+) IS NULL$~s', $expression, $match)) { // created by where(), matches also documents without the field
+				return array($match[1] => null);
+			}
 			$operators = implode("|", array_map('preg_quote', adminer()->operators()));
 			if (!preg_match("~^(.+?) ($operators) (\"(?:[^\"\\\\]|\\\\.)*+\")\$~s", $expression, $match)) {
 				return null;
@@ -447,6 +458,9 @@ if (isset($_GET["mongo"])) {
 				$select['_id'] = 0;
 			}
 			$where = where_to_query($where);
+			if ($where === null) {
+				return false;
+			}
 			$sort = array();
 			foreach ($order as $val) {
 				$val = preg_replace('~ DESC$~', '', $val, 1, $count);
