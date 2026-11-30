@@ -1,4 +1,6 @@
 ## Adminer dev
+- MySQL: Don't store NULL in inserted and imported geometries (bug #1393, regression from 4.8.2)
+- MySQL, MariaDB: Display and edit SRID of geometries, e.g. SRID=4326;POINT(1 2)
 - PostgreSQL: Export partitions as PARTITION OF and their rows only once (bug #1389)
 - Editor: Allow unchecking boolean fields (bug #1391, regression from 5.4.2)
 

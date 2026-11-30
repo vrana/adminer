@@ -342,7 +342,7 @@ if (!defined('Adminer\DRIVER')) {
 			return (preg_match("~binary~", $field["type"]) ? "<code class='jush-sql'>UNHEX</code>"
 				: ($field["type"] == "bit" ? doc_link(array('sql' => 'bit-value-literals.html'), "<code>b''</code>")
 				: ($field["type"] == "vector" ? "<code class='jush-sql'>" . ($this->conn->flavor == 'maria' ? "VEC_FromText" : "STRING_TO_VECTOR") . "</code>"
-				: (preg_match("~geom|point|linestring|polygon~", $field["type"]) ? "<code class='jush-sql'>GeomFromText</code>"
+				: (preg_match("~geom|point|linestring|polygon~", $field["type"]) ? "<code class='jush-sql' title='SRID=4326;POINT(1 2)'>" . (min_version(8) ? "ST_" : "") . "GeomFromText</code>"
 				: ""))));
 		}
 
@@ -401,7 +401,9 @@ if (!defined('Adminer\DRIVER')) {
 				return ($this->conn->flavor == 'maria' ? "VEC_ToText" : "VECTOR_TO_STRING") . "($idf)";
 			}
 			if (preg_match("~geom|point|linestring|polygon~", $field["type"])) {
-				return (min_version(8) ? "ST_" : "") . "AsWKT($idf)";
+				$prefix = (min_version(8) ? "ST_" : "");
+				$srid = $prefix . "SRID($idf)";
+				return "CONCAT(IF($srid, CONCAT('SRID=', $srid, ';'), ''), $prefix" . "AsWKT($idf))"; // EWKT, WKT doesn't contain SRID
 			}
 			return "";
 		}
@@ -738,6 +740,7 @@ if (!defined('Adminer\DRIVER')) {
 				"comment" => $row["COLUMN_COMMENT"],
 				"primary" => ($row["COLUMN_KEY"] == "PRI"),
 				"generated" => ($generated[1] == "PERSISTENT" ? "STORED" : $generated[1]),
+				"srid" => $row["SRS_ID"], // MySQL 8
 			);
 		}
 		return $return;
@@ -1327,8 +1330,12 @@ WHERE ROUTINE_SCHEMA = DATABASE() AND ROUTINE_TYPE = '$type' AND ROUTINE_NAME = 
 			$return = (connection()->flavor == 'maria' ? "VEC_FromText" : "STRING_TO_VECTOR") . "($return)";
 		}
 		if (preg_match("~geom|point|linestring|polygon~", $field["type"])) {
-			$prefix = (min_version(8) ? "ST_" : "");
-			$return = $prefix . "GeomFromText($return, $prefix" . "SRID(" . idf_escape($field["field"]) . "))";
+			$srid = +$field["srid"]; // the stored value can't be used because the column is empty in INSERT
+			if (preg_match("~^'SRID=(\\d+);(.*)~is", $return, $match)) {
+				$srid = $match[1];
+				$return = "'$match[2]";
+			}
+			$return = (min_version(8) ? "ST_" : "") . "GeomFromText($return, $srid)";
 		}
 		return $return;
 	}
