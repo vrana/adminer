@@ -391,15 +391,17 @@ if (isset($_GET["mongo"])) {
 			if (!is_string($val)) {
 				return null;
 			}
-			if ($col == "_id" && preg_match('~^(MongoDB\\\\BSON\\\\ObjectID)\("(.+)"\)$~', $val, $match)) {
-				list(, $class, $val) = $match;
-				$val = new $class($val);
+			if ($col == "_id" && preg_match('~^MongoDB\\\\BSON\\\\ObjectID\("([0-9a-f]{24})"\)$~i', $val, $match)) {
+				$val = new \MongoDB\BSON\ObjectID($match[1]);
 			}
 			if (preg_match('~^\(f\)(.+)~', $op, $match)) {
 				$val = (float) $val;
 				$op = $match[1];
 			} elseif (preg_match('~^\(date\)(.+)~', $op, $match)) {
-				$dateTime = new \DateTime($val);
+				$dateTime = date_create($val, new \DateTimeZone('UTC')); // format_value() displays UTC
+				if (!$dateTime) {
+					return null;
+				}
 				$val = new \MongoDB\BSON\UTCDatetime($dateTime->getTimestamp() * 1000);
 				$op = $match[1];
 			}
