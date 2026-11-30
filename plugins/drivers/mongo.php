@@ -527,7 +527,6 @@ if (isset($_GET["mongo"])) {
 			}
 			$options = array('projection' => $select, 'sort' => $sort);
 			if ($limit) { // 0 - all rows, used by export
-				$limit = min(200, $limit);
 				$options['limit'] = $limit;
 				$options['skip'] = $page * $limit;
 			}
