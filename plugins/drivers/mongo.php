@@ -104,14 +104,7 @@ if (isset($_GET["mongo"])) {
 						if (is_a($val, 'MongoDB\BSON\Binary')) {
 							$this->types[$key] = 'blob'; // 'binary' is not recognized by is_blob()
 						}
-						$row[$key] =
-							(is_a($val, 'MongoDB\BSON\ObjectID') ? 'MongoDB\BSON\ObjectID("' . "$val\")" :
-							(is_a($val, 'MongoDB\BSON\UTCDatetime') ? $val->toDateTime()->format('Y-m-d H:i:s') :
-							(is_a($val, 'MongoDB\BSON\Binary') ? $val->getData() : //! allow downloading
-							(is_a($val, 'MongoDB\BSON\Regex') ? "$val" :
-							(is_object($val) || is_array($val) ? json_encode($val, JSON_UNESCAPED_UNICODE) :
-							$val))))) // MongoMinKey, MongoMaxKey
-						;
+						$row[$key] = format_value($val);
 					}
 					$this->rows[] = $row;
 					foreach ($row as $key => $val) {
@@ -155,6 +148,73 @@ if (isset($_GET["mongo"])) {
 		}
 
 
+
+		/** Get the displayed value
+		* @param mixed $val
+		* @return mixed scalar or null
+		*/
+		function format_value($val) {
+			return (is_a($val, 'MongoDB\BSON\ObjectID') ? 'MongoDB\BSON\ObjectID("' . "$val\")" :
+				(is_a($val, 'MongoDB\BSON\UTCDatetime') ? $val->toDateTime()->format('Y-m-d H:i:s') :
+				(is_a($val, 'MongoDB\BSON\Binary') ? $val->getData() : //! allow downloading
+				(is_a($val, 'MongoDB\BSON\Regex') ? "$val" :
+				(is_object($val) || is_array($val) ? json_encode($val, JSON_UNESCAPED_UNICODE | 1024) : // 1024 - JSON_PRESERVE_ZERO_FRACTION available since PHP 5.6.6
+				$val))))) // MongoMinKey, MongoMaxKey
+			;
+		}
+
+		/** Convert the edited value to the type of the original one, inverse function to format_value()
+		* @param mixed $original
+		* @return mixed
+		*/
+		function convert_value(string $value, $original) {
+			if (is_int($original) && $value === (string) (int) $value) {
+				return (int) $value;
+			}
+			if ((is_int($original) || is_float($original)) && is_numeric($value)) {
+				return (float) $value;
+			}
+			if (is_bool($original) && preg_match('~^(0|1|false|true)$~', $value)) {
+				return ($value == "1" || $value == "true");
+			}
+			if (!is_object($original) && !is_array($original)) {
+				return $value;
+			}
+			if (is_a($original, 'MongoDB\BSON\Binary')) {
+				return new \MongoDB\BSON\Binary($value, $original->getType());
+			}
+			if (is_a($original, 'MongoDB\BSON\ObjectID') && preg_match('~^MongoDB\\\\BSON\\\\ObjectID\("([0-9a-f]{24})"\)$~i', $value, $match)) {
+				return new \MongoDB\BSON\ObjectID($match[1]);
+			}
+			if (is_a($original, 'MongoDB\BSON\UTCDatetime') && preg_match('~^\d+-\d+-\d+~', $value)) {
+				$dateTime = new \DateTime($value, new \DateTimeZone('UTC'));
+				return new \MongoDB\BSON\UTCDatetime($dateTime->getTimestamp() * 1000);
+			}
+			if (is_a($original, 'MongoDB\BSON\Regex') && preg_match('~^/(.*)/(\w*)$~s', $value, $match)) {
+				return new \MongoDB\BSON\Regex($match[1], $match[2]);
+			}
+			if (is_a($original, 'MongoDB\BSON\Decimal128') && is_numeric($value)) {
+				return new \MongoDB\BSON\Decimal128($value);
+			}
+			return decode_json($value);
+		}
+
+		/** Decode Extended JSON, e.g. {"$date": {"$numberLong": "0"}}
+		* @return mixed
+		* @throws \InvalidArgumentException
+		*/
+		function decode_json(string $json) {
+			json_decode($json);
+			if (json_last_error()) {
+				throw new \InvalidArgumentException("Invalid value: $json");
+			}
+			$json = "{\"value\": $json}"; // only objects can be decoded
+			$return = (class_exists('MongoDB\BSON\Document') // the functions were removed in MongoDB extension 2.0
+				? \MongoDB\BSON\Document::fromJSON($json)->toPHP()
+				: \MongoDB\BSON\toPHP(\MongoDB\BSON\fromJSON($json))
+			);
+			return $return->value;
+		}
 
 		function get_databases(bool $flush): array {
 			$return = array();
@@ -410,7 +470,7 @@ if (isset($_GET["mongo"])) {
 		}
 
 		function update(string $table, array $set, string $queryWhere, int $limit = 0, string $separator = "\n") {
-			$db = $this->conn->_db_name;
+			$namespace = $this->conn->_db_name . ".$table";
 			$where = sql_query_where_parser($queryWhere);
 			if ($where === null) { // ignoring a part of the condition would modify other documents
 				$this->conn->error = "Unsupported condition: $queryWhere";
@@ -420,22 +480,67 @@ if (isset($_GET["mongo"])) {
 			if (isset($set['_id'])) {
 				unset($set['_id']);
 			}
-			$removeFields = array();
+			$affected = 0;
+			try {
+				$options = array('limit' => $limit);
+				$documents = adminer()->executeQuery("$namespace.find(" . json_encode($where) . ", " . json_encode($options) . ")", function () use ($namespace, $where, $options) {
+					return $this->conn->_link->executeQuery($namespace, new \MongoDB\Driver\Query($where, $options));
+				});
+				$documents->setTypeMap(array('root' => 'array'));
+				foreach ($documents as $document) {
+					// the form sends all fields as strings, save only the changed ones and preserve their types
+					$update = $this->getChanges($document, $set);
+					if ($update) {
+						$bulk->update(array('_id' => $document['_id']), $update);
+					}
+					$affected++;
+				}
+			} catch (\Exception $e) {
+				$this->conn->error = $e->getMessage();
+				return false;
+			}
+			$return = (!count($bulk) || $this->conn->executeBulkWrite($namespace, $bulk, 'getMatchedCount'));
+			$this->conn->affected_rows = $affected; // including the unchanged documents, insertUpdate() inserts the row if nothing was affected
+			return $return;
+		}
+
+		/** Get update operators
+		* @param mixed[] $document
+		* @param mixed[] $set
+		* @return mixed[]
+		*/
+		private function getChanges(array $document, array $set): array {
+			$return = array();
 			foreach ($set as $key => $value) {
 				$value = unquote($value);
+				$original = idx($document, $key);
+				$operator = '$set';
 				if ($value === null) { // NULL and other expressions
-					$removeFields[$key] = 1;
-					unset($set[$key]);
-				} else {
-					$set[$key] = $value;
+					if ($original === null) {
+						continue;
+					}
+					$operator = '$unset';
+					$value = 1;
+				} elseif (is_string($value) && $original !== null) {
+					$text = format_value($original);
+					$text = (string) (is_bool($text) ? +$text : $text);
+					if (!is_utf8($text)) { // binary data can't be displayed in the form so it sends an empty string
+						continue;
+					}
+					if (strpos($text, "\r") === false) {
+						$value = str_replace("\r\n", "\n", $value); // browsers send \r\n
+					}
+					if ($value === $text) {
+						continue;
+					}
+					$value = convert_value($value, $original);
 				}
+				if (preg_match('~^\$|\.~', $key)) { // would be treated as an operator or a path to a nested field
+					throw new \InvalidArgumentException("Unsupported field name: $key");
+				}
+				$return[$operator][$key] = $value;
 			}
-			$update = array('$set' => $set);
-			if (count($removeFields)) {
-				$update['$unset'] = $removeFields;
-			}
-			$bulk->update($where, $update, array('multi' => !$limit));
-			return $this->conn->executeBulkWrite("$db.$table", $bulk, 'getMatchedCount'); // insertUpdate() inserts the row if nothing was affected
+			return $return;
 		}
 
 		function delete(string $table, string $queryWhere, int $limit = 0) {
