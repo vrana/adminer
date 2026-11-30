@@ -118,8 +118,8 @@ if (isset($_GET["mongo"])) {
 
 			function fetch_assoc() {
 				$row = current($this->rows);
-				if (!$row) {
-					return $row;
+				if ($row === false) { // the row is empty if the document has none of the selected fields
+					return false;
 				}
 				$return = array();
 				foreach ($this->rows[0] as $key => $val) {
