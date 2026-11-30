@@ -84,6 +84,12 @@ function text_type(): string {
 	return 'char|text' . (JUSH == "sql" ? '|enum|set' : '');
 }
 
+/** Get regular expression to match MySQL geometry types */
+function geometry_type(): string {
+	// anchored to not match a foreign key to e.g. table points; MySQL 8 reports geometrycollection as geomcollection
+	return '^(geom|(multi)?(point|linestring|polygon))[a-z]*$';
+}
+
 /** Check whether the type is a user type, e.g. an enum in PostgreSQL */
 function is_user_type(string $type): bool {
 	return in_array($type, idx(driver()->structuredTypes(), lang('User types'), array()));

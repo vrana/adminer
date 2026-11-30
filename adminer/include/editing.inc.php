@@ -227,8 +227,8 @@ function edit_type(string $key, array $field, array $collations, array $foreign_
 	);
 	echo ($foreign_keys
 		? "<select name='" . h($key) . "[on_delete]'" . option_types($type, '`') . "><option value=''>(" . lang('ON DELETE') . ")"
-			. optionlist(explode("|", driver()->onActions), $field["on_delete"]) . "</select> "
-		: " " // space for IE
+			. optionlist(explode("|", driver()->onActions), $field["on_delete"]) . "</select>"
+		: ""
 	);
 }
 
@@ -306,7 +306,7 @@ function process_type(array $field, string $collate = "COLLATE"): string {
 /** Create SQL string from field
 * @param Field $field basic field information
 * @param Field $type_field information about field type
-* @return list<string> ["field", "type", "NULL", "DEFAULT", "ON UPDATE", "COMMENT", "AUTO_INCREMENT"]
+* @return list<string> ["field", "type", "NULL", "DEFAULT", "ON UPDATE" or "SRID", "COMMENT", "AUTO_INCREMENT"]
 */
 function process_field(array $field, array $type_field): array {
 	return array(
@@ -315,7 +315,9 @@ function process_field(array $field, array $type_field): array {
 		($field["null"] ? " NULL" : " NOT NULL"), // NULL for timestamp
 		default_value($field),
 		// MySQL requires the same precision as the column
-		(preg_match('~timestamp|datetime~', $field["type"]) && $field["on_update"] ? " ON UPDATE $field[on_update]" . process_length($field["length"]) : ""),
+		(preg_match('~timestamp|datetime~', $field["type"]) && $field["on_update"] ? " ON UPDATE $field[on_update]" . process_length($field["length"])
+			: (preg_match('~' . geometry_type() . '~', $field["type"]) && $field["srid"] != "" ? " SRID " . number($field["srid"])
+			: "")),
 		(support("comment") && $field["comment"] != "" ? " COMMENT " . q($field["comment"]) : ""),
 		($field["auto_increment"] ? auto_increment() : null),
 	);
@@ -393,6 +395,11 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 		echo input_hidden("fields[$i][orig]", $orig);
 		edit_type("fields[$i]", $field, $collations, $foreign_keys);
 		if ($type == "TABLE") {
+			echo (JUSH == "sql" && min_version(8, 99)
+				? "<input type='number' name='fields[$i][srid]'" . option_types((string) $field["type"], geometry_type())
+					. " value='" . h($field["srid"]) . "' min='0' placeholder='(SRID)' title='SRID'>"
+				: ""
+			);
 			echo "<td><label class='block'>" . checkbox("fields[$i][null]", 1, $field["null"], "", "", "", "label-null") . "</label>";
 			echo "<td><label class='block'><input type='radio' name='auto_increment_col' value='$i'" . ($field["auto_increment"] ? " checked" : "") . " aria-labelledby='label-ai'></label>";
 			echo "<td$default_class>" . html_select("fields[$i][generated]", array_merge(array("", "DEFAULT", "DEFAULT SQL"), driver()->generated), $field["generated"], "", "label-default") . " ";
