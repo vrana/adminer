@@ -682,6 +682,7 @@ if (isset($_GET["mongo"])) {
 	}
 
 	function rename_database(string $name, string $collation): bool {
+		connection()->error = "MongoDB can't rename a database.";
 		return false;
 	}
 
