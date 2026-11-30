@@ -284,6 +284,10 @@ if (isset($_GET["mongo"])) {
 		}
 
 		function drop_databases(array $databases): bool {
+			foreach (array_filter($databases, array(driver(), 'isSystem')) as $db) { // MongoDB itself refuses only admin
+				connection()->error = "System database can't be dropped: $db";
+				return false;
+			}
 			foreach ($databases as $db) {
 				if (!connection()->executeDbCommand($db, array('dropDatabase' => 1))) {
 					return false;
