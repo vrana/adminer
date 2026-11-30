@@ -434,8 +434,8 @@ if (isset($_GET["mongo"])) {
 			if (count($removeFields)) {
 				$update['$unset'] = $removeFields;
 			}
-			$bulk->update($where, $update, array('upsert' => false));
-			return $this->conn->executeBulkWrite("$db.$table", $bulk, 'getModifiedCount');
+			$bulk->update($where, $update, array('multi' => !$limit));
+			return $this->conn->executeBulkWrite("$db.$table", $bulk, 'getMatchedCount'); // insertUpdate() inserts the row if nothing was affected
 		}
 
 		function delete(string $table, string $queryWhere, int $limit = 0) {
