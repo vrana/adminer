@@ -6,6 +6,8 @@
 - PostgreSQL: Don't cast uuid and network columns to text in searching by =, <, IN, … (bug #1394, regression from 6.0.1)
 - PostgreSQL: Skip columns which can't be compared with the value in searching all columns, e.g. integer with 1.5
 - Editor: Allow unchecking boolean fields (bug #1391, regression from 5.4.2)
+### Plugins
+- Plugin login-ssl: Support MongoDB (bug #1392)
 
 ## Adminer 6.3.1 (released 2026-11-20)
 - Search Database schema, Privileges, Process list, Variables and Status by Ctrl+K

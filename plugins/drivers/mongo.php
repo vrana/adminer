@@ -30,6 +30,19 @@ if (isset($_GET["mongo"])) {
 				if ($auth_source != "") {
 					$options["authSource"] = $auth_source;
 				}
+				$ssl = adminer()->connectSsl();
+				if ($ssl && ($ssl['cert'] || $ssl['ca'] || isset($ssl['verify']))) { // the array can hold options for other drivers only
+					$options["tls"] = true;
+					if ($ssl['ca']) {
+						$options["tlsCAFile"] = $ssl['ca'];
+					}
+					if ($ssl['cert']) {
+						$options["tlsCertificateKeyFile"] = $ssl['cert']; // the private key is read from the same file
+					}
+					if (isset($ssl['verify']) && !$ssl['verify']) {
+						$options["tlsInsecure"] = true;
+					}
+				}
 				$this->_link = new \MongoDB\Driver\Manager("mongodb://" . url_host($server["host"]) . ($server["port"] != "" ? ":$server[port]" : ""), $options);
 				$result = ($options["username"]
 					? $this->executeDbCommand($options["db"] ?: "admin", array('ping' => 1)) // the connection is authenticated before running the command
