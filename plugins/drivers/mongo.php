@@ -605,7 +605,7 @@ if (isset($_GET["mongo"])) {
 					if (strpos($text, "\r") === false) {
 						$value = str_replace("\r\n", "\n", $value); // browsers send \r\n
 					}
-					if ($value === $text) {
+					if ($value === $text || ($original === false && $value == "")) { // false is displayed as 0 in edit and as an empty string in select
 						continue;
 					}
 					$value = convert_value($value, $original);

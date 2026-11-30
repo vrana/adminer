@@ -186,7 +186,7 @@ if ($_POST && !$error) {
 				$set = array();
 				foreach ($row as $key => $val) {
 					$key = bracket_escape($key, true); // true - back
-					$set[idf_escape($key)] = (preg_match('~char|text~', $fields[$key]["type"]) || $val != "" ? adminer()->processInput($fields[$key], $val) : "NULL");
+					$set[idf_escape($key)] = (preg_match('~char|text|string~', $fields[$key]["type"]) || $val != "" ? adminer()->processInput($fields[$key], $val) : "NULL");
 				}
 				$result = driver()->update(
 					$TABLE,
