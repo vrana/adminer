@@ -15,7 +15,7 @@ page_header(
 	$error,
 	array(),
 	"",
-	!$fields,
+	(!$fields && driver()->primary == ""), // an empty table has no fields in the drivers without a schema
 	($fields ? doc_link(array(JUSH => driver()->tableHelp($TABLE, is_view($table_status)))) : "")
 );
 
