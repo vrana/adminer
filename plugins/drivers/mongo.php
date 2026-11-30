@@ -393,11 +393,12 @@ if (isset($_GET["mongo"])) {
 
 		/** Get value from an expression created by Db::quote()
 		* @param string|mixed[]|\stdClass $expression array or object from the json function
-		* @return string|mixed[]|\stdClass|null null for expressions which are not values, e.g. NULL
+		* @return mixed null for expressions which are not values, e.g. NULL
+		* @throws \Exception
 		*/
 		function unquote($expression) {
 			if (!is_string($expression)) {
-				return $expression;
+				return decode_json(json_encode($expression, 1024)); // 1024 - JSON_PRESERVE_ZERO_FRACTION; format_value() displays Extended JSON
 			}
 			$return = json_decode($expression, true);
 			return (json_last_error() ? null : $return);
@@ -618,25 +619,25 @@ if (isset($_GET["mongo"])) {
 		function insert(string $table, array $set) {
 			$db = $this->conn->_db_name;
 			$bulk = new \MongoDB\Driver\BulkWrite(array());
-			foreach ($set as $key => $value) {
-				$value = unquote($value);
-				if ($value === null) { // NULL and other expressions
-					unset($set[$key]); // the field is not created at all
-				} else {
-					$set[$key] = $value;
+			try {
+				foreach ($set as $key => $value) {
+					$value = unquote($value);
+					if ($value === null) { // NULL and other expressions
+						unset($set[$key]); // the field is not created at all
+					} else {
+						$set[$key] = $value;
+					}
 				}
-			}
-			if ($set['_id'] == '') {
-				unset($set['_id']);
-			} elseif (is_string($set['_id'])) {
-				try {
+				if ($set['_id'] === '') {
+					unset($set['_id']);
+				} elseif (is_string($set['_id'])) {
 					$set['_id'] = decode_id($set['_id']);
-				} catch (\Exception $e) {
-					$this->conn->error = $e->getMessage();
-					return false;
 				}
+				$bulk->insert($set);
+			} catch (\Exception $e) {
+				$this->conn->error = $e->getMessage();
+				return false;
 			}
-			$bulk->insert($set);
 			return $this->conn->executeBulkWrite("$db.$table", $bulk, 'getInsertedCount');
 		}
 
