@@ -437,8 +437,8 @@ function process_input(array $field) {
 		$value = implode(",", (array) $value);
 	}
 	if ($function == "json") {
-		$value = json_decode($value, true);
-		if (!is_array($value)) {
+		$value = json_decode($value); // not an associative array, {} would become []
+		if (!is_array($value) && !is_object($value)) {
 			return false; //! report errors
 		}
 		return $value;

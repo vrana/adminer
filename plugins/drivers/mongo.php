@@ -392,11 +392,11 @@ if (isset($_GET["mongo"])) {
 		}
 
 		/** Get value from an expression created by Db::quote()
-		* @param string|mixed[] $expression array from the json function
-		* @return string|mixed[]|null null for expressions which are not values, e.g. NULL
+		* @param string|mixed[]|\stdClass $expression array or object from the json function
+		* @return string|mixed[]|\stdClass|null null for expressions which are not values, e.g. NULL
 		*/
 		function unquote($expression) {
-			if (is_array($expression)) {
+			if (!is_string($expression)) {
 				return $expression;
 			}
 			$return = json_decode($expression, true);
