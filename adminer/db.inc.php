@@ -112,8 +112,8 @@ if (adminer()->homepage()) {
 			echo "<table class='nowrap checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 			echo '<thead><tr>';
 			echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly" title="' . lang('All') . '"' . on('click', 'formCheck', '^(tables|views)\[') . '>';
-			// without $order, the tables are sorted by name, except in SQLite which puts the sqlite_ tables last
-			echo '<th class="sticky"' . (!$order && JUSH != 'sqlite' ? " aria-sort='ascending'" : '') . '><a href="' . h(substr($me, 0, -1)) . '">' . lang('Table') . '</a>';
+			// without $order, the tables are sorted by name, except in SQLite and MongoDB which put the sqlite_ and system. tables last
+			echo '<th class="sticky"' . (!$order && !preg_match('~^(sqlite|mongo)$~', JUSH) ? " aria-sort='ascending'" : '') . '><a href="' . h(substr($me, 0, -1)) . '">' . lang('Table') . '</a>';
 			$columns = array("Engine" => array(lang('Engine') . doc_link(array('sql' => 'storage-engines.html'))));
 			$collations = collations();
 			if ($collations) {

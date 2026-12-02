@@ -280,6 +280,10 @@ if (isset($_GET["mongo"])) {
 			foreach (connection()->executeCommand(array('listCollections' => 1)) as $result) {
 				$collections[$result->name] = 'table';
 			}
+			uksort($collections, function ($a, $b) {
+				// the prefix system. is reserved for MongoDB, e.g. system.views with the definitions of views
+				return (preg_match('~^system\.~', $a) - preg_match('~^system\.~', $b)) ?: strcmp($a, $b);
+			});
 			return $collections;
 		}
 
