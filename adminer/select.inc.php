@@ -37,6 +37,12 @@ $group = array_unique($group);
 $is_group = count($group) < count($select);
 $where = adminer()->selectSearchProcess($fields, $indexes, $table_status);
 $order = adminer()->selectOrderProcess($fields, $indexes);
+if ($is_group) {
+	// sorting by a column neither grouped nor aggregated is an error or sorts by a random row of the group
+	$order = array_values(array_filter($order, function ($val) use ($select) {
+		return in_array(preg_replace('~ DESC( NULLS LAST)?$~', '', $val), $select);
+	}));
+}
 $limit = adminer()->selectLimitProcess();
 
 if ($_GET["val"] && is_ajax()) {
