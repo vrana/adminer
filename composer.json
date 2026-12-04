@@ -36,10 +36,10 @@
     },
     "require-dev": {
         "squizlabs/php_codesniffer": "4.0.4",
-        "slevomat/coding-standard": "8.31.3",
-        "phpcompatibility/php-compatibility": "dev-develop#e426e80",
+        "slevomat/coding-standard": "8.32.0",
+        "phpcompatibility/php-compatibility": "dev-develop#dae7dd2",
         "phpstan/phpstan": "2.3.7",
-        "phpstan/phpstan-strict-rules": "2.1.1"
+        "phpstan/phpstan-strict-rules": "2.1.3"
     },
     "config": {
         "allow-plugins": {
