@@ -82,7 +82,7 @@ if (adminer()->homepage()) {
 		$order = $_GET["order"];
 		$full = ($order || support("fast_status")); // whether to print the full table_status() without a background request
 		echo "<div>\n";
-		echo "<h3 id='tables-views'>" . lang('Tables and views') . "</h3>\n";
+		echo "<h3 aria-level='2' id='tables-views'>" . lang('Tables and views') . "</h3>\n";
 		$tables_list = ($full ? table_status() : tables_list());
 		$filter = $_GET["filter"]; // sent by the Ctrl+K box without JavaScript
 		if ($filter != "") {
@@ -95,13 +95,13 @@ if (adminer()->homepage()) {
 		if (!$tables_list) {
 			echo "<p class='message'>" . lang('No tables.') . "\n";
 		} else {
-			echo "<form method='post'>\n";
+			echo "<form role='none' method='post'>\n";
 			if (support("table")) {
 				echo "<fieldset><legend>" . lang('Search data in tables') . " <span id='selected2'></span></legend><div>";
 				$op = idx($_POST, "op", JUSH == "elastic" ? "should" : "LIKE %%");
-				echo html_select("op", adminer()->operators(), $op);
+				echo html_select("op", adminer()->operators(), $op, aria_label(lang('Operator')));
 				$query = ($_POST ? $_POST["query"] : $_GET["query"]); // GET is used by the Ctrl+K box
-				echo " <input type='search' name='query' value='" . h($query != "" ? $query : $filter) . "'" . on('keydown', 'submitKeydown', 'search') . ">";
+				echo " <input type='search' name='query'" . aria_label(lang('Search data in tables')) . " value='" . h($query != "" ? $query : $filter) . "'" . on('keydown', 'submitKeydown', 'search') . ">";
 				echo " <input type='submit' name='search' value='" . lang('Search') . "'>\n";
 				echo "</div></fieldset>\n";
 				if (!$error && (!$_POST || $_POST["search"]) && $query != "") {
@@ -111,7 +111,7 @@ if (adminer()->homepage()) {
 			echo "<div class='scrollable'>\n";
 			echo "<table class='nowrap checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 			echo '<thead><tr>';
-			echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly" title="' . lang('All') . '"' . on('click', 'formCheck', '^(tables|views)\[') . '>';
+			echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly"' . title_label(lang('All'), lang('Tables and views')) . on('click', 'formCheck', '^(tables|views)\[') . '>';
 			// without $order, the tables are sorted by name, except in SQLite and MongoDB which put the sqlite_ and system. tables last
 			echo '<th class="sticky"' . (!$order && !preg_match('~^(sqlite|mongo)$~', JUSH) ? " aria-sort='ascending'" : '') . '><a href="' . h(substr($me, 0, -1)) . '">' . lang('Table') . '</a>';
 			$columns = array("Engine" => array(lang('Engine') . doc_link(array('sql' => 'storage-engines.html'))));
@@ -171,17 +171,17 @@ if (adminer()->homepage()) {
 			foreach ($tables_list as $name => $status) {
 				$view = ($full ? is_view($status) : $status !== null && !preg_match('~table|sequence~i', $status));
 				$status = ($full ? $status : array('Engine' => $status));
-				$id = h("Table-" . $name);
-				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", "", "", $id); // "$name" to check numeric table names
+				// the checkbox is named by the kind of the object and its name
+				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", aria_label(($view ? lang('View') : lang('Table')), $name)); // "$name" to check numeric table names
 				echo '<th class="sticky">' . (support("table") || support("indexes")
-					? "<a href='" . h(ME) . "table=" . url_escape($name) . "' title='" . lang('Show structure') . "' id='$id'>" . h($name) . '</a>'
+					? "<a href='" . h(ME) . "table=" . url_escape($name) . "'" . title_label(lang('Show structure'), $name) . ">" . h($name) . '</a>'
 					: h($name)
 				);
 				if ($view && !preg_match('~materialized~i', $status['Engine'])) {
 					$title = lang('View');
 					echo '<td colspan="' . (count($columns) - (support("comment") ? 2 : 1)) . '">'
-						. (support("view") ? "<a href='" . h(ME) . "view=" . url_escape($name) . "' title='" . lang('Alter view') . "'>$title</a>" : $title);
-					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "' title='" . lang('Select data') . "'>?</a>";
+						. (support("view") ? "<a href='" . h(ME) . "view=" . url_escape($name) . "'" . title_label(lang('Alter view'), $name) . ">$title</a>" : $title);
+					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "'" . title_label(lang('Select data'), $name) . ">?</a>";
 					if (support("comment")) {
 						echo '<td>' . h($status['Comment']);
 					}
@@ -194,10 +194,11 @@ if (adminer()->homepage()) {
 					}
 					foreach ($columns as $key => $column) {
 						$id = " id='$key-" . h($name) . "'";
-						echo ($column[1]
+						$val = idx($status, $key, '?');
+						echo ($column[1] // the value links are named by their action and the table
 							? "<td align='right'>" . ($key == "Index_length" && $status["invalid_index"] ? "<span class='error'>INVALID</span> " : "")
-								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$id title='$column[2]'>" . format_status($status, $key) . "</a>"
-							: "<td$id>" . h(idx($status, $key, '?')) . ($key == "Comment" && $status["Error"] ? " <span class='error'>" . h($status["Error"]) . "</span>" : "")
+								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$id" . title_label($column[2], $name) . ">" . format_status($status, $key) . "</a>"
+							: "<td$id>" . ($val === '?' ? sr_symbol('?', lang('unknown')) : h($val)) . ($key == "Comment" && $status["Error"] ? " <span class='error'>" . h($status["Error"]) . "</span>" : "")
 						);
 					}
 					$tables++;
@@ -241,8 +242,8 @@ if (adminer()->homepage()) {
 				if (count($databases) != 1 && function_exists('Adminer\move_tables')) {
 					echo "<fieldset><legend>" . lang('Move to another database') . " <span id='selected3'></span></legend><div>";
 					$db = (isset($_POST["target"]) ? $_POST["target"] : (support("scheme") ? $_GET["ns"] : DB));
-					echo ($databases ? html_select("target", $databases, $db) : '<input name="target" value="' . h($db) . '" autocapitalize="off">');
-					echo "</label> <input type='submit' name='move' value='" . lang('Move') . "'>";
+					echo ($databases ? html_select("target", $databases, $db, aria_label(lang('Target'))) : '<input name="target"' . aria_label(lang('Target')) . ' value="' . h($db) . '" autocapitalize="off">');
+					echo " <input type='submit' name='move' value='" . lang('Move') . "'>";
 					echo (support("copy") ? " <input type='submit' name='copy' value='" . lang('Copy') . "'> " . checkbox("overwrite", 1, $_POST["overwrite"], lang('overwrite')) : "");
 					echo "</div></fieldset>\n";
 				}
@@ -260,7 +261,7 @@ if (adminer()->homepage()) {
 
 		if (support("routine")) {
 			echo "<div>\n";
-			echo "<h3 id='routines'>" . lang('Routines') . "</h3>\n";
+			echo "<h3 aria-level='2' id='routines'>" . lang('Routines') . "</h3>\n";
 			$routines = routines();
 			if ($routines) {
 				echo "<table class='odds'>\n";
@@ -269,12 +270,12 @@ if (adminer()->homepage()) {
 					$name = ($row["SPECIFIC_NAME"] == $row["ROUTINE_NAME"] ? "" : "&name=" . url_escape($row["ROUTINE_NAME"])); // not computed on the pages to be able to print the header first
 					echo '<tr>';
 					echo '<th><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'callf=' : 'call=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
-						. ' title="' . ($row["DTD_IDENTIFIER"] == "trigger" ? lang('Triggers') : lang('Call')) . '">' . h($row["ROUTINE_NAME"]) . '</a>'
+						. title_label(($row["DTD_IDENTIFIER"] == "trigger" ? lang('Triggers') : lang('Call')), $row["ROUTINE_NAME"]) . '>' . h($row["ROUTINE_NAME"]) . '</a>'
 					;
 					echo '<td>' . h($row["ROUTINE_TYPE"]);
 					echo '<td>' . h($row["DTD_IDENTIFIER"]);
-					echo '<td class="hover"><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'function=' : 'procedure=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '">'
-						. lang('Alter') . "</a>";
+					echo '<td class="hover"><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'function=' : 'procedure=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
+						. aria_label(lang('Alter'), $row["ROUTINE_NAME"]) . '>' . lang('Alter') . "</a>";
 				}
 				echo "</table>\n";
 			}
@@ -287,7 +288,7 @@ if (adminer()->homepage()) {
 
 		if (support("sequence")) {
 			echo "<div>\n";
-			echo "<h3 id='sequences'>" . lang('Sequences') . "</h3>\n";
+			echo "<h3 aria-level='2' id='sequences'>" . lang('Sequences') . "</h3>\n";
 			// not information_schema.sequences which omits the sequences of identity columns
 			$sequences = get_vals("SELECT relname FROM pg_class WHERE relkind = 'S' AND relnamespace = " . driver()->nsOid . " ORDER BY relname");
 			if ($sequences) {
@@ -304,7 +305,7 @@ if (adminer()->homepage()) {
 
 		if (support("type")) {
 			echo "<div>\n";
-			echo "<h3 id='user-types'>" . lang('User types') . "</h3>\n";
+			echo "<h3 aria-level='2' id='user-types'>" . lang('User types') . "</h3>\n";
 			$user_types = types();
 			if ($user_types) {
 				echo "<table class='odds'>\n";
@@ -320,7 +321,7 @@ if (adminer()->homepage()) {
 
 		if (support("event")) {
 			echo "<div>\n";
-			echo "<h3 id='events'>" . lang('Events') . "</h3>\n";
+			echo "<h3 aria-level='2' id='events'>" . lang('Events') . "</h3>\n";
 			$rows = get_rows("SHOW EVENTS");
 			if ($rows) {
 				echo "<table>\n";
@@ -332,7 +333,7 @@ if (adminer()->homepage()) {
 						? lang('At given time') . "<td>" . h($row["Execute at"])
 						: lang('Every') . " " . h($row["Interval value"]) . " " . h($row["Interval field"]) . "<td>" . h($row["Starts"]));
 					echo "<td>" . h($row["Ends"]);
-					echo '<td class="hover"><a href="' . h(ME) . 'event=' . url_escape($row["Name"]) . '">' . lang('Alter') . '</a>';
+					echo '<td class="hover"><a href="' . h(ME) . 'event=' . url_escape($row["Name"]) . '"' . aria_label(lang('Alter'), $row["Name"]) . '>' . lang('Alter') . '</a>';
 				}
 				echo "</table>\n";
 				$event_scheduler = get_val("SELECT @@event_scheduler");
@@ -350,7 +351,7 @@ JOIN pg_namespace n ON n.oid = e.extnamespace
 ORDER BY e.extname"); // not extnamespace::regnamespace which needs PostgreSQL 9.5
 		if ($extensions) {
 			echo "<div>\n";
-			echo "<h3 id='extensions'>" . lang('Extensions') . "</h3>\n";
+			echo "<h3 aria-level='2' id='extensions'>" . lang('Extensions') . "</h3>\n";
 			echo "<table class='odds'>\n";
 			echo "<thead><tr><th>" . lang('Name') . "<th>" . lang('Version') . "<th>" . lang('Schema') . "<th>" . lang('Comment') . "<tbody>\n";
 			foreach ($extensions as $row) {

@@ -367,6 +367,14 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Προσθέστε αυτή τη γραμμή στο %s για να απαιτείται ο κωδικός %s:', // Claude Opus 5
 	'More options' => 'Περισσότερες επιλογές', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Απαιτεί κωδικό που ελέγχεται από το Adminer', // Claude Opus 5
+	'Operator' => 'Τελεστής', // Claude Opus 5.5
+	'Value' => 'Τιμή', // Claude Opus 5.5
+	'Definition' => 'Ορισμός', // Claude Opus 5.5
+	'(opens in a new window)' => '(ανοίγει σε νέο παράθυρο)', // Claude Opus 5.5
+	'None' => 'Κανένα', // Claude Opus 5.5
+	'Breadcrumb' => 'Διαδρομή πλοήγησης', // Claude Opus 5.5
+	'unknown' => 'άγνωστο', // Claude Opus 5.5
+	'approximately' => 'περίπου', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php el` to update this file

@@ -107,11 +107,11 @@ if (!$row) {
 }
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <p>
 <?php
-echo lang('Name') . ": <input name='name' value='" . h($row['name']) . "' autocapitalize='off'>\n";
-textarea("as", $row["as"]);
+echo "<label>" . lang('Name') . ": <input name='name' value='" . h($row['name']) . "' autocapitalize='off'></label>\n";
+textarea("as", $row["as"], 10, 80, JUSH, 0, lang('Definition'));
 echo "<p><input type='submit' value='" . lang('Save') . "'>\n";
 if ($TYPE != "") {
 	echo "<input type='submit' name='drop' value='" . lang('Drop') . "'" . confirm(lang('Drop %s?', $TYPE)) . ">\n";

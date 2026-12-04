@@ -335,6 +335,14 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Tilføj denne linje til %s for at kræve adgangskoden %s:', // Claude Opus 5
 	'More options' => 'Flere muligheder', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Kræver en adgangskode kontrolleret af Adminer', // Claude Opus 5
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Værdi', // Claude Opus 5.5
+	'Definition' => 'Definition', // Claude Opus 5.5
+	'(opens in a new window)' => '(åbner i et nyt vindue)', // Claude Opus 5.5
+	'None' => 'Ingen', // Claude Opus 5.5
+	'Breadcrumb' => 'Brødkrummesti', // Claude Opus 5.5
+	'unknown' => 'ukendt', // Claude Opus 5.5
+	'approximately' => 'cirka', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php da` to update this file

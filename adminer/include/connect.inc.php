@@ -59,7 +59,7 @@ if (
 		}
 		if ($databases) {
 			$scheme = support("scheme");
-			echo "<form method='post'>\n";
+			echo "<form role='none' method='post'>\n";
 			echo "<table class='checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 			echo "<thead><tr>"
 				. (support("database") ? "<td class='hover'>" : "")
@@ -75,13 +75,13 @@ if (
 			$databases = ($_GET["dbsize"] ? count_tables($databases) : array_flip($databases));
 			foreach ($databases as $db => $tables) {
 				$root = h(preg_replace('~&db=[^&]*~', '', ME)) . "db=" . url_escape($db); // ME contains an empty db= if the user got here from the only database
-				$id = h("Db-" . $db);
-				echo "<tr>" . (support("database") ? "<td class='hover'>" . checkbox("db[]", $db, in_array($db, (array) $_POST["db"]), "", "", "", $id) : "");
-				echo "<th><a href='$root' id='$id'>" . h($db) . "</a>";
+				echo "<tr>" . (support("database") ? "<td class='hover'>" . checkbox("db[]", $db, in_array($db, (array) $_POST["db"]), "", aria_label(lang('Database'), $db)) : "");
+				echo "<th><a href='$root'>" . h($db) . "</a>";
 				$collation = h(db_collation($db, array()));
-				echo "<td>" . (support("database") ? "<a href='$root" . ($scheme ? "&amp;ns=" : "") . "&amp;database=' title='" . lang('Alter database') . "'>$collation</a>" : $collation);
-				echo "<td align='right'><a href='$root&amp;schema=' id='tables-" . h($db) . "' title='" . lang('Database schema') . "'>" . ($_GET["dbsize"] ? format_number($tables) : "?") . "</a>";
-				echo "<td align='right' id='size-" . h($db) . "'>" . ($_GET["dbsize"] ? db_size($db) : "?");
+				// the visible text of these links is a value so they are named by their action and the database
+				echo "<td>" . (support("database") ? "<a href='$root" . ($scheme ? "&amp;ns=" : "") . "&amp;database='" . title_label(lang('Alter database'), $db) . ">$collation</a>" : $collation);
+				echo "<td align='right'><a href='$root&amp;schema=' id='tables-" . h($db) . "'" . title_label(lang('Database schema'), $db) . ">" . ($_GET["dbsize"] ? format_number($tables) : sr_symbol('?', lang('unknown'))) . "</a>";
+				echo "<td align='right' id='size-" . h($db) . "'>" . ($_GET["dbsize"] ? db_size($db) : sr_symbol('?', lang('unknown')));
 				echo "\n";
 			}
 
@@ -120,7 +120,7 @@ if (
 			};
 
 			echo "<div class='plugins'>\n";
-			echo "<h3>" . lang('Loaded plugins') . "</h3>\n<ul>\n";
+			echo "<h3 aria-level='2'>" . lang('Loaded plugins') . "</h3>\n<ul>\n";
 			foreach ($plugins as $plugin) {
 				$reflection = new \ReflectionObject($plugin);
 				$description = Plugins::describe($plugin);

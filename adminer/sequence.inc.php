@@ -40,8 +40,8 @@ if (!$row) {
 }
 ?>
 
-<form method="post">
-<p><input name="name" value="<?php echo h($row["name"]); ?>" autocapitalize="off">
+<form role="none" method="post">
+<p><input name="name"<?php echo aria_label(lang('Name')); ?> value="<?php echo h($row["name"]); ?>" autocapitalize="off">
 <input type='submit' value='<?php echo lang('Save'); ?>'>
 <?php
 if ($SEQUENCE != "") {

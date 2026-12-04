@@ -372,6 +372,14 @@ Lang::$translations = array(
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Xx</a> %s xx %s.',
 	'Every plugin must <a%s>be an object</a>.' => 'Xx <a%s>xx</a>.',
 	'screenshot' => 'xx',
+	'Operator' => 'Xx',
+	'Value' => 'Xx',
+	'Definition' => 'Xx',
+	'(opens in a new window)' => '(xx)',
+	'None' => 'Xx',
+	'Breadcrumb' => 'Xx',
+	'unknown' => 'xx',
+	'approximately' => 'xx',
 );
 
 // run `php ../../lang.php xx` to update this file

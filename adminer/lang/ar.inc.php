@@ -328,6 +328,14 @@ Lang::$translations = array(
 	'Permanent link' => 'رابط دائم',
 	'Edit all' => 'تعديل الكل',
 	'HH:MM:SS' => 'HH:MM:SS',
+	'Operator' => 'المعامل', // Claude Opus 5.5
+	'Value' => 'القيمة', // Claude Opus 5.5
+	'Definition' => 'التعريف', // Claude Opus 5.5
+	'(opens in a new window)' => '(يفتح في نافذة جديدة)', // Claude Opus 5.5
+	'None' => 'لا شيء', // Claude Opus 5.5
+	'Breadcrumb' => 'مسار التنقل', // Claude Opus 5.5
+	'unknown' => 'غير معروف', // Claude Opus 5.5
+	'approximately' => 'تقريبًا', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ar` to update this file

@@ -87,7 +87,7 @@ class Adminer {
 	}
 
 	function donation(): string {
-		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'>❤️</a>";
+		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'" . aria_label(lang('Donate')) . ">❤️</a>";
 	}
 
 	function serviceWorker(): void {
@@ -218,7 +218,7 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 				foreach ($cols as $column => $val) {
 					$link .= "&set[" . url_escape(bracket_escape($column)) . "]=" . url_escape($row[$val]);
 				}
-				echo "<a href='" . h($link) . "' title='" . lang('New item') . "'>+</a> ";
+				echo "<a href='" . h($link) . "'" . title_label(lang('New item'), $table) . ">+</a> ";
 			}
 		}
 	}
@@ -703,7 +703,7 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 	}
 
 	function navigation(string $missing): void {
-		echo "<h1>" . adminer()->name() . " <span class='version'>" . VERSION;
+		echo "<h1 aria-level='2'>" . adminer()->name() . " <span class='version'>" . VERSION;
 		$new_version = $_COOKIE["adminer_version"];
 		echo " <a href='https://www.adminer.org/editor/#download'" . target_blank() . " id='version'>"
 			. (version_compare(VERSION, $new_version) < 0 ? h($new_version) : "") . version_iframe() . "</a>";

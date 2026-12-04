@@ -254,6 +254,14 @@ Lang::$translations = array(
 	'Permanent link' => 'நிரந்தர இணைப்பு',
 	'Edit all' => 'அனைத்தையும் தொகு',
 	'HH:MM:SS' => 'HH:MM:SS',
+	'Operator' => 'செயற்குறி', // Claude Opus 5.5
+	'Value' => 'மதிப்பு', // Claude Opus 5.5
+	'Definition' => 'வரையறை', // Claude Opus 5.5
+	'(opens in a new window)' => '(புதிய சாளரத்தில் திறக்கும்)', // Claude Opus 5.5
+	'None' => 'ஏதுமில்லை', // Claude Opus 5.5
+	'Breadcrumb' => 'வழிச்சுவடு', // Claude Opus 5.5
+	'unknown' => 'தெரியவில்லை', // Claude Opus 5.5
+	'approximately' => 'தோராயமாக', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ta` to update this file

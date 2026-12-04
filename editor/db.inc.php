@@ -6,7 +6,7 @@ page_header(lang('Server'), "", false);
 if (adminer()->homepage()) {
 	$query = ($_POST ? $_POST["query"] : $_GET["query"]); // GET is used by the Ctrl+K box
 	$filter = $_GET["filter"]; // sent by the Ctrl+K box without JavaScript
-	echo "<form method='post'>\n";
+	echo "<form role='none' method='post'>\n";
 	echo "<p>" . lang('Search data in tables') . ": <input type='search' name='query' value='" . h($query != "" ? $query : $filter) . "'> <input type='submit' value='" . lang('Search') . "'>\n";
 	if ($query != "") {
 		search_tables($query);

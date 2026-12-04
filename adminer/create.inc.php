@@ -211,18 +211,18 @@ if ($max_columns) {
 }
 ?>
 
-<form method="post" id="form">
+<form role="none" method="post" id="form">
 <p>
 <?php
 if (support("columns") || $TABLE == "") {
-	echo lang('Table name') . ": <input name='name'" . ($TABLE == "" && !$_POST ? " autofocus" : "") . " data-maxlength='64' value='" . h($row["name"]) . "' autocapitalize='off'>\n";
+	echo "<label>" . lang('Table name') . ": <input name='name'" . ($TABLE == "" && !$_POST ? " autofocus" : "") . " data-maxlength='64' value='" . h($row["name"]) . "' autocapitalize='off'></label>\n";
 	echo (!$alterable ? h($table_status["Engine"]) . "\n" : ($engines
 		? html_select("Engine", array("" => "(" . lang('engine') . ")") + $engines, $row["Engine"], on('change', 'helpClose') . on_help_value()) . "\n"
 		: ""
 	));
 	if ($collations) {
 		echo "<datalist id='collations'>" . optionlist($collations) . "</datalist>\n";
-		echo (preg_match("~sqlite|mssql~", JUSH) ? "" : "<input list='collations' name='Collation' value='" . h($row["Collation"]) . "' placeholder='(" . lang('collation') . ")'>\n");
+		echo (preg_match("~sqlite|mssql~", JUSH) ? "" : "<input list='collations' name='Collation' value='" . h($row["Collation"]) . "' placeholder='(" . lang('collation') . ")'" . aria_label(lang('Collation')) . ">\n");
 	}
 	echo "<input type='submit' value='" . lang('Save') . "'>\n";
 }
@@ -234,12 +234,12 @@ if (support("columns") && $alterable) {
 	echo "</table>\n";
 	echo script("editFields();");
 	echo "</div>\n<p>\n";
-	echo lang('Auto Increment') . ": <input type='number' name='Auto_increment' class='size' value='" . h($row["Auto_increment"]) . "'>\n";
+	echo "<label>" . lang('Auto Increment') . ": <input type='number' name='Auto_increment' class='size' value='" . h($row["Auto_increment"]) . "'></label>\n";
 	echo checkbox("defaults", 1, ($_POST ? $_POST["defaults"] : get_setting("defaults")), lang('Default values'), on('click', 'columnShowClick', 6), "jsonly");
 	$comments = ($_POST ? $_POST["comments"] : get_setting("comments"));
 	if (support("comment")) {
 		echo checkbox("comments", 1, $comments, lang('Comment'), on('click', 'editingCommentsClick', true), "jsonly") . ' ';
-		$attrs = " name='Comment' data-maxlength='" . (min_version(5.5) ? 2048 : 60) . "'" . ($comments ? "" : " class='hidden'");
+		$attrs = " name='Comment'" . aria_label(lang('Comment')) . " data-maxlength='" . (min_version(5.5) ? 2048 : 60) . "'" . ($comments ? "" : " class='hidden'");
 		echo adminer()->commentInput('TABLE', $attrs, $row["Comment"]);
 	}
 	?>
@@ -254,16 +254,16 @@ if (support("columns") && $alterable) {
 if ($partition_by && (JUSH == 'sql' || $TABLE == "")) {
 	$partition_table = preg_match('~RANGE|LIST~', $row["partition_by"]);
 	print_fieldset("partition", lang('Partition by'), $row["partition_by"]);
-	echo "<p>" . html_select("partition_by", array_merge(array(""), $partition_by), $row["partition_by"], on('change', 'partitionByChange') . on_help_value('.', 'PARTITION BY $&')) . "\n";
-	echo "(<input name='partition' value='" . h($row["partition"]) . "'>)\n";
-	echo lang('Partitions') . ": <input type='number' name='partitions' class='size" . ($partition_table || !$row["partition_by"] ? " hidden" : "") . "' value='" . h($row["partitions"]) . "'>\n";
+	echo "<p>" . html_select("partition_by", array_merge(array(""), $partition_by), $row["partition_by"], aria_label(lang('Partition by')) . on('change', 'partitionByChange') . on_help_value('.', 'PARTITION BY $&')) . "\n";
+	echo "(<input name='partition'" . aria_label(lang('Partition by')) . " value='" . h($row["partition"]) . "'>)\n";
+	echo "<label>" . lang('Partitions') . ": <input type='number' name='partitions' class='size" . ($partition_table || !$row["partition_by"] ? " hidden" : "") . "' value='" . h($row["partitions"]) . "'></label>\n";
 	echo "<table id='partition-table'" . ($partition_table ? "" : " class='hidden'") . ">\n";
 	echo "<thead><tr><th>" . lang('Partition name') . "<th>" . lang('Values') . "<tbody>\n";
 	foreach ($row["partition_names"] as $key => $val) {
 		echo '<tr>';
-		echo '<td><input name="partition_names[]" value="' . h($val) . '" autocapitalize="off"'
+		echo '<td><input name="partition_names[]"' . aria_label(lang('Partition name')) . ' value="' . h($val) . '" autocapitalize="off"'
 			. ($key == count($row["partition_names"]) - 1 ? on('input', 'partitionNameChange') : '') . '>';
-		echo '<td><input name="partition_values[]" value="' . h(idx($row["partition_values"], $key)) . '">';
+		echo '<td><input name="partition_values[]"' . aria_label(lang('Values')) . ' value="' . h(idx($row["partition_values"], $key)) . '">';
 	}
 	echo "</table>\n</div></fieldset>\n";
 }

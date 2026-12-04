@@ -367,6 +367,14 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Додајте овај ред у %s да би се захтевала лозинка %s:',
 	'More options' => 'Више опција',
 	'Require a password verified by Adminer' => 'Захтева лозинку коју проверава Adminer',
+	'Operator' => 'Оператор', // Claude Opus 5.5
+	'Value' => 'Вредност', // Claude Opus 5.5
+	'Definition' => 'Дефиниција', // Claude Opus 5.5
+	'(opens in a new window)' => '(отвара се у новом прозору)', // Claude Opus 5.5
+	'None' => 'Ниједан', // Claude Opus 5.5
+	'Breadcrumb' => 'Путања навигације', // Claude Opus 5.5
+	'unknown' => 'непознато', // Claude Opus 5.5
+	'approximately' => 'приближно', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php sr` to update this file

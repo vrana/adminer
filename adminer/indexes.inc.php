@@ -126,7 +126,7 @@ foreach ($index_types as $type) {
 }
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <div class="scrollable">
 <table class="nowrap odds">
 <thead><tr>
@@ -179,13 +179,13 @@ foreach ($row["indexes"] as $index) {
 		$i = 1;
 		foreach ($index["columns"] as $key => $column) {
 			echo "<span>" . select_input(
-				" name='indexes[$j][columns][$i]' title='" . lang('Column') . "'"
+				" name='indexes[$j][columns][$i]'" . title_label(lang('Column')) . ""
 					. on('change', 'indexesChangeColumn', $name_patterns),
 				($fields && ($column == "" || $fields[$column]) ? array_combine($fields_keys, $fields_keys) : array()),
 				$column
 			);
 			echo " <span$idxopts>";
-			echo ($lengths ? "<input type='number' name='indexes[$j][lengths][$i]' class='size' value='" . h(idx($index["lengths"], $key)) . "' title='" . lang('Length') . "'>" : "");
+			echo ($lengths ? "<input type='number' name='indexes[$j][lengths][$i]' class='size' value='" . h(idx($index["lengths"], $key)) . "'" . title_label(lang('Length')) . ">" : "");
 			if ($opclasses) {
 				$opclass = idx($index["opclasses"], $key);
 				echo html_select(
@@ -195,17 +195,17 @@ foreach ($row["indexes"] as $index) {
 				);
 				echo doc_link(array('pgsql' => 'indexes-opclass.html'));
 			}
-			echo (support("descidx") ? checkbox("indexes[$j][descs][$i]", 1, idx($index["descs"], $key), lang('descending')) : "");
+			echo (support("descidx") ? checkbox("indexes[$j][descs][$i]", 1, idx($index["descs"], $key), lang('descending'), " aria-describedby='index-$j'") : "");
 			echo "<br>";
 			echo "</span></span>";
 			$i++;
 		}
 
-		echo "<td><input name='indexes[$j][name]' value='" . h($index["name"]) . "' autocapitalize='off' aria-labelledby='label-name'>\n";
+		echo "<td><input name='indexes[$j][name]' id='index-$j' value='" . h($index["name"]) . "' autocapitalize='off' aria-labelledby='label-name'>\n";
 		if (support("partial_indexes")) {
 			echo "<td$idxopts><input name='indexes[$j][partial]' value='" . h($index["partial"]) . "' autocapitalize='off' aria-labelledby='label-condition'>\n";
 		}
-		echo "<td>" . icon("cross", "drop_col[$j]", "x", lang('Remove'), on('click', 'editingRemoveRow', 'indexes$1[type]'));
+		echo "<td>" . icon("cross", "drop_col[$j]", "x", lang('Remove'), " aria-describedby='index-$j'" . on('click', 'editingRemoveRow', 'indexes$1[type]'));
 		echo (idx($indexes[$index["name"]], "invalid") ? " <span class='error'>INVALID</span>" : ""); // rows from $_POST don't carry the flag
 		echo "\n";
 	}

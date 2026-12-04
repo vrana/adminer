@@ -69,15 +69,15 @@ if ($_POST) {
 }
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <p>
 <?php
 echo ($_POST["add"] || strpos($name, "\n")
-	? "<textarea autofocus name='name' rows='10' cols='40'>\n" . h($name) . '</textarea><br>' // \n to preserve the leading newline
-	: '<input name="name" autofocus value="' . h($name) . '" data-maxlength="64" autocapitalize="off">'
+	? "<textarea autofocus name='name'" . aria_label(lang('Database')) . " rows='10' cols='40'>\n" . h($name) . '</textarea><br>' // \n to preserve the leading newline
+	: '<input name="name"' . aria_label(lang('Database')) . ' autofocus value="' . h($name) . '" data-maxlength="64" autocapitalize="off">'
 ) . "\n";
 echo ($collations ? "<datalist id='collations'>" . optionlist(flat_collations()) . "</datalist>"
-	. "<input list='collations' name='collation' value='" . h($row["collation"]) . "' placeholder='(" . lang('collation') . ")'>" . doc_link(array(
+	. "<input list='collations' name='collation'" . aria_label(lang('Collation')) . " value='" . h($row["collation"]) . "' placeholder='(" . lang('collation') . ")'>" . doc_link(array(
 	'sql' => "charset-charsets.html",
 	'mariadb' => "supported-character-sets-and-collations/",
 	'mssql' => "relational-databases/system-functions/sys-fn-helpcollations-transact-sql",

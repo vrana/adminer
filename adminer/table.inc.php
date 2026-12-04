@@ -48,13 +48,13 @@ function tables_links(array $tables): void {
 
 $inherits = driver()->inheritsFrom($TABLE);
 if ($inherits) {
-	echo "<h3>" . lang('Inherits from') . "</h3>\n";
+	echo "<h3 aria-level='2'>" . lang('Inherits from') . "</h3>\n";
 	tables_links($inherits);
 }
 
 if (support("indexes") && driver()->supportsIndex($table_status)) {
 	echo "<div>\n";
-	echo "<h3 id='indexes'>" . lang('Indexes') . "</h3>\n";
+	echo "<h3 aria-level='2' id='indexes'>" . lang('Indexes') . "</h3>\n";
 	$indexes = indexes($TABLE);
 	if ($indexes) {
 		adminer()->tableIndexesPrint($indexes, $table_status);
@@ -68,7 +68,7 @@ if (support("indexes") && driver()->supportsIndex($table_status)) {
 if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 	if (fk_support($table_status)) {
 		echo "<div>\n";
-		echo "<h3 id='foreign-keys'>" . lang('Foreign keys') . "</h3>\n";
+		echo "<h3 aria-level='2' id='foreign-keys'>" . lang('Foreign keys') . "</h3>\n";
 		$foreign_keys = foreign_keys($TABLE);
 		$alterable = function_exists('Adminer\alter_table'); // IGDB only reads foreign keys
 		if ($foreign_keys) {
@@ -90,7 +90,7 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 				echo "(<i>" . implode("</i>, <i>", array_map('Adminer\h', $foreign_key["target"])) . "</i>)";
 				echo "<td>" . h($foreign_key["on_delete"]);
 				echo "<td>" . h($foreign_key["on_update"]);
-				echo ($alterable ? '<td class="hover"><a href="' . h(ME . 'foreign=' . url_escape($TABLE) . '&name=' . url_escape($name)) . '">' . lang('Alter') . '</a>' : '');
+				echo ($alterable ? '<td class="hover"><a href="' . h(ME . 'foreign=' . url_escape($TABLE) . '&name=' . url_escape($name)) . '"' . aria_label(lang('Alter'), $name) . '>' . lang('Alter') . '</a>' : '');
 				echo "\n";
 			}
 			echo "</table>\n";
@@ -101,14 +101,14 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 
 	if (support("check")) {
 		echo "<div>\n";
-		echo "<h3 id='checks'>" . lang('Checks') . "</h3>\n";
+		echo "<h3 aria-level='2' id='checks'>" . lang('Checks') . "</h3>\n";
 		$check_constraints = driver()->checkConstraints($TABLE);
 		if ($check_constraints) {
 			echo "<table>\n";
 			foreach ($check_constraints as $key => $val) {
 				echo "<tr" . ($key != $val ? " title='" . h($key) . "'" : "") . ">"; // SQLite identifies unnamed checks by their clause
 				echo "<td><code class='sql jush-" . JUSH . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim($val)), 80, "</code>");
-				echo "<td class='hover'><a href='" . h(ME . 'check=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'>" . lang('Alter') . "</a>";
+				echo "<td class='hover'><a href='" . h(ME . 'check=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'" . aria_label(lang('Alter'), $key) . ">" . lang('Alter') . "</a>";
 				echo "\n";
 			}
 			echo "</table>\n";
@@ -120,17 +120,17 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 
 if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->supportsAlterTable($table_status)) {
 	echo "<div>\n";
-	echo "<h3 id='triggers'>" . lang('Triggers') . "</h3>\n";
+	echo "<h3 aria-level='2' id='triggers'>" . lang('Triggers') . "</h3>\n";
 	$triggers = triggers($TABLE);
 	if ($triggers) {
 		echo "<table>\n";
 		foreach ($triggers as $key => $val) {
 			echo "<tr valign='top'><td>" . h($val[0]) . "<td>" . h($val[1]) . "<th>" . h($key)
-				. "<td class='hover'><a href='" . h(ME . 'trigger=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'>" . lang('Alter') . "</a>";
+				. "<td class='hover'><a href='" . h(ME . 'trigger=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'" . aria_label(lang('Alter'), $key) . ">" . lang('Alter') . "</a>";
 			$routine = $val[2];
 			if ($routine) { // PostgreSQL triggers only call a function which is what users usually want to alter
 				$routine_link = preg_replace('~&ns=[^&]*~', "&ns=" . url_escape($routine["ns"]), ME) . 'function=' . url_escape($routine["function"]) . '&name=' . url_escape($routine["name"]);
-				echo ", <a href='" . h($routine_link) . "' title='" . h($routine["name"]) . "'>" . lang('Alter function') . "</a>";
+				echo ", <a href='" . h($routine_link) . "'" . title_label(lang('Alter function'), $routine["name"]) . ">" . lang('Alter function') . "</a>";
 			}
 			echo "\n";
 		}
@@ -142,13 +142,13 @@ if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->su
 
 $shadow = driver()->shadowTables($TABLE);
 if ($shadow) {
-	echo "<h3 id='shadow-tables'>" . lang('Shadow tables') . "</h3>\n";
+	echo "<h3 aria-level='2' id='shadow-tables'>" . lang('Shadow tables') . "</h3>\n";
 	tables_links($shadow);
 }
 
 $inherited = driver()->inheritedTables($TABLE);
 if ($inherited) {
-	echo "<h3 id='partitions'>" . lang('Inherited by') . "</h3>\n";
+	echo "<h3 aria-level='2' id='partitions'>" . lang('Inherited by') . "</h3>\n";
 	$partition = driver()->partitionsInfo($TABLE);
 	if ($partition) {
 		echo "<p><code class='sql jush-" . JUSH . "'>BY " . h("$partition[partition_by]($partition[partition])") . "</code>\n";

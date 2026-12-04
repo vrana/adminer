@@ -155,6 +155,7 @@ function verifyVersion(current) {
 		const json = JSON.parse(request.responseText);
 		cookie('adminer_version=' + (json.version || current), 7); // empty if there's no newer version
 		qs('#version').textContent = json.version;
+		qs('#version').hidden = !json.version;
 	}, '', null); // null - a failed check must not report being offline
 }
 
@@ -597,7 +598,12 @@ function bodyClick(event) {
 	const target = event.target;
 	const toggler = target.closest && target.closest('.toggle'); // closest && - the target can be a text node, e.g. from fire()
 	if (toggler) {
-		toggle(toggler.getAttribute('href').slice(1));
+		const id = toggler.getAttribute('href').slice(1);
+		toggle(id);
+		const el = qs('#' + id);
+		if (el) {
+			toggler.setAttribute('aria-expanded', !el.classList.contains('hidden'));
+		}
 		event.preventDefault();
 	}
 	if (target.closest && target.closest('#ajaxstatus')) { // the user works with the message, keep it on the screen

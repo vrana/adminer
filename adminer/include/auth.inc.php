@@ -117,8 +117,8 @@ function require_password_link(?string $password): string {
 <pre><code class='jush'>" . ($exists ? $line : "&lt;?php\n<a>return</a> <a>array</a>(\n$line\n);") . "</code></pre>
 <p>$more_options
 ";
-	return " <a href='#password-less' class='toggle'>" . lang('Require a password.') . "</a>
-<div id='password-less' class='hidden'>" . ($exists ? $return : "<form method='post'>\n" . $return . input_token() . "</form>") . "</div>";
+	return " <a href='#password-less' class='toggle' aria-controls='password-less' aria-expanded='false'>" . lang('Require a password.') . "</a>
+<div id='password-less' class='hidden'>" . ($exists ? $return : "<form role='none' method='post'>\n" . $return . input_token() . "</form>") . "</div>";
 }
 
 if (preg_match('~^[-\w$./]+$~', $_POST["password_less"]) && verify_token()) { // the file offered by require_password_link()
@@ -223,7 +223,7 @@ function auth_error(string $error, array &$permanent, bool $invalid_login = true
 		$_SESSION["token"] = rand_string(); // this is for next attempt
 	}
 	page_header(lang('Login'), $error, null);
-	echo "<form method='post'>\n";
+	echo "<form role='none' method='post'>\n";
 	echo "<div>";
 	// expired session; a cross-site POST would be performed after the login, a missing Sec-Fetch-Site doesn't exclude it
 	if ($_SERVER["HTTP_SEC_FETCH_SITE"] == "same-origin" && hidden_fields($_POST, array("auth", "token"))) {

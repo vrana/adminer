@@ -289,13 +289,13 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 									$link = ME . "sql=" . url_escape(trim($q));
 									$time = " <span class='time'>(" . format_time($start) . ")</span>"
 										// 100 - the expected length of the origin counted by sqlSubmit()
-										. (strlen($link) < adminer()->sqlUrlLength() - 100 ? " <a href='" . h($link) . "'>" . lang('Edit') . "</a>" : "")
+										. (strlen($link) < adminer()->sqlUrlLength() - 100 ? " <a href='" . h($link) . "'" . aria_label(lang('Edit'), preg_replace('~^(.{80}).+~su', '\1…', preg_replace('~\s+~', ' ', trim($q)))) . ">" . lang('Edit') . "</a>" : "")
 									;
 									$affected = connection()->affected_rows; // getting warnings overwrites this
 									$warnings = ($_POST["only_errors"] ? "" : driver()->warnings());
 									$warnings_id = "warnings-$commands";
 									if ($warnings) {
-										$time .= ", <a href='#$warnings_id' class='toggle'>" . lang('Warnings') . "</a>";
+										$time .= ", <a href='#$warnings_id' class='toggle' aria-controls='$warnings_id' aria-expanded='false'>" . lang('Warnings') . "</a>";
 									}
 									$explain = "";
 									$explain_id = "explain-$commands";
@@ -305,7 +305,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 										$edit = !$_POST["only_errors"]; // the values can be modified only if the Save button is printed
 										if ($edit) {
 											// the result must be inside the form to send the modified values
-											echo "<form method='post'>\n";
+											echo "<form role='none' method='post'>\n";
 										}
 										$orgtables = print_select_result($result, $connection2, array(), $num_rows, $edit);
 										if (!$_POST["only_errors"]) {
@@ -313,7 +313,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 											echo "<p class='sql-footer'>" . ($num_rows ? ($limit && $num_rows > $limit ? lang('%d / ', $limit) : "") . lang('%d row(s)', $num_rows) : "");
 											echo $time;
 											if ($connection2 && preg_match("~^($space|\\()*+SELECT\\b~i", $q) && ($explain = adminer()->explain($connection2, $q, $orgtables)) != "") {
-												echo ", <a href='#$explain_id' class='toggle'>Explain</a>";
+												echo ", <a href='#$explain_id' class='toggle' aria-controls='$explain_id' aria-expanded='false'>Explain</a>";
 											}
 											if ($edit) { // at least one value can be modified
 												// the button must precede the export button, the implicit submission uses the first one
@@ -322,7 +322,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 												;
 											}
 											$id = "export-$commands";
-											echo ", <a href='#$id' class='toggle'>" . lang('Export') . "</a><span id='$id' class='hidden'>: "
+											echo ", <a href='#$id' class='toggle' aria-controls='$id' aria-expanded='false'>" . lang('Export') . "</a><span id='$id' class='hidden'>: "
 												. html_select("output", adminer()->dumpOutput(), $adminer_export["output"]) . " "
 												. html_select("format", adminer()->dumpFormat(), $adminer_export["format"])
 												. input_hidden("query", $q)
@@ -379,7 +379,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 }
 ?>
 
-<form method="post" enctype="multipart/form-data" id="form"<?php
+<form role="none" method="post" enctype="multipart/form-data" id="form"<?php
 $upload_progress = "";
 if (!isset($_GET["import"])) {
 	echo on('submit', 'sqlSubmit', remove_from_uri("sql|limit|error_stops|only_errors|history"), adminer()->sqlUrlLength());
@@ -388,7 +388,7 @@ if (!isset($_GET["import"])) {
 }
 ?>>
 <?php
-$execute = "<input type='submit' value='" . lang('Execute') . "' title='Ctrl+Enter'>";
+$execute = "<input type='submit' value='" . lang('Execute') . "' title='Ctrl+Enter' aria-keyshortcuts='Control+Enter'>";
 if (!isset($_GET["import"])) {
 	$q = $_GET["sql"]; // overwrite $q from if ($_POST) to save memory
 	if ($_POST) {
@@ -399,18 +399,18 @@ if (!isset($_GET["import"])) {
 		$q = idx($history[$_GET["history"]], 0);
 	}
 	echo "<p>";
-	textarea("query", $q, 20, 80, JUSH, $error_line);
+	textarea("query", $q, 20, 80, JUSH, $error_line, lang('SQL command'));
 	echo ($_POST ? "" : script("qs('textarea').focus();"));
 	echo "<p>";
 	adminer()->sqlPrintAfter();
 	echo "$execute\n";
-	echo lang('Limit rows') . ": <input type='number' name='limit' class='size' value='" . h($_POST ? $_POST["limit"] : $_GET["limit"]) . "'>\n";
+	echo "<label>" . lang('Limit rows') . ": <input type='number' name='limit' class='size' value='" . h($_POST ? $_POST["limit"] : $_GET["limit"]) . "'></label>\n";
 
 } else {
 	$gz = (extension_loaded("zlib") ? "[.gz]" : "");
 	echo "<fieldset><legend>" . lang('File upload') . "</legend><div>";
 	echo ($upload_progress ? input_hidden(ini_get("session.upload_progress.name"), $upload_progress) : ""); // the field must precede the file field, https://www.php.net/session.upload-progress
-	echo "SQL$gz: " . file_input(" name='sql_file[]' multiple", "\n$execute");
+	echo "SQL$gz: " . file_input(" name='sql_file[]' multiple" . aria_label("SQL$gz"), "\n$execute");
 	echo ($upload_progress ? " <progress class='jsonly hidden' max='1' value='0'></progress>" : "");
 	echo "</div></fieldset>\n";
 	$importServerPath = adminer()->importServerPath();
@@ -433,9 +433,10 @@ if (!isset($_GET["import"]) && $history) {
 	for ($val = end($history); $val; $val = prev($history)) { // not array_reverse() to save memory
 		$key = key($history);
 		list($q, $time, $elapsed) = $val;
-		echo '<div><a href="' . h(ME . "sql=&history=$key") . '" class="hover">' . lang('Edit') . "</a>"
-			. " <span class='time' title='" . @date('Y-m-d', $time) . "'>" . @date("H:i:s", $time) . "</span>" // @ - time zone may be not set
-			. " <code class='sql jush-" . JUSH . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim(preg_replace("~^(?:$line_comment).*~m", '', $q))), 80, "</code>")
+		// the link is named by its text, the time and the query
+		echo '<div><a href="' . h(ME . "sql=&history=$key") . '" class="hover" id="history-edit-' . h($key) . '" aria-labelledby="history-edit-' . h($key) . ' history-time-' . h($key) . ' history-query-' . h($key) . '">' . lang('Edit') . "</a>"
+			. " <span class='time' id='history-time-" . h($key) . "' title='" . @date('Y-m-d', $time) . "'>" . @date("H:i:s", $time) . "</span>" // @ - time zone may be not set
+			. " <code class='sql jush-" . JUSH . "' id='history-query-" . h($key) . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim(preg_replace("~^(?:$line_comment).*~m", '', $q))), 80, "</code>")
 			. ($elapsed ? " <span class='time'>($elapsed)</span>" : "")
 			. "</div>\n"
 		;

@@ -134,9 +134,10 @@ function print_select_result($result, ?Db $connection2 = null, array $orgtables 
 * @param string|list<array{string}> $value
 * @param int $error_line line with an error counted from 1, printed in data-error-line for the syntax highlighters to mark it
 */
-function textarea(string $name, $value, int $rows = 10, int $cols = 80, string $jush = JUSH, int $error_line = 0): void {
+function textarea(string $name, $value, int $rows = 10, int $cols = 80, string $jush = JUSH, int $error_line = 0, string $label = ""): void {
 	echo "<textarea name='" . h($name) . "' rows='$rows' cols='$cols' class='sqlarea jush-" . h($jush) . "' spellcheck='false' wrap='off'"
 		. ($error_line ? " data-error-line='$error_line'" : "")
+		. ($label != "" ? aria_label($label) : "")
 		. ">\n" // \n to preserve the leading newline
 	;
 	if (is_array($value)) {
@@ -213,20 +214,20 @@ function edit_type(string $key, array $field, array $collations, array $foreign_
 	echo "<td class='options'>";
 	echo ($collations
 		? "<input list='collations' name='" . h($key) . "[collation]'" . option_types($type, '(' . text_type() . ')$')
-			. " value='" . h($field["collation"]) . "' placeholder='(" . lang('collation') . ")'>"
+			. " value='" . h($field["collation"]) . "' placeholder='(" . lang('collation') . ")'" . aria_label(lang('Collation')) . ">"
 		: ''
 	);
 	echo (driver()->unsigned
-		? "<select name='" . h($key) . "[unsigned]'" . option_types($type, '^$|' . number_type()) . '><option>' // ^$ - the type is not known yet
+		? "<select name='" . h($key) . "[unsigned]'" . option_types($type, '^$|' . number_type()) . aria_label(lang('Options')) . '><option>' // ^$ - the type is not known yet
 			. optionlist(driver()->unsigned, $field["unsigned"]) . '</select>'
 		: ''
 	);
-	echo (isset($field['on_update']) ? "<select name='" . h($key) . "[on_update]'" . option_types($type, 'timestamp|datetime') . '>' // MySQL supports datetime since 5.6.5
+	echo (isset($field['on_update']) ? "<select name='" . h($key) . "[on_update]'" . option_types($type, 'timestamp|datetime') . aria_label(lang('ON UPDATE')) . '>' // MySQL supports datetime since 5.6.5
 		. optionlist(array("" => "(" . lang('ON UPDATE') . ")", "CURRENT_TIMESTAMP"), (preg_match('~^CURRENT_TIMESTAMP~i', $field["on_update"]) ? "CURRENT_TIMESTAMP" : $field["on_update"]))
 		. '</select>' : ''
 	);
 	echo ($foreign_keys
-		? "<select name='" . h($key) . "[on_delete]'" . option_types($type, '`') . "><option value=''>(" . lang('ON DELETE') . ")"
+		? "<select name='" . h($key) . "[on_delete]'" . option_types($type, '`') . aria_label(lang('ON DELETE')) . "><option value=''>(" . lang('ON DELETE') . ")"
 			. optionlist(explode("|", driver()->onActions), $field["on_delete"]) . "</select>"
 		: ""
 	);
@@ -366,7 +367,7 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 	echo "<th>" . lang('Options'); // no label required, options have their own label
 	if ($type == "TABLE") {
 		echo "<th id='label-null'>NULL\n";
-		echo "<th><input type='radio' name='auto_increment_col' value=''><abbr id='label-ai' title='" . lang('Auto Increment') . "'>A_I</abbr>";
+		echo "<th><input type='radio' name='auto_increment_col' value=''" . aria_label(lang('Auto Increment'), lang('None')) . "><abbr id='label-ai' title='" . lang('Auto Increment') . "'>A_I</abbr>";
 		echo doc_link(array(
 			'sql' => "example-auto-increment.html",
 			'mariadb' => "auto_increment/",
@@ -386,10 +387,10 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 		$orig = $field[($_POST ? "orig" : "field")];
 		$display = (isset($_POST["add"][$i-1]) || (isset($field["field"]) && !idx($_POST["drop_col"], $i))) && (support("drop_col") || $orig == "");
 		echo "<tr" . ($display ? "" : " hidden") . ">\n";
-		echo ($type == "PROCEDURE" ? "<td>" . html_select("fields[$i][inout]", explode("|", driver()->inout), $field["inout"]) : "") . "<th>";
+		echo ($type == "PROCEDURE" ? "<td>" . html_select("fields[$i][inout]", explode("|", driver()->inout), $field["inout"], aria_label("IN/OUT")) : "") . "<th>";
 		echo (support("move_col") ? icon("move", "", "↕", lang('Move')) . " " : "");
 		if ($display) {
-			echo "<input name='fields[$i][field]' value='" . h($field["field"]) . "' data-maxlength='64' autocapitalize='off' aria-labelledby='label-name'"
+			echo "<input name='fields[$i][field]' id='field-$i' value='" . h($field["field"]) . "' data-maxlength='64' autocapitalize='off' aria-labelledby='label-name'"
 				. (isset($_POST["add"][$i-1]) ? " autofocus" : "") . ">";
 		}
 		echo input_hidden("fields[$i][orig]", $orig);
@@ -397,11 +398,11 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 		if ($type == "TABLE") {
 			echo (JUSH == "sql" && min_version(8, 99)
 				? "<input type='number' name='fields[$i][srid]'" . option_types((string) $field["type"], geometry_type())
-					. " value='" . h($field["srid"]) . "' min='0' placeholder='(SRID)' title='SRID'>"
+					. " value='" . h($field["srid"]) . "' min='0' placeholder='(SRID)'" . title_label("SRID") . ">"
 				: ""
 			);
-			echo "<td><label class='block'>" . checkbox("fields[$i][null]", 1, $field["null"], "", "", "", "label-null") . "</label>";
-			echo "<td><label class='block'><input type='radio' name='auto_increment_col' value='$i'" . ($field["auto_increment"] ? " checked" : "") . " aria-labelledby='label-ai'></label>";
+			echo "<td><label class='block'>" . checkbox("fields[$i][null]", 1, $field["null"], "", " aria-describedby='field-$i'", "", "label-null") . "</label>";
+			echo "<td><label class='block'><input type='radio' name='auto_increment_col' value='$i'" . ($field["auto_increment"] ? " checked" : "") . " aria-labelledby='label-ai' aria-describedby='field-$i'></label>";
 			echo "<td$default_class>" . html_select("fields[$i][generated]", array_merge(array("", "DEFAULT", "DEFAULT SQL"), driver()->generated), $field["generated"], "", "label-default") . " ";
 			$attrs = " name='fields[$i][default]' aria-labelledby='label-default'";
 			$value = h($field["default"]);
@@ -413,8 +414,8 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 			}
 		}
 		echo "<td>";
-		echo (support("move_col") ? icon("plus", "add[$i]", "+", lang('Add next')) . " " : "");
-		echo ($orig == "" || support("drop_col") ? icon("cross", "drop_col[$i]", "x", lang('Remove')) : "");
+		echo (support("move_col") ? icon("plus", "add[$i]", "+", lang('Add next'), " aria-describedby='field-$i'") . " " : "");
+		echo ($orig == "" || support("drop_col") ? icon("cross", "drop_col[$i]", "x", lang('Remove'), " aria-describedby='field-$i'") : "");
 	}
 }
 
@@ -652,7 +653,7 @@ function doc_link(array $paths, string $text = "📖"): string {
 		$paths['pgsql'] = $paths['cockroach'];
 	}
 	return ($paths[JUSH]
-		? " <a href='" . h($urls[JUSH] . $paths[JUSH] . (JUSH == 'mssql' ? "?view=$version" : "")) . "'" . target_blank() . " class='doc' title='" . lang('Documentation') . "'>$text</a>"
+		? " <a href='" . h($urls[JUSH] . $paths[JUSH] . (JUSH == 'mssql' ? "?view=$version" : "")) . "'" . target_blank() . " class='doc' title='" . lang('Documentation') . "'" . ($text == "📖" ? aria_label(lang('Documentation')) : "") . ">$text</a>"
 		: ""
 	);
 }

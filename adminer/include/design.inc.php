@@ -82,19 +82,21 @@ const numberFormat = '" . js_escape(lang('#,##0')) . "';
 const numberDigits = '" . js_escape(lang('0123456789')) . "';
 const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 	echo "<div id='help' class='jush-" . JUSH . " jsonly hidden'" . on('mouseover', 'helpKeep') . on('mouseout', 'helpMouseout') . "></div>\n";
-	echo "<div id='content'>\n";
-	echo "<span id='menuopen' class='jsonly'" . on('click', 'menuToggle') . "><button title='" . lang('Menu') . "' class='icon icon-move' aria-expanded='false'></button></span>\n";
+	echo "<span id='new-window' hidden>" . lang('(opens in a new window)') . "</span>\n"; // the description of target_blank()
+	echo "<div id='content' role='main'>\n";
+	echo "<span id='menuopen' class='jsonly'" . on('click', 'menuToggle') . "><button title='" . lang('Menu') . "'" . aria_label(lang('Menu')) . " class='icon icon-move' aria-expanded='false' aria-controls='foot'></button></span>\n";
 	if ($breadcrumb !== null) {
 		$jump = (class_exists('Adminer\Db') && connection()); // not on the page reporting a missing extension
 		$link = substr(preg_replace('~\b(username|db|ns)=[^&]*&~', '', ME), 0, -1);
-		echo '<p id="breadcrumb">' . ($jump ? jump_input() : '') . '<a href="' . h($link ?: ".") . '">' . get_driver(DRIVER) . '</a> » ';
+		$sep = " <span aria-hidden='true'>»</span> "; // the separator is visual only
+		echo '<p id="breadcrumb" role="navigation"' . aria_label(lang('Breadcrumb')) . '>' . ($jump ? jump_input() : '') . '<a href="' . h($link ?: ".") . '">' . get_driver(DRIVER) . '</a>' . $sep;
 		$link = substr(preg_replace('~&(db|ns)=[^&]*~', '', ME), 0, -1);
 		$server = adminer()->serverName(SERVER);
 		$server = ($server != "" ? $server : lang('Server'));
 		if ($breadcrumb === false) {
-			echo "$server\n";
+			echo "<span aria-current='page'>$server</span>\n";
 		} else {
-			echo "<a href='" . h($link . (DB != "" && support("single_db") ? "&db=" : "")) . "' accesskey='1' title='Alt+Shift+1'>$server</a> » ";
+			echo "<a href='" . h($link . (DB != "" && support("single_db") ? "&db=" : "")) . "' accesskey='1' title='Alt+Shift+1'>$server</a>$sep";
 			$section = "";
 			if (is_string($breadcrumb)) {
 				$section = $breadcrumb;
@@ -102,24 +104,24 @@ const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 			}
 			if ($_GET["ns"] != "" || (DB != "" && is_array($breadcrumb))) {
 				$db_link = "$link&db=" . url_escape(DB) . (support("scheme") ? "&ns=" : "") . (support("single_table") ? "&select=" : "");
-				echo '<a href="' . h($db_link . ($_GET["ns"] == "" ? $section : "")) . '">' . h(DB) . '</a> » '; // with ns, the database link leads to the list of schemas
+				echo '<a href="' . h($db_link . ($_GET["ns"] == "" ? $section : "")) . '">' . h(DB) . '</a>' . $sep; // with ns, the database link leads to the list of schemas
 			}
 			if (is_array($breadcrumb)) {
 				if ($_GET["ns"] != "") {
-					echo '<a href="' . h(substr(ME, 0, -1) . $section) . '">' . h($_GET["ns"]) . '</a> » ';
+					echo '<a href="' . h(substr(ME, 0, -1) . $section) . '">' . h($_GET["ns"]) . '</a>' . $sep;
 				}
 				foreach ($breadcrumb as $key => $val) {
 					$desc = (is_array($val) ? $val[1] : h($val));
 					if ($desc != "") {
-						echo "<a href='" . h(ME . "$key=") . url_escape(is_array($val) ? $val[0] : $val) . "'>$desc</a> » ";
+						echo "<a href='" . h(ME . "$key=") . url_escape(is_array($val) ? $val[0] : $val) . "'>$desc</a>$sep";
 					}
 				}
 			}
-			echo "$title\n";
+			echo "<span aria-current='page'>$title</span>\n";
 		}
 		if ($jump) {
 			// the fields are outside of #breadcrumb because <form> would close <p>
-			echo "<form id='jump-form'>\n";
+			echo "<form role='none' id='jump-form'>\n";
 			hidden_fields_get();
 			echo (DB != "" ? input_hidden("db", DB) : "");
 			echo (isset($_GET["ns"]) ? input_hidden("ns", $_GET["ns"]) : "");
@@ -127,7 +129,7 @@ const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 			echo script("jumpSetup();");
 		}
 	}
-	echo "<h2>$title_all$doc</h2>\n";
+	echo "<h2 aria-level='1'>$title_all$doc</h2>\n";
 	echo "<div id='ajaxstatus' role='status' class='jsonly'></div>\n";
 	restart_session();
 	page_messages($error);
@@ -283,12 +285,12 @@ function page_messages(string $error): void {
 * @param ''|'auth'|'db'|'ns' $missing
 */
 function page_footer(string $missing = ""): void {
-	echo "</div>\n\n<div id='foot' class='foot'>\n<div id='menu'>\n";
+	echo "</div>\n\n<div id='foot' class='foot'>\n<div id='menu' role='navigation'" . aria_label(lang('Menu')) . ">\n";
 	adminer()->navigation($missing);
 	echo "</div>\n";
 	if ($missing != "auth") {
 		?>
-<form method="post">
+<form role="none" method="post">
 <p class="logout">
 <span title="<?php echo lang('Username'); ?>"><?php echo h($_GET["username"]) . "\n"; ?></span>
 <input type='submit' name='logout' value='<?php echo lang('Logout'); ?>' id='logout'>

@@ -256,6 +256,14 @@ Lang::$translations = array(
 	'Permanent link' => 'Püsilink',
 	'Edit all' => 'Muuda kõiki',
 	'HH:MM:SS' => 'HH:MM:SS',
+	'Operator' => 'Operaator', // Claude Opus 5.5
+	'Value' => 'Väärtus', // Claude Opus 5.5
+	'Definition' => 'Definitsioon', // Claude Opus 5.5
+	'(opens in a new window)' => '(avaneb uues aknas)', // Claude Opus 5.5
+	'None' => 'Puudub', // Claude Opus 5.5
+	'Breadcrumb' => 'Navigatsioonirada', // Claude Opus 5.5
+	'unknown' => 'teadmata', // Claude Opus 5.5
+	'approximately' => 'ligikaudu', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php et` to update this file

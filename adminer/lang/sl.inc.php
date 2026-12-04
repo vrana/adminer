@@ -366,6 +366,14 @@ Lang::$translations = array(
 	'yes' => 'da', // Claude Fable 5
 	'no' => 'ne', // Claude Fable 5
 	'HH:MM:SS' => 'HH:MM:SS', // Claude Fable 5
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Vrednost', // Claude Opus 5.5
+	'Definition' => 'Definicija', // Claude Opus 5.5
+	'(opens in a new window)' => '(odpre se v novem oknu)', // Claude Opus 5.5
+	'None' => 'Brez', // Claude Opus 5.5
+	'Breadcrumb' => 'Drobtine', // Claude Opus 5.5
+	'unknown' => 'neznano', // Claude Opus 5.5
+	'approximately' => 'približno', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php sl` to update this file

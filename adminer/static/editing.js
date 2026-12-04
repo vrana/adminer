@@ -10,7 +10,7 @@ let autocompleter; // set in adminer.inc.php
 function syntaxHighlighting(version, vendor) {
 	addEventListener('DOMContentLoaded', () => {
 		if (window.jush) {
-			jush.create_links = 'target="_blank" rel="noreferrer noopener"';
+			jush.create_links = 'target="_blank" rel="noreferrer noopener" aria-describedby="new-window"';
 			if (version) {
 				for (let key in jush.urls) {
 					let obj = jush.urls;
@@ -42,6 +42,13 @@ function syntaxHighlighting(version, vendor) {
 					const pre = jush.textarea(tag, autocompleter);
 					if (pre) {
 						tag.jushPre = pre;
+						// the editable <pre> is announced as a multi-line text field with the name of the hidden <textarea>
+						pre.setAttribute('role', 'textbox');
+						pre.setAttribute('aria-multiline', 'true');
+						const label = tag.getAttribute('aria-label');
+						if (label) {
+							pre.setAttribute('aria-label', label);
+						}
 						if (tag.dataset.errorLine) {
 							jush.mark_line(pre, +tag.dataset.errorLine); // jush.textarea() removes the mark on typing
 						}
@@ -411,6 +418,11 @@ function editingAddRow(focus) {
 	for (const [i, tag] of tags.entries()) {
 		tags2[i].name = tag.name.replace(/[0-9.]+/, x);
 		tags2[i].selectedIndex = (/\[(generated)/.test(tag.name) ? 0 : tag.selectedIndex);
+		for (const attr of ['id', 'aria-describedby']) {
+			if (/^field-/.test(tag.getAttribute(attr))) {
+				tags2[i].setAttribute(attr, 'field-' + x);
+			}
+		}
 	}
 	tags = qsa('input', row);
 	tags2 = qsa('input', row2);
@@ -681,6 +693,11 @@ function indexesAddRow() {
 	const row = cloneNode(tr);
 	for (const tag of qsa('select, input, button', row)) {
 		tag.name = tag.name.replace(/\[\d+/, '$&1'); // indexes[$j] and drop_col[$j]
+		for (const attr of ['id', 'aria-describedby']) {
+			if (/^index-/.test(tag.getAttribute(attr))) {
+				tag.setAttribute(attr, tag.getAttribute(attr).replace(/\d+/, '$&1'));
+			}
+		}
 		if (tag.matches('select')) {
 			tag.selectedIndex = 0;
 		} else if (tag.matches('input')) {

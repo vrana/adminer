@@ -256,6 +256,14 @@ Lang::$translations = array(
 	'Permanent link' => 'ลิงค์ถาวร',
 	'Edit all' => 'แก้ไขทั้งหมด',
 	'HH:MM:SS' => 'HH:MM:SS',
+	'Operator' => 'ตัวดำเนินการ', // Claude Opus 5.5
+	'Value' => 'ค่า', // Claude Opus 5.5
+	'Definition' => 'นิยาม', // Claude Opus 5.5
+	'(opens in a new window)' => '(เปิดในหน้าต่างใหม่)', // Claude Opus 5.5
+	'None' => 'ไม่มี', // Claude Opus 5.5
+	'Breadcrumb' => 'เส้นทางนำทาง', // Claude Opus 5.5
+	'unknown' => 'ไม่ทราบ', // Claude Opus 5.5
+	'approximately' => 'ประมาณ', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php th` to update this file

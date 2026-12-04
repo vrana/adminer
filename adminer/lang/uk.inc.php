@@ -367,6 +367,14 @@ Lang::$translations = array(
 	'Invalid server.' => 'Неправильний сервер.', // Claude Fable 5
 	'screenshot' => 'знімок екрана', // Claude Fable 5
 	'Increase %s.' => 'Збільште %s.', // Claude Fable 5
+	'Operator' => 'Оператор', // Claude Opus 5.5
+	'Value' => 'Значення', // Claude Opus 5.5
+	'Definition' => 'Визначення', // Claude Opus 5.5
+	'(opens in a new window)' => '(відкривається в новому вікні)', // Claude Opus 5.5
+	'None' => 'Немає', // Claude Opus 5.5
+	'Breadcrumb' => 'Навігаційний ланцюжок', // Claude Opus 5.5
+	'unknown' => 'невідомо', // Claude Opus 5.5
+	'approximately' => 'приблизно', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php uk` to update this file

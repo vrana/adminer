@@ -372,6 +372,14 @@ Lang::$translations = array(
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Skonfiguruj</a> %s w %s.',
 	'Every plugin must <a%s>be an object</a>.' => 'Każda wtyczka musi <a%s>być obiektem</a>.',
 	'screenshot' => 'zrzut ekranu',
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Wartość', // Claude Opus 5.5
+	'Definition' => 'Definicja', // Claude Opus 5.5
+	'(opens in a new window)' => '(otwiera się w nowym oknie)', // Claude Opus 5.5
+	'None' => 'Brak', // Claude Opus 5.5
+	'Breadcrumb' => 'Ścieżka nawigacji', // Claude Opus 5.5
+	'unknown' => 'nieznane', // Claude Opus 5.5
+	'approximately' => 'około', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php pl` to update this file

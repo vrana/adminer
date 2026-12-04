@@ -335,6 +335,14 @@ Lang::$translations = array(
 	'%s must <a%s>return an array</a>.' => '%s deve <a%s>restituire un array</a>.',
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Configura</a> %s in %s.',
 	'Every plugin must <a%s>be an object</a>.' => 'Ogni plugin deve <a%s>essere un oggetto</a>.',
+	'Operator' => 'Operatore', // Claude Opus 5.5
+	'Value' => 'Valore', // Claude Opus 5.5
+	'Definition' => 'Definizione', // Claude Opus 5.5
+	'(opens in a new window)' => '(si apre in una nuova finestra)', // Claude Opus 5.5
+	'None' => 'Nessuno', // Claude Opus 5.5
+	'Breadcrumb' => 'Percorso di navigazione', // Claude Opus 5.5
+	'unknown' => 'sconosciuto', // Claude Opus 5.5
+	'approximately' => 'circa', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php it` to update this file

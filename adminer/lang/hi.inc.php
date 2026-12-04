@@ -335,6 +335,14 @@ Lang::$translations = array(
 	'Every plugin must <a%s>be an object</a>.' => 'हर प्लगइन <a%s>एक ऑब्जेक्ट</a> होना चाहिए।',
 	'Ranges' => 'रेंज',
 	'Data editing in a single PHP file' => 'एक ही PHP फ़ाइल में डेटा संपादन',
+	'Operator' => 'ऑपरेटर', // Claude Opus 5.5
+	'Value' => 'मान', // Claude Opus 5.5
+	'Definition' => 'परिभाषा', // Claude Opus 5.5
+	'(opens in a new window)' => '(नई विंडो में खुलता है)', // Claude Opus 5.5
+	'None' => 'कोई नहीं', // Claude Opus 5.5
+	'Breadcrumb' => 'ब्रेडक्रंब', // Claude Opus 5.5
+	'unknown' => 'अज्ञात', // Claude Opus 5.5
+	'approximately' => 'लगभग', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php hi` to update this file

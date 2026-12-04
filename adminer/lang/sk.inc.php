@@ -335,6 +335,14 @@ Lang::$translations = array(
 	'%s must <a%s>return an array</a>.' => '%s musí <a%s>vracať pole</a>.',
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Nakonfigurujte</a> %s v %s.',
 	'Every plugin must <a%s>be an object</a>.' => 'Každý plugin musí <a%s>byť objekt</a>.',
+	'Operator' => 'Operátor', // Claude Opus 5.5
+	'Value' => 'Hodnota', // Claude Opus 5.5
+	'Definition' => 'Definícia', // Claude Opus 5.5
+	'(opens in a new window)' => '(otvorí sa v novom okne)', // Claude Opus 5.5
+	'None' => 'Žiadny', // Claude Opus 5.5
+	'Breadcrumb' => 'Navigačná cesta', // Claude Opus 5.5
+	'unknown' => 'neznáme', // Claude Opus 5.5
+	'approximately' => 'približne', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php sk` to update this file

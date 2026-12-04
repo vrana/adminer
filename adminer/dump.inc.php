@@ -215,7 +215,7 @@ SET foreign_key_checks = 0;
 page_header(lang('Export'), $error, ($_GET["export"] != "" ? array("table" => $_GET["export"]) : array()), h(DB));
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <table class="layout">
 <?php
 $db_style = array('', 'USE', 'DROP+CREATE', 'CREATE');
@@ -234,20 +234,20 @@ echo "<tr><th>" . lang('Output') . "<td>" . html_radios("output", adminer()->dum
 
 echo "<tr><th>" . lang('Format') . "<td>" . html_radios("format", adminer()->dumpFormat(), $row["format"]) . "\n";
 
-echo (JUSH == "sqlite" ? "" : "<tr><th>" . lang('Database') . "<td>" . html_select('db_style', $db_style, $row["db_style"])
+echo (JUSH == "sqlite" ? "" : "<tr><th>" . lang('Database') . "<td>" . html_select('db_style', $db_style, $row["db_style"], aria_label(lang('Database')))
 	. (support("type") ? checkbox("types", 1, $row["types"], lang('User types')) : "")
 	. (support("routine") ? checkbox("routines", 1, $row["routines"], lang('Routines')) : "")
 	. (support("event") ? checkbox("events", 1, $row["events"], lang('Events')) : "")
 );
 
-echo (function_exists('Adminer\use_schema_sql') ? "<tr><th>" . lang('Schema') . "<td>" . html_select('schema_style', $schema_style, $row["schema_style"]) : "");
+echo (function_exists('Adminer\use_schema_sql') ? "<tr><th>" . lang('Schema') . "<td>" . html_select('schema_style', $schema_style, $row["schema_style"], aria_label(lang('Schema'))) : "");
 
-echo "<tr><th>" . lang('Tables') . "<td>" . html_select('table_style', $table_style, $row["table_style"])
+echo "<tr><th>" . lang('Tables') . "<td>" . html_select('table_style', $table_style, $row["table_style"], aria_label(lang('Tables')))
 	. checkbox("auto_increment", 1, $row["auto_increment"], lang('Auto Increment'))
 	. (support("trigger") ? checkbox("triggers", 1, $row["triggers"], lang('Triggers')) : "")
 ;
 
-echo "<tr><th>" . lang('Data') . "<td>" . html_select('data_style', $data_style, $row["data_style"]);
+echo "<tr><th>" . lang('Data') . "<td>" . html_select('data_style', $data_style, $row["data_style"], aria_label(lang('Data')));
 ?>
 </table>
 <?php adminer()->dumpPrint(); ?>
@@ -259,7 +259,7 @@ echo "<tr><th>" . lang('Data') . "<td>" . html_select('data_style', $data_style,
 $prefixes = array();
 if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has none to list even with an empty ns in the URL
 	echo "<thead><tr><th style='text-align: left;'>";
-	echo "<label class='block'><input type='checkbox' id='check-schemas' checked class='jsonly' title='" . lang('All') . "'"
+	echo "<label class='block'><input type='checkbox' id='check-schemas' checked class='jsonly'" . title_label(lang('All'), lang('Schema')) . ""
 		. on('click', 'formCheck', '^schemas\[') . ">" . lang('Schema') . "</label>";
 	echo "<tbody>\n";
 	foreach (adminer()->schemas() as $schema) {
@@ -270,9 +270,9 @@ if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has n
 } elseif (DB != "") {
 	$checked = ($TABLE != "" ? "" : " checked");
 	echo "<thead><tr>";
-	echo "<th style='text-align: left;'><label class='block'><input type='checkbox' id='check-tables'$checked class='jsonly' title='" . lang('All') . "'"
+	echo "<th style='text-align: left;'><label class='block'><input type='checkbox' id='check-tables'$checked class='jsonly'" . title_label(lang('All'), lang('Table')) . ""
 		. on('click', 'formCheck', '^tables\[') . ">" . lang('Table') . "</label>";
-	echo "<th style='text-align: right;'><label class='block'>" . lang('Data') . "<input type='checkbox' id='check-data'$checked class='jsonly' title='" . lang('All') . "'"
+	echo "<th style='text-align: right;'><label class='block'>" . lang('Data') . "<input type='checkbox' id='check-data'$checked class='jsonly'" . title_label(lang('All'), lang('Data')) . ""
 		. on('click', 'formCheck', '^data\[') . "></label>";
 	echo "<tbody>\n";
 
@@ -285,7 +285,7 @@ if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has n
 		if ($type !== null && !preg_match('~table~i', $type)) {
 			$views .= "$print\n";
 		} else {
-			echo "$print<td align='right'><label class='block'><span id='Rows-" . h($name) . "'></span>" . checkbox("data[]", $name, $checked) . "</label>\n";
+			echo "$print<td align='right'><label class='block'><span id='Rows-" . h($name) . "'></span>" . checkbox("data[]", $name, $checked, "", aria_label(lang('Data'), $name)) . "</label>\n";
 		}
 		$prefixes[$prefix]++;
 	}
@@ -300,7 +300,7 @@ if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has n
 	echo "<thead><tr><th style='text-align: left;'>";
 	echo "<label class='block'>"
 		. ($databases
-			? "<input type='checkbox' id='check-databases'" . ($TABLE == "" ? " checked" : "") . " class='jsonly' title='" . lang('All') . "'" . on('click', 'formCheck', '^databases\[') . ">"
+			? "<input type='checkbox' id='check-databases'" . ($TABLE == "" ? " checked" : "") . " class='jsonly'" . title_label(lang('All'), lang('Database')) . on('click', 'formCheck', '^databases\[') . ">"
 			: "")
 		. lang('Database')
 		. "</label>"
@@ -315,7 +315,7 @@ if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has n
 			}
 		}
 	} else {
-		echo "<tr><td><textarea name='databases' rows='10' cols='20'></textarea>";
+		echo "<tr><td><textarea name='databases'" . aria_label(lang('Database')) . " rows='10' cols='20'></textarea>";
 	}
 }
 ?>

@@ -335,6 +335,14 @@ Lang::$translations = array(
 	'Require a password verified by Adminer' => 'Az Adminer által ellenőrzött jelszót követel meg', // Claude Opus 5
 	'yes' => 'igen', // Claude Fable 5
 	'no' => 'nem', // Claude Fable 5
+	'Operator' => 'Operátor', // Claude Opus 5.5
+	'Value' => 'Érték', // Claude Opus 5.5
+	'Definition' => 'Definíció', // Claude Opus 5.5
+	'(opens in a new window)' => '(új ablakban nyílik meg)', // Claude Opus 5.5
+	'None' => 'Nincs', // Claude Opus 5.5
+	'Breadcrumb' => 'Morzsamenü', // Claude Opus 5.5
+	'unknown' => 'ismeretlen', // Claude Opus 5.5
+	'approximately' => 'körülbelül', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php hu` to update this file
