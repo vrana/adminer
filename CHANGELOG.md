@@ -1,3 +1,5 @@
+## Adminer dev
+
 ## Adminer 6.3.2 (released 2026-12-04)
 - Copy the whole query longer than 10,000 characters from the SQL command message
 - Select: Ignore sorting by columns not grouped or aggregated in a select with an aggregation function
