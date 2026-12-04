@@ -52,7 +52,7 @@
         "submodules": "@php -r \"passthru('git submodule update --init --recursive'); if (getenv('COMPOSER_DEV_MODE') !== '0') { passthru('npm install'); }\"",
         "check": [
             "phpcs --standard=conf/phpcs.xml",
-            "phpstan analyse -c conf/phpstan.neon",
+            "phpstan analyse -c conf/phpstan.neon --no-progress",
             "npx eslint -c conf/eslint.config.mjs"
         ],
         "test": [
