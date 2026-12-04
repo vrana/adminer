@@ -231,7 +231,7 @@ class AdminerImportCsv extends Adminer\Plugin {
 				}
 				$val_type = $this->_valueType($val);
 				$type = $this->_commonType($type, $val_type);
-				$chars = max($chars, $this->_strlen($val));
+				$chars = max($chars, Adminer\utf8_length($val));
 				if ($val_type == "int") {
 					$big = $big || $val > 2147483647 || $val < -2147483648;
 					$integers = max($integers, strlen(ltrim($val, "-")));
@@ -309,7 +309,7 @@ class AdminerImportCsv extends Adminer\Plugin {
 		if (preg_match('~^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T][0-9]{2}:[0-9]{2}(:[0-9]{2})?(\.[0-9]+)?$~', $val)) { // time zone is not accepted, it would be lost
 			return "datetime";
 		}
-		return (strpos($val, "\n") !== false || $this->_strlen($val) > 200 ? "text" : "varchar");
+		return (strpos($val, "\n") !== false || Adminer\utf8_length($val) > 200 ? "text" : "varchar");
 	}
 
 	/** Get type usable for values of two types
@@ -357,14 +357,6 @@ class AdminerImportCsv extends Adminer\Plugin {
 		}
 		$types = array("float" => "double", "text" => "mediumtext"); // MySQL
 		return ($types[$type] ?: $type);
-	}
-
-	/** Get length of a string in characters, the string must be in UTF-8
-	* @param string $val
-	* @return int
-	*/
-	protected function _strlen($val) {
-		return strlen(preg_replace('~[\x80-\xBF]~', '', $val)); // continuation bytes don't start a character
 	}
 
 	protected $translations = array(
