@@ -154,8 +154,7 @@ if (adminer()->homepage()) {
 			$asc_columns = array('Engine', 'Collation', 'Comment'); // the other columns are sorted descending
 			foreach ($columns as $key => $column) {
 				echo "<th" . ($order == $key ? " aria-sort='" . (in_array($key, $asc_columns) ? "ascending" : "descending") . "'" : "")
-					. "><a href='" . h($me) . "order=$key'>" . preg_replace('~^[^<]+~', "<span id='th-$key'>\\0</span>", $column[0]) . "</a>" // the id names the values of the column, the label precedes doc_link()
-					. ($column[1] ? "<span id='action-$key' hidden>$column[2]</span>" : "") // the action of the links in the column
+					. "><a href='" . h($me) . "order=$key'>$column[0]</a>"
 				;
 			}
 			echo "<tbody>\n";
@@ -172,11 +171,11 @@ if (adminer()->homepage()) {
 			foreach ($tables_list as $name => $status) {
 				$view = ($full ? is_view($status) : $status !== null && !preg_match('~table|sequence~i', $status));
 				$status = ($full ? $status : array('Engine' => $status));
-				$id = h("Table-" . $name);
-				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", "", "", $id); // "$name" to check numeric table names
+				// the checkbox is named by the kind of the object and its name
+				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", aria_label(($view ? lang('View') : lang('Table')), $name)); // "$name" to check numeric table names
 				echo '<th class="sticky">' . (support("table") || support("indexes")
-					? "<a href='" . h(ME) . "table=" . url_escape($name) . "'" . title_label(lang('Show structure'), $name) . "><span id='$id'>" . h($name) . '</span></a>'
-					: "<span id='$id'>" . h($name) . "</span>"
+					? "<a href='" . h(ME) . "table=" . url_escape($name) . "'" . title_label(lang('Show structure'), $name) . ">" . h($name) . '</a>'
+					: h($name)
 				);
 				if ($view && !preg_match('~materialized~i', $status['Engine'])) {
 					$title = lang('View');
@@ -194,12 +193,11 @@ if (adminer()->homepage()) {
 						}
 					}
 					foreach ($columns as $key => $column) {
-						$id = " id='$key-" . h($name) . "'"; // the value is replaced by ajaxSetHtml()
-						$labelled_by = " aria-labelledby='action-$key Table-" . h($name) . " th-$key $key-" . h($name) . "'"; // the action, the table, the column and the value
+						$id = " id='$key-" . h($name) . "'";
 						$val = idx($status, $key, '?');
-						echo ($column[1]
-							? "<td align='right' title='$column[2]'>" . ($key == "Index_length" && $status["invalid_index"] ? "<span class='error'>INVALID</span> " : "")
-								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$labelled_by><span$id>" . format_status($status, $key) . "</span></a>"
+						echo ($column[1] // the value links are named by their action and the table
+							? "<td align='right'>" . ($key == "Index_length" && $status["invalid_index"] ? "<span class='error'>INVALID</span> " : "")
+								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$id" . title_label($column[2], $name) . ">" . format_status($status, $key) . "</a>"
 							: "<td$id>" . ($val === '?' ? sr_symbol('?', lang('unknown')) : h($val)) . ($key == "Comment" && $status["Error"] ? " <span class='error'>" . h($status["Error"]) . "</span>" : "")
 						);
 					}
