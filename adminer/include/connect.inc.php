@@ -59,7 +59,7 @@ if (
 		}
 		if ($databases) {
 			$scheme = support("scheme");
-			echo "<form method='post'>\n";
+			echo "<form role='none' method='post'>\n";
 			echo "<table class='checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 			echo "<thead><tr>"
 				. (support("database") ? "<td class='hover'>" : "")
@@ -121,7 +121,7 @@ if (
 			};
 
 			echo "<div class='plugins'>\n";
-			echo "<h3>" . lang('Loaded plugins') . "</h3>\n<ul>\n";
+			echo "<h3 aria-level='2'>" . lang('Loaded plugins') . "</h3>\n<ul>\n";
 			foreach ($plugins as $plugin) {
 				$reflection = new \ReflectionObject($plugin);
 				$description = Plugins::describe($plugin);

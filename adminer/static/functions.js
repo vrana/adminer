@@ -598,7 +598,12 @@ function bodyClick(event) {
 	const target = event.target;
 	const toggler = target.closest && target.closest('.toggle'); // closest && - the target can be a text node, e.g. from fire()
 	if (toggler) {
-		toggle(toggler.getAttribute('href').slice(1));
+		const id = toggler.getAttribute('href').slice(1);
+		toggle(id);
+		const el = qs('#' + id);
+		if (el) {
+			toggler.setAttribute('aria-expanded', !el.classList.contains('hidden'));
+		}
 		event.preventDefault();
 	}
 	if (target.closest && target.closest('#ajaxstatus')) { // the user works with the message, keep it on the screen

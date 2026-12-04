@@ -211,7 +211,7 @@ if ($max_columns) {
 }
 ?>
 
-<form method="post" id="form">
+<form role="none" method="post" id="form">
 <p>
 <?php
 if (support("columns") || $TABLE == "") {

@@ -295,7 +295,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 									$warnings = ($_POST["only_errors"] ? "" : driver()->warnings());
 									$warnings_id = "warnings-$commands";
 									if ($warnings) {
-										$time .= ", <a href='#$warnings_id' class='toggle'>" . lang('Warnings') . "</a>";
+										$time .= ", <a href='#$warnings_id' class='toggle' aria-controls='$warnings_id' aria-expanded='false'>" . lang('Warnings') . "</a>";
 									}
 									$explain = "";
 									$explain_id = "explain-$commands";
@@ -305,7 +305,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 										$edit = !$_POST["only_errors"]; // the values can be modified only if the Save button is printed
 										if ($edit) {
 											// the result must be inside the form to send the modified values
-											echo "<form method='post'>\n";
+											echo "<form role='none' method='post'>\n";
 										}
 										$orgtables = print_select_result($result, $connection2, array(), $num_rows, $edit);
 										if (!$_POST["only_errors"]) {
@@ -313,7 +313,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 											echo "<p class='sql-footer'>" . ($num_rows ? ($limit && $num_rows > $limit ? lang('%d / ', $limit) : "") . lang('%d row(s)', $num_rows) : "");
 											echo $time;
 											if ($connection2 && preg_match("~^($space|\\()*+SELECT\\b~i", $q) && ($explain = adminer()->explain($connection2, $q, $orgtables)) != "") {
-												echo ", <a href='#$explain_id' class='toggle'>Explain</a>";
+												echo ", <a href='#$explain_id' class='toggle' aria-controls='$explain_id' aria-expanded='false'>Explain</a>";
 											}
 											if ($edit) { // at least one value can be modified
 												// the button must precede the export button, the implicit submission uses the first one
@@ -322,7 +322,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 												;
 											}
 											$id = "export-$commands";
-											echo ", <a href='#$id' class='toggle'>" . lang('Export') . "</a><span id='$id' class='hidden'>: "
+											echo ", <a href='#$id' class='toggle' aria-controls='$id' aria-expanded='false'>" . lang('Export') . "</a><span id='$id' class='hidden'>: "
 												. html_select("output", adminer()->dumpOutput(), $adminer_export["output"]) . " "
 												. html_select("format", adminer()->dumpFormat(), $adminer_export["format"])
 												. input_hidden("query", $q)
@@ -379,7 +379,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 }
 ?>
 
-<form method="post" enctype="multipart/form-data" id="form"<?php
+<form role="none" method="post" enctype="multipart/form-data" id="form"<?php
 $upload_progress = "";
 if (!isset($_GET["import"])) {
 	echo on('submit', 'sqlSubmit', remove_from_uri("sql|limit|error_stops|only_errors|history"), adminer()->sqlUrlLength());

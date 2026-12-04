@@ -65,7 +65,7 @@ page_header(
 );
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <p><label><?php echo lang('Name'); ?>: <input name="name" value="<?php echo h($row["name"]); ?>" data-maxlength="64" autocapitalize="off"></label>
 <?php echo (support("materializedview") ? " " . checkbox("materialized", 1, $row["materialized"], lang('Materialized view')) : ""); ?>
 <p><?php textarea("select", $row["select"], 10, 80, JUSH, 0, lang('Definition')); ?>

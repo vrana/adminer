@@ -48,13 +48,13 @@ function tables_links(array $tables): void {
 
 $inherits = driver()->inheritsFrom($TABLE);
 if ($inherits) {
-	echo "<h3>" . lang('Inherits from') . "</h3>\n";
+	echo "<h3 aria-level='2'>" . lang('Inherits from') . "</h3>\n";
 	tables_links($inherits);
 }
 
 if (support("indexes") && driver()->supportsIndex($table_status)) {
 	echo "<div>\n";
-	echo "<h3 id='indexes'>" . lang('Indexes') . "</h3>\n";
+	echo "<h3 aria-level='2' id='indexes'>" . lang('Indexes') . "</h3>\n";
 	$indexes = indexes($TABLE);
 	if ($indexes) {
 		adminer()->tableIndexesPrint($indexes, $table_status);
@@ -68,7 +68,7 @@ if (support("indexes") && driver()->supportsIndex($table_status)) {
 if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 	if (fk_support($table_status)) {
 		echo "<div>\n";
-		echo "<h3 id='foreign-keys'>" . lang('Foreign keys') . "</h3>\n";
+		echo "<h3 aria-level='2' id='foreign-keys'>" . lang('Foreign keys') . "</h3>\n";
 		$foreign_keys = foreign_keys($TABLE);
 		$alterable = function_exists('Adminer\alter_table'); // IGDB only reads foreign keys
 		if ($foreign_keys) {
@@ -101,7 +101,7 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 
 	if (support("check")) {
 		echo "<div>\n";
-		echo "<h3 id='checks'>" . lang('Checks') . "</h3>\n";
+		echo "<h3 aria-level='2' id='checks'>" . lang('Checks') . "</h3>\n";
 		$check_constraints = driver()->checkConstraints($TABLE);
 		if ($check_constraints) {
 			echo "<table>\n";
@@ -120,7 +120,7 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 
 if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->supportsAlterTable($table_status)) {
 	echo "<div>\n";
-	echo "<h3 id='triggers'>" . lang('Triggers') . "</h3>\n";
+	echo "<h3 aria-level='2' id='triggers'>" . lang('Triggers') . "</h3>\n";
 	$triggers = triggers($TABLE);
 	if ($triggers) {
 		echo "<table>\n";
@@ -142,13 +142,13 @@ if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->su
 
 $shadow = driver()->shadowTables($TABLE);
 if ($shadow) {
-	echo "<h3 id='shadow-tables'>" . lang('Shadow tables') . "</h3>\n";
+	echo "<h3 aria-level='2' id='shadow-tables'>" . lang('Shadow tables') . "</h3>\n";
 	tables_links($shadow);
 }
 
 $inherited = driver()->inheritedTables($TABLE);
 if ($inherited) {
-	echo "<h3 id='partitions'>" . lang('Inherited by') . "</h3>\n";
+	echo "<h3 aria-level='2' id='partitions'>" . lang('Inherited by') . "</h3>\n";
 	$partition = driver()->partitionsInfo($TABLE);
 	if ($partition) {
 		echo "<p><code class='sql jush-" . JUSH . "'>BY " . h("$partition[partition_by]($partition[partition])") . "</code>\n";

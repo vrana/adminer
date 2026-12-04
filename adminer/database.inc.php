@@ -69,7 +69,7 @@ if ($_POST) {
 }
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <p>
 <?php
 echo ($_POST["add"] || strpos($name, "\n")

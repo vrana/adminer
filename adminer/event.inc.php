@@ -49,7 +49,7 @@ page_header(
 );
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <table class="layout">
 <tr><th><label for="EVENT_NAME"><?php echo lang('Name'); ?></label><td><input name="EVENT_NAME" id="EVENT_NAME" value="<?php echo h($row["EVENT_NAME"]); ?>" data-maxlength="64" autocapitalize="off">
 <tr><th title="datetime"><label for="STARTS"><?php echo lang('Start'); ?></label><td><input name="STARTS" id="STARTS" value="<?php echo h("$row[EXECUTE_AT]$row[STARTS]"); ?>">

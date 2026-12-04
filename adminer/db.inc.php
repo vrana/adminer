@@ -82,7 +82,7 @@ if (adminer()->homepage()) {
 		$order = $_GET["order"];
 		$full = ($order || support("fast_status")); // whether to print the full table_status() without a background request
 		echo "<div>\n";
-		echo "<h3 id='tables-views'>" . lang('Tables and views') . "</h3>\n";
+		echo "<h3 aria-level='2' id='tables-views'>" . lang('Tables and views') . "</h3>\n";
 		$tables_list = ($full ? table_status() : tables_list());
 		$filter = $_GET["filter"]; // sent by the Ctrl+K box without JavaScript
 		if ($filter != "") {
@@ -95,7 +95,7 @@ if (adminer()->homepage()) {
 		if (!$tables_list) {
 			echo "<p class='message'>" . lang('No tables.') . "\n";
 		} else {
-			echo "<form method='post'>\n";
+			echo "<form role='none' method='post'>\n";
 			if (support("table")) {
 				echo "<fieldset><legend>" . lang('Search data in tables') . " <span id='selected2'></span></legend><div>";
 				$op = idx($_POST, "op", JUSH == "elastic" ? "should" : "LIKE %%");
@@ -261,7 +261,7 @@ if (adminer()->homepage()) {
 
 		if (support("routine")) {
 			echo "<div>\n";
-			echo "<h3 id='routines'>" . lang('Routines') . "</h3>\n";
+			echo "<h3 aria-level='2' id='routines'>" . lang('Routines') . "</h3>\n";
 			$routines = routines();
 			if ($routines) {
 				echo "<table class='odds'>\n";
@@ -288,7 +288,7 @@ if (adminer()->homepage()) {
 
 		if (support("sequence")) {
 			echo "<div>\n";
-			echo "<h3 id='sequences'>" . lang('Sequences') . "</h3>\n";
+			echo "<h3 aria-level='2' id='sequences'>" . lang('Sequences') . "</h3>\n";
 			// not information_schema.sequences which omits the sequences of identity columns
 			$sequences = get_vals("SELECT relname FROM pg_class WHERE relkind = 'S' AND relnamespace = " . driver()->nsOid . " ORDER BY relname");
 			if ($sequences) {
@@ -305,7 +305,7 @@ if (adminer()->homepage()) {
 
 		if (support("type")) {
 			echo "<div>\n";
-			echo "<h3 id='user-types'>" . lang('User types') . "</h3>\n";
+			echo "<h3 aria-level='2' id='user-types'>" . lang('User types') . "</h3>\n";
 			$user_types = types();
 			if ($user_types) {
 				echo "<table class='odds'>\n";
@@ -321,7 +321,7 @@ if (adminer()->homepage()) {
 
 		if (support("event")) {
 			echo "<div>\n";
-			echo "<h3 id='events'>" . lang('Events') . "</h3>\n";
+			echo "<h3 aria-level='2' id='events'>" . lang('Events') . "</h3>\n";
 			$rows = get_rows("SHOW EVENTS");
 			if ($rows) {
 				echo "<table>\n";
@@ -351,7 +351,7 @@ JOIN pg_namespace n ON n.oid = e.extnamespace
 ORDER BY e.extname"); // not extnamespace::regnamespace which needs PostgreSQL 9.5
 		if ($extensions) {
 			echo "<div>\n";
-			echo "<h3 id='extensions'>" . lang('Extensions') . "</h3>\n";
+			echo "<h3 aria-level='2' id='extensions'>" . lang('Extensions') . "</h3>\n";
 			echo "<table class='odds'>\n";
 			echo "<thead><tr><th>" . lang('Name') . "<th>" . lang('Version') . "<th>" . lang('Schema') . "<th>" . lang('Comment') . "<tbody>\n";
 			foreach ($extensions as $row) {

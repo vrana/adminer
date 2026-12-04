@@ -154,7 +154,7 @@ if ($row) {
 }
 
 ?>
-<form method="post">
+<form role="none" method="post">
 <table class="layout">
 <tr><th><label for="host"><?php echo lang('Server'); ?></label><td><input name="host" id="host" data-maxlength="60" value="<?php echo h($row["host"]); ?>" autocapitalize="off">
 <tr><th><label for="user"><?php echo lang('Username'); ?></label><td><input name="user" id="user" data-maxlength="80" value="<?php echo h($row["user"]); ?>" autocapitalize="off">

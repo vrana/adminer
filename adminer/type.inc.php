@@ -107,7 +107,7 @@ if (!$row) {
 }
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <p>
 <?php
 echo "<label>" . lang('Name') . ": <input name='name' value='" . h($row['name']) . "' autocapitalize='off'></label>\n";

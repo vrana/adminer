@@ -170,7 +170,7 @@ function confirm(string $message = ""): string {
 */
 function print_fieldset(string $id, string $legend, $visible = false): void {
 	echo "<fieldset><legend>";
-	echo "<a href='#fieldset-$id' class='toggle'>$legend</a>";
+	echo "<a href='#fieldset-$id' class='toggle' aria-controls='fieldset-$id' aria-expanded='" . ($visible ? "true" : "false") . "'>$legend</a>";
 	echo "</legend>";
 	echo "<div id='fieldset-$id'" . ($visible ? "" : " class='hidden'") . ">\n";
 }
@@ -552,7 +552,7 @@ function edit_form(string $table, array $fields, $row, ?bool $update, string $er
 		echo "<p class='error'>" . lang('No rows.') . "\n";
 		return;
 	}
-	echo "<form method='post' enctype='multipart/form-data' id='form'>\n";
+	echo "<form role='none' method='post' enctype='multipart/form-data' id='form'>\n";
 	$editable = false;
 	// the WHERE condition in the URL is not updated after saving so changing these values would break Save and continue editing
 	$where_columns = ($update && !isset($_GET["select"]) ? where_columns($fields) : array());

@@ -42,7 +42,7 @@ if (!$row) {
 }
 ?>
 
-<form method="post">
+<form role="none" method="post">
 <p><input name="name"<?php echo aria_label(lang('Name')); ?> autofocus value="<?php echo h($row["name"]); ?>" autocapitalize="off">
 <input type='submit' value='<?php echo lang('Save'); ?>'>
 <?php

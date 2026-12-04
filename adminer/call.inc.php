@@ -96,7 +96,7 @@ if ($is_trigger) {
 
 } else {
 ?>
-<form method="post">
+<form role="none" method="post">
 <?php
 if ($in) {
 	echo "<table class='layout'>\n";

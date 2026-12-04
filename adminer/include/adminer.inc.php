@@ -350,7 +350,7 @@ class Adminer {
 		$return = "\n";
 		if (!$failed && ($warnings = driver()->warnings())) {
 			$id = "warnings";
-			$return = ", <a href='#$id' class='toggle'>" . lang('Warnings') . "</a>"
+			$return = ", <a href='#$id' class='toggle' aria-controls='$id' aria-expanded='false'>" . lang('Warnings') . "</a>"
 				. "$return<div id='$id' class='hidden'>\n$warnings</div>\n"
 			;
 		}
@@ -845,10 +845,10 @@ class Adminer {
 		}
 		$history[$_GET["db"]][] = array($query, time(), $time); // not DB - $_GET["db"] is changed in database.inc.php //! respect $_GET["ns"]
 		$sql_id = "sql-" . count($history[$_GET["db"]]);
-		$return = "<a href='#$sql_id' class='toggle'>" . lang('SQL command') . "</a> " . copy_icon() . "\n";
+		$return = "<a href='#$sql_id' class='toggle' aria-controls='$sql_id' aria-expanded='false'>" . lang('SQL command') . "</a> " . copy_icon() . "\n";
 		if (!$failed && ($warnings = driver()->warnings())) {
 			$id = "warnings-" . count($history[$_GET["db"]]);
-			$return = "<a href='#$id' class='toggle'>" . lang('Warnings') . "</a>, $return<div id='$id' class='hidden'>\n$warnings</div>\n";
+			$return = "<a href='#$id' class='toggle' aria-controls='$id' aria-expanded='false'>" . lang('Warnings') . "</a>, $return<div id='$id' class='hidden'>\n$warnings</div>\n";
 		}
 		return " <span class='time'>" . @date("H:i:s") . "</span>" // @ - time zone may be not set
 			. " $return<div id='$sql_id' class='hidden'><pre><code class='jush-" . JUSH . "'"
@@ -1215,7 +1215,7 @@ class Adminer {
 	* @param string $missing can be "auth" if there is no database connection, "db" if there is no database selected, "ns" with invalid schema
 	*/
 	function navigation(string $missing): void {
-		echo "<h1>" . adminer()->name() . " <span class='version'>" . VERSION;
+		echo "<h1 aria-level='2'>" . adminer()->name() . " <span class='version'>" . VERSION;
 		$new_version = $_COOKIE["adminer_version"];
 		$version_text = (version_compare(VERSION, $new_version) < 0 ? h($new_version) : "") . version_iframe();
 		// an empty link would be an unnamed stop for keyboard and screen readers, verifyVersion() shows it
@@ -1382,7 +1382,7 @@ class Adminer {
 		if (DB && $databases && !in_array(DB, $databases)) {
 			array_unshift($databases, DB);
 		}
-		echo "<form>\n<p id='dbs'>\n";
+		echo "<form role='none'>\n<p id='dbs'>\n";
 		hidden_fields_get();
 		$db_events = on('mousedown', 'dbMouseDown') . on('change', 'dbChange');
 		echo "<label title='" . lang('Database') . "'>" . lang('DB') . ": " . ($databases

@@ -55,7 +55,7 @@ $trigger_change = on('change', 'triggerChange', "^$name_re$", $name_pattern);
 $of_input = on('input', 'triggerChange', "^$name_re$", $name_pattern);
 ?>
 
-<form method="post" id="form">
+<form role="none" method="post" id="form">
 <table class="layout">
 <tr><th id="label-timing"><?php echo lang('Time'); ?>
 <td><?php echo html_select("Timing", $trigger_options["Timing"], $row["Timing"], $trigger_change, "label-timing"); ?>
