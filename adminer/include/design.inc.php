@@ -82,6 +82,7 @@ const numberFormat = '" . js_escape(lang('#,##0')) . "';
 const numberDigits = '" . js_escape(lang('0123456789')) . "';
 const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 	echo "<div id='help' class='jush-" . JUSH . " jsonly hidden'" . on('mouseover', 'helpKeep') . on('mouseout', 'helpMouseout') . "></div>\n";
+	echo "<span id='new-window' hidden>" . lang('(opens in a new window)') . "</span>\n"; // the description of target_blank()
 	echo "<div id='content'>\n";
 	echo "<span id='menuopen' class='jsonly'" . on('click', 'menuToggle') . "><button title='" . lang('Menu') . "' class='icon icon-move' aria-expanded='false'></button></span>\n";
 	if ($breadcrumb !== null) {

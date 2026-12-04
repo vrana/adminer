@@ -436,9 +436,9 @@ if (!$columns && support("table")) {
 					$sortable = isset($field["privileges"]["order"]) || $val["fun"];
 					echo ($sortable ? "<a href='" . h($href . ($sorted && $sort_column == $order[0] ? $desc : '')) . "'>$fun</a>" : $fun);
 					echo doc_link(array(JUSH => idx($field, "doc")));
-					$menu = ($sortable ? "<a href='" . h($href . $desc) . "' title='" . lang('descending') . "' class='text'> ↓</a>" : '');
+					$menu = ($sortable ? "<a href='" . h($href . $desc) . "' title='" . lang('descending') . "'" . aria_label(lang('descending'), $key) . " class='text'> ↓</a>" : '');
 					if (!$val["fun"] && isset($field["privileges"]["where"])) {
-						$menu .= "<a href='#fieldset-search' title='" . lang('Search') . "' class='text jsonly'" . on('click', 'selectSearch', $key) . "> =</a>";
+						$menu .= "<a href='#fieldset-search' title='" . lang('Search') . "'" . aria_label(lang('Search'), $key) . " class='text jsonly'" . on('click', 'selectSearch', $key) . "> =</a>";
 					}
 					echo ($menu ? "<span class='column'>$menu</span>" : "");
 				}
@@ -506,6 +506,7 @@ if (!$columns && support("table")) {
 					}
 				}
 				$unique_idf = "";
+				$row_label = row_label($unique_array);
 				$i = 0;
 				foreach ($unique_array as $key => $val) {
 					$result_column = idx($result_columns, $key, array()); // the columns added to identify the row are not selected
@@ -532,8 +533,8 @@ if (!$columns && support("table")) {
 					}
 				}
 				echo "<tr>" . (!$group && $select ? "" : "<td class='hover check sticky'>"
-					. ($is_group || information_schema(DB) ? "" : "<a href='" . h(ME . "edit=" . url_escape($TABLE) . $unique_idf) . "' class='edit'>" . lang('edit') . "</a> ")
-					. checkbox("check[]", substr($unique_idf, 1), in_array(substr($unique_idf, 1), (array) $_POST["check"]))
+					. ($is_group || information_schema(DB) ? "" : "<a href='" . h(ME . "edit=" . url_escape($TABLE) . $unique_idf) . "' class='edit'" . aria_label(lang('edit'), $row_label) . ">" . lang('edit') . "</a> ")
+					. checkbox("check[]", substr($unique_idf, 1), in_array(substr($unique_idf, 1), (array) $_POST["check"]), "", aria_label($row_label))
 				);
 
 				foreach ($row as $key => $val) {
@@ -603,8 +604,8 @@ if (!$columns && support("table")) {
 						if (($_GET["modify"] && $editable && $edit_val !== null) || $posted !== null) {
 							$h_value = h($posted !== null ? $posted : $edit_val);
 							echo ">" . ($text
-								? "<textarea name='$id' cols='30' rows='" . (substr_count($edit_val, "\n") + 1) . "'>\n$h_value</textarea>" // \n to preserve the leading newline
-								: "<input name='$id' value='$h_value' size='$lengths[$key]'>"
+								? "<textarea name='$id'" . aria_label($key, $row_label) . " cols='30' rows='" . (substr_count($edit_val, "\n") + 1) . "'>\n$h_value</textarea>" // \n to preserve the leading newline
+								: "<input name='$id'" . aria_label($key, $row_label) . " value='$h_value' size='$lengths[$key]'>"
 							);
 						} else {
 							$long = strpos($html, "<i>…</i>");
@@ -731,8 +732,8 @@ if (!$columns && support("table")) {
 				if ($format) {
 					print_fieldset("export", lang('Export') . " <span id='selected2'></span>");
 					$output = adminer()->dumpOutput();
-					echo ($output ? html_select("output", $output, $adminer_import["output"]) . " " : "");
-					echo html_select("format", $format, $adminer_import["format"]);
+					echo ($output ? html_select("output", $output, $adminer_import["output"], aria_label(lang('Output'))) . " " : "");
+					echo html_select("format", $format, $adminer_import["format"], aria_label(lang('Format')));
 					echo " <input type='submit' name='export' value='" . lang('Export') . "'>\n";
 					echo "</div></fieldset>\n";
 				}
@@ -746,8 +747,8 @@ if (!$columns && support("table")) {
 				echo "<a href='#import' class='toggle'>" . lang('Import') . "</a>";
 				echo "<span id='import'" . ($_POST["import"] ? "" : " class='hidden'") . ">: ";
 				echo ($upload_progress ? input_hidden(ini_get("session.upload_progress.name"), $upload_progress) : "");
-				echo file_input(" name='csv_file'", " "
-					. html_select("separator", array("csv" => "CSV,", "csv;" => "CSV;", "tsv" => "TSV"), $adminer_import["format"])
+				echo file_input(" name='csv_file'" . aria_label(lang('File upload')), " "
+					. html_select("separator", array("csv" => "CSV,", "csv;" => "CSV;", "tsv" => "TSV"), $adminer_import["format"], aria_label(lang('Format')))
 					. " <input type='submit' name='import' value='" . lang('Import') . "'>"
 					. ($upload_progress ? " <progress class='jsonly hidden' max='1' value='0'></progress>" : ""))
 				;

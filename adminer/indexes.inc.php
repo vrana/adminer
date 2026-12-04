@@ -195,17 +195,17 @@ foreach ($row["indexes"] as $index) {
 				);
 				echo doc_link(array('pgsql' => 'indexes-opclass.html'));
 			}
-			echo (support("descidx") ? checkbox("indexes[$j][descs][$i]", 1, idx($index["descs"], $key), lang('descending')) : "");
+			echo (support("descidx") ? checkbox("indexes[$j][descs][$i]", 1, idx($index["descs"], $key), lang('descending'), " aria-describedby='index-$j'") : "");
 			echo "<br>";
 			echo "</span></span>";
 			$i++;
 		}
 
-		echo "<td><input name='indexes[$j][name]' value='" . h($index["name"]) . "' autocapitalize='off' aria-labelledby='label-name'>\n";
+		echo "<td><input name='indexes[$j][name]' id='index-$j' value='" . h($index["name"]) . "' autocapitalize='off' aria-labelledby='label-name'>\n";
 		if (support("partial_indexes")) {
 			echo "<td$idxopts><input name='indexes[$j][partial]' value='" . h($index["partial"]) . "' autocapitalize='off' aria-labelledby='label-condition'>\n";
 		}
-		echo "<td>" . icon("cross", "drop_col[$j]", "x", lang('Remove'), on('click', 'editingRemoveRow', 'indexes$1[type]'));
+		echo "<td>" . icon("cross", "drop_col[$j]", "x", lang('Remove'), " aria-describedby='index-$j'" . on('click', 'editingRemoveRow', 'indexes$1[type]'));
 		echo (idx($indexes[$index["name"]], "invalid") ? " <span class='error'>INVALID</span>" : ""); // rows from $_POST don't carry the flag
 		echo "\n";
 	}

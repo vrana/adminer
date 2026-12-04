@@ -99,9 +99,9 @@ if (adminer()->homepage()) {
 			if (support("table")) {
 				echo "<fieldset><legend>" . lang('Search data in tables') . " <span id='selected2'></span></legend><div>";
 				$op = idx($_POST, "op", JUSH == "elastic" ? "should" : "LIKE %%");
-				echo html_select("op", adminer()->operators(), $op);
+				echo html_select("op", adminer()->operators(), $op, aria_label(lang('Operator')));
 				$query = ($_POST ? $_POST["query"] : $_GET["query"]); // GET is used by the Ctrl+K box
-				echo " <input type='search' name='query' value='" . h($query != "" ? $query : $filter) . "'" . on('keydown', 'submitKeydown', 'search') . ">";
+				echo " <input type='search' name='query'" . aria_label(lang('Search data in tables')) . " value='" . h($query != "" ? $query : $filter) . "'" . on('keydown', 'submitKeydown', 'search') . ">";
 				echo " <input type='submit' name='search' value='" . lang('Search') . "'>\n";
 				echo "</div></fieldset>\n";
 				if (!$error && (!$_POST || $_POST["search"]) && $query != "") {
@@ -154,7 +154,7 @@ if (adminer()->homepage()) {
 			$asc_columns = array('Engine', 'Collation', 'Comment'); // the other columns are sorted descending
 			foreach ($columns as $key => $column) {
 				echo "<th" . ($order == $key ? " aria-sort='" . (in_array($key, $asc_columns) ? "ascending" : "descending") . "'" : "")
-					. "><a href='" . h($me) . "order=$key'>$column[0]</a>"
+					. "><a href='" . h($me) . "order=$key'>" . preg_replace('~^[^<]+~', "<span id='th-$key'>\\0</span>", $column[0]) . "</a>" // the id names the values of the column, the label precedes doc_link()
 				;
 			}
 			echo "<tbody>\n";
@@ -181,7 +181,7 @@ if (adminer()->homepage()) {
 					$title = lang('View');
 					echo '<td colspan="' . (count($columns) - (support("comment") ? 2 : 1)) . '">'
 						. (support("view") ? "<a href='" . h(ME) . "view=" . url_escape($name) . "' title='" . lang('Alter view') . "'>$title</a>" : $title);
-					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "' title='" . lang('Select data') . "'>?</a>";
+					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "' title='" . lang('Select data') . "'" . aria_label(lang('Select data'), $name) . ">?</a>";
 					if (support("comment")) {
 						echo '<td>' . h($status['Comment']);
 					}
@@ -194,9 +194,10 @@ if (adminer()->homepage()) {
 					}
 					foreach ($columns as $key => $column) {
 						$id = " id='$key-" . h($name) . "'";
+						$labelled_by = " aria-labelledby='$key-" . h($name) . " th-$key Table-" . h($name) . "'"; // the value, the column and the table, the title describes the action
 						echo ($column[1]
 							? "<td align='right'>" . ($key == "Index_length" && $status["invalid_index"] ? "<span class='error'>INVALID</span> " : "")
-								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$id title='$column[2]'>" . format_status($status, $key) . "</a>"
+								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$id$labelled_by title='$column[2]'>" . format_status($status, $key) . "</a>"
 							: "<td$id>" . h(idx($status, $key, '?')) . ($key == "Comment" && $status["Error"] ? " <span class='error'>" . h($status["Error"]) . "</span>" : "")
 						);
 					}
@@ -241,8 +242,8 @@ if (adminer()->homepage()) {
 				if (count($databases) != 1 && function_exists('Adminer\move_tables')) {
 					echo "<fieldset><legend>" . lang('Move to another database') . " <span id='selected3'></span></legend><div>";
 					$db = (isset($_POST["target"]) ? $_POST["target"] : (support("scheme") ? $_GET["ns"] : DB));
-					echo ($databases ? html_select("target", $databases, $db) : '<input name="target" value="' . h($db) . '" autocapitalize="off">');
-					echo "</label> <input type='submit' name='move' value='" . lang('Move') . "'>";
+					echo ($databases ? html_select("target", $databases, $db, aria_label(lang('Target'))) : '<input name="target"' . aria_label(lang('Target')) . ' value="' . h($db) . '" autocapitalize="off">');
+					echo " <input type='submit' name='move' value='" . lang('Move') . "'>";
 					echo (support("copy") ? " <input type='submit' name='copy' value='" . lang('Copy') . "'> " . checkbox("overwrite", 1, $_POST["overwrite"], lang('overwrite')) : "");
 					echo "</div></fieldset>\n";
 				}
@@ -273,8 +274,8 @@ if (adminer()->homepage()) {
 					;
 					echo '<td>' . h($row["ROUTINE_TYPE"]);
 					echo '<td>' . h($row["DTD_IDENTIFIER"]);
-					echo '<td class="hover"><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'function=' : 'procedure=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '">'
-						. lang('Alter') . "</a>";
+					echo '<td class="hover"><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'function=' : 'procedure=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
+						. aria_label(lang('Alter'), $row["ROUTINE_NAME"]) . '>' . lang('Alter') . "</a>";
 				}
 				echo "</table>\n";
 			}
@@ -332,7 +333,7 @@ if (adminer()->homepage()) {
 						? lang('At given time') . "<td>" . h($row["Execute at"])
 						: lang('Every') . " " . h($row["Interval value"]) . " " . h($row["Interval field"]) . "<td>" . h($row["Starts"]));
 					echo "<td>" . h($row["Ends"]);
-					echo '<td class="hover"><a href="' . h(ME) . 'event=' . url_escape($row["Name"]) . '">' . lang('Alter') . '</a>';
+					echo '<td class="hover"><a href="' . h(ME) . 'event=' . url_escape($row["Name"]) . '"' . aria_label(lang('Alter'), $row["Name"]) . '>' . lang('Alter') . '</a>';
 				}
 				echo "</table>\n";
 				$event_scheduler = get_val("SELECT @@event_scheduler");

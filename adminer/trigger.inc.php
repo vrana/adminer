@@ -57,15 +57,15 @@ $of_input = on('input', 'triggerChange', "^$name_re$", $name_pattern);
 
 <form method="post" id="form">
 <table class="layout">
-<tr><th><?php echo lang('Time'); ?>
-<td><?php echo html_select("Timing", $trigger_options["Timing"], $row["Timing"], $trigger_change); ?>
-<tr><th><?php echo lang('Event'); ?><td><?php echo html_select("Event", $trigger_options["Event"], $row["Event"], $trigger_change); ?>
-<?php echo (in_array("UPDATE OF", $trigger_options["Event"]) ? " <input name='Of' value='" . h($row["Of"]) . "' class='hidden'$of_input>": ""); ?>
-<tr><th><?php echo lang('Type'); ?><td><?php echo html_select("Type", $trigger_options["Type"], $row["Type"], $trigger_change); ?>
-<tr><th><?php echo lang('Name'); ?><td><input name="Trigger" value="<?php echo h($row["Trigger"]); ?>" data-maxlength="64" autocapitalize="off">
+<tr><th id="label-timing"><?php echo lang('Time'); ?>
+<td><?php echo html_select("Timing", $trigger_options["Timing"], $row["Timing"], $trigger_change, "label-timing"); ?>
+<tr><th id="label-event"><?php echo lang('Event'); ?><td><?php echo html_select("Event", $trigger_options["Event"], $row["Event"], $trigger_change, "label-event"); ?>
+<?php echo (in_array("UPDATE OF", $trigger_options["Event"]) ? " <input name='Of'" . aria_label(lang('Column')) . " value='" . h($row["Of"]) . "' class='hidden'$of_input>": ""); ?>
+<tr><th id="label-type"><?php echo lang('Type'); ?><td><?php echo html_select("Type", $trigger_options["Type"], $row["Type"], $trigger_change, "label-type"); ?>
+<tr><th><label for="Trigger"><?php echo lang('Name'); ?></label><td><input name="Trigger" id="Trigger" value="<?php echo h($row["Trigger"]); ?>" data-maxlength="64" autocapitalize="off">
 </table>
 <?php echo script("fire(qs('#form')['Timing'], 'change');"); ?>
-<p><?php textarea("Statement", $row["Statement"]); ?>
+<p><?php textarea("Statement", $row["Statement"], 10, 80, JUSH, 0, lang('Definition')); ?>
 <p>
 <input type='submit' value='<?php echo lang('Save'); ?>'>
 <?php if ($name != "") { ?>

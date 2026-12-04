@@ -156,9 +156,9 @@ if ($row) {
 ?>
 <form method="post">
 <table class="layout">
-<tr><th><?php echo lang('Server'); ?><td><input name="host" data-maxlength="60" value="<?php echo h($row["host"]); ?>" autocapitalize="off">
-<tr><th><?php echo lang('Username'); ?><td><input name="user" data-maxlength="80" value="<?php echo h($row["user"]); ?>" autocapitalize="off">
-<tr><th><?php echo lang('Password'); ?><td><input name="pass" id="pass" value="<?php echo h($row["pass"]); ?>" autocomplete="new-password">
+<tr><th><label for="host"><?php echo lang('Server'); ?></label><td><input name="host" id="host" data-maxlength="60" value="<?php echo h($row["host"]); ?>" autocapitalize="off">
+<tr><th><label for="user"><?php echo lang('Username'); ?></label><td><input name="user" id="user" data-maxlength="80" value="<?php echo h($row["user"]); ?>" autocapitalize="off">
+<tr><th><label for="pass"><?php echo lang('Password'); ?></label><td><input name="pass" id="pass" value="<?php echo h($row["pass"]); ?>" autocomplete="new-password">
 <?php echo ($row["hashed"] ? "" : script("typePassword(qs('#pass'));")); ?>
 <?php echo (min_version(8, 99) ? "" : checkbox("hashed", 1, $row["hashed"], lang('Hashed'), on('click', 'hashedClick'))); ?>
 </table>
@@ -170,7 +170,7 @@ echo "<thead><tr><th colspan='2'>" . lang('Privileges');
 $i = 0;
 foreach ($grants as $object => $grant) {
 	echo '<th>' . ($object != "*.*"
-		? "<input name='objects[$i]' value='" . h($object) . "' size='10' autocapitalize='off'>"
+		? "<input name='objects[$i]'" . aria_label(lang('Privileges')) . " value='" . h($object) . "' size='10' autocapitalize='off'>"
 		: input_hidden("objects[$i]", "*.*") . "*.*"
 	); //! separate db, table, columns, PROCEDURE|FUNCTION, routine
 	$i++;
@@ -195,11 +195,11 @@ foreach (
 			if ($context == "Server Admin" && $object != (isset($grants["*.*"]) ? "*.*" : ".*")) {
 				echo "<td>";
 			} elseif (isset($_GET["grant"])) {
-				echo "<td><select name=$name><option><option value='1'" . ($value ? " selected" : "") . ">" . lang('Grant')
+				echo "<td><select name=$name" . aria_label($privilege, $object) . "><option><option value='1'" . ($value ? " selected" : "") . ">" . lang('Grant')
 					. "<option value='0'" . ($value == "0" ? " selected" : "") . ">" . lang('Revoke') . "</select>";
 			} else {
 				echo "<td align='center'><label class='block'>";
-				echo "<input type='checkbox' name=$name value='1'" . ($value ? " checked" : "") . ($privilege == "All privileges"
+				echo "<input type='checkbox' name=$name" . aria_label($privilege, $object) . " value='1'" . ($value ? " checked" : "") . ($privilege == "All privileges"
 					? " id='grants-$i-all'" //! uncheck all except grant if all is checked
 					: ($privilege == "Grant option" ? "" : on('click', 'grantsClick', "grants-$i-all"))
 				) . ">";

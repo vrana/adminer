@@ -49,9 +49,9 @@ function input_token(): string {
 	return input_hidden("token", get_token());
 }
 
-/** Get a target="_blank" attribute */
+/** Get a target="_blank" attribute, announced by screen readers through the description printed by page_header() */
 function target_blank(): string {
-	return ' target="_blank" rel="noreferrer noopener"';
+	return ' target="_blank" rel="noreferrer noopener" aria-describedby="new-window"';
 }
 
 /** Escape for HTML */
@@ -177,7 +177,29 @@ function print_fieldset(string $id, string $legend, $visible = false): void {
 
 /** Return class='active' if $bold is true */
 function bold(bool $bold, string $class = ""): string {
-	return ($bold ? " class='active $class'" : ($class ? " class='$class'" : ""));
+	return ($bold ? " class='active $class' aria-current='page'" : ($class ? " class='$class'" : ""));
+}
+
+/** Describe a row by its unique key, e.g. "id = 1", to tell apart the controls repeated in each row
+* @param array<?string> $unique_array result of unique_array()
+* @return string plain text
+*/
+function row_label(array $unique_array): string {
+	$return = array();
+	foreach (array_slice($unique_array, 0, 3, true) as $key => $val) {
+		$val = ($val === null ? "NULL" : (is_bool($val) ? ($val ? "t" : "f") : (is_utf8("$val") ? preg_replace('~^(.{40}).+~su', '\1…', "$val") : lang('%d byte(s)', strlen($val)))));
+		$return[] = "$key = $val";
+	}
+	return implode(", ", $return) . (count($unique_array) > 3 ? ", …" : "");
+}
+
+/** Get the accessible name of a control, e.g. of a link repeated in each row
+* @param string $label visible text of the control, plain text
+* @param string $object name of the object the control acts on, plain text
+* @return string HTML attribute including the leading space
+*/
+function aria_label(string $label, string $object = ""): string {
+	return " aria-label='" . h($object != "" ? "$label: $object" : $label) . "'";
 }
 
 /** Escape string for JavaScript apostrophes */
@@ -322,6 +344,9 @@ function input(array $field, $value, ?string $function, ?bool $autofocus = false
 	// the form from Select can affect more rows so it must be possible to keep the original value of each of them
 	$functions = (isset($_GET["select"]) || $reset ? array("orig" => lang('original')) : array()) + adminer()->editFunctions($field);
 	$attrs = " name='fields[$name]" . ($options ? "[]" : "") . "'" . ($autofocus ? " autofocus" : "");
+	if (!$options) { // the options of enum and set have their own labels
+		$attrs .= aria_label($field["field"]);
+	}
 	echo driver()->unconvertFunction($field) . " ";
 	$table = $_GET["edit"] ?: $_GET["select"]; // $_GET["edit"] is not set when re-printing the form after a failed save from Select
 	if ($field["type"] == "enum") {
@@ -337,7 +362,7 @@ function input(array $field, $value, ?string $function, ?bool $autofocus = false
 			$first++;
 		}
 		echo (count($functions) > 1
-			? "<select name='function[$name]'" . on('change', 'functionChange') . on_help_value('^SQL$') . ">"
+			? "<select name='function[$name]'" . aria_label(lang('Functions'), $field["field"]) . on('change', 'functionChange') . on_help_value('^SQL$') . ">"
 				. optionlist($functions, $function === null || $has_function ? $function : "") . "</select>"
 			: h(reset($functions))
 		) . "<td" . ($first && count($functions) > 1 ? on('input', 'skipOriginal', $first) : "") . ">";
@@ -350,7 +375,7 @@ function input(array $field, $value, ?string $function, ?bool $autofocus = false
 		} elseif ($field["type"] == "set") {
 			echo enum_input("checkbox", $attrs, $field, (is_string($value) ? explode(",", $value) : $value));
 		} elseif (is_blob($field) && ini_bool("file_uploads")) {
-			echo "<input type='file' name='fields-$name'>";
+			echo "<input type='file' name='fields-$name'" . aria_label($field["field"]) . ">";
 		} elseif ($json) {
 			echo "<textarea$attrs cols='50' rows='12' class='jush-json'>\n" . h($value) . '</textarea>'; // \n to preserve the leading newline
 		} elseif (($text = preg_match('~text|lob|memo~i', $field["type"])) || preg_match("~\n~", $value)) {
@@ -603,9 +628,9 @@ function edit_form(string $table, array $fields, $row, ?bool $update, string $er
 		}
 		if (driver()->primary != "" && !fields($table)) {
 			echo "<tr>"
-				. "<th><input name='field_keys[]'" . on('input', 'fieldChange') . ">"
-				. "<td class='function'>" . html_select("field_funs[]", adminer()->editFunctions(array("null" => isset($_GET["select"]))))
-				. "<td><input name='field_vals[]'>"
+				. "<th><input name='field_keys[]'" . aria_label(lang('Column name')) . on('input', 'fieldChange') . ">"
+				. "<td class='function'>" . html_select("field_funs[]", adminer()->editFunctions(array("null" => isset($_GET["select"]))), "", aria_label(lang('Functions')))
+				. "<td><input name='field_vals[]'" . aria_label(lang('Value')) . ">"
 			;
 		}
 		echo "</table>\n";
@@ -678,7 +703,7 @@ function highlight_matches(string $string, array $patterns, ?int $length = null)
 function icon(string $icon, string $name, string $html, string $title, string $attrs = ""): string {
 	// tabindex - a drag handle can't be used by keyboard so it would be just a dead stop in every row
 	return "<button " . ($name ? "type='submit' name='$name'" : "draggable='true' tabindex='-1'")
-		. " title='" . h($title) . "' class='icon icon-$icon" . ($name ? "" : " jsonly") . "'$attrs><span>$html</span></button>"
+		. " title='" . h($title) . "'" . aria_label($title) . " class='icon icon-$icon" . ($name ? "" : " jsonly") . "'$attrs><span aria-hidden='true'>$html</span></button>"
 	;
 }
 

@@ -88,7 +88,7 @@ if ($is_trigger) {
 			echo "<tr><th>" . h($row["trigger"])
 				. "<td><a href='" . h($link . "table=" . url_escape($row["table"]) . "#triggers") . "'>"
 				. ($row["ns"] != $_GET["ns"] ? "<b>" . h($row["ns"]) . "</b>." : "") . h($row["table"]) . "</a>"
-				. "<td class='hover'><a href='" . h($link . "trigger=" . url_escape($row["table"]) . "&name=" . url_escape($row["trigger"])) . "'>" . lang('Alter') . "</a>\n"
+				. "<td class='hover'><a href='" . h($link . "trigger=" . url_escape($row["table"]) . "&name=" . url_escape($row["trigger"])) . "'" . aria_label(lang('Alter'), $row["trigger"]) . ">" . lang('Alter') . "</a>\n"
 			;
 		}
 		echo "</table>\n";

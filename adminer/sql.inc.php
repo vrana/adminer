@@ -289,7 +289,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 									$link = ME . "sql=" . url_escape(trim($q));
 									$time = " <span class='time'>(" . format_time($start) . ")</span>"
 										// 100 - the expected length of the origin counted by sqlSubmit()
-										. (strlen($link) < adminer()->sqlUrlLength() - 100 ? " <a href='" . h($link) . "'>" . lang('Edit') . "</a>" : "")
+										. (strlen($link) < adminer()->sqlUrlLength() - 100 ? " <a href='" . h($link) . "'" . aria_label(lang('Edit'), preg_replace('~^(.{80}).+~su', '\1…', preg_replace('~\s+~', ' ', trim($q)))) . ">" . lang('Edit') . "</a>" : "")
 									;
 									$affected = connection()->affected_rows; // getting warnings overwrites this
 									$warnings = ($_POST["only_errors"] ? "" : driver()->warnings());
@@ -399,18 +399,18 @@ if (!isset($_GET["import"])) {
 		$q = idx($history[$_GET["history"]], 0);
 	}
 	echo "<p>";
-	textarea("query", $q, 20, 80, JUSH, $error_line);
+	textarea("query", $q, 20, 80, JUSH, $error_line, lang('SQL command'));
 	echo ($_POST ? "" : script("qs('textarea').focus();"));
 	echo "<p>";
 	adminer()->sqlPrintAfter();
 	echo "$execute\n";
-	echo lang('Limit rows') . ": <input type='number' name='limit' class='size' value='" . h($_POST ? $_POST["limit"] : $_GET["limit"]) . "'>\n";
+	echo "<label>" . lang('Limit rows') . ": <input type='number' name='limit' class='size' value='" . h($_POST ? $_POST["limit"] : $_GET["limit"]) . "'></label>\n";
 
 } else {
 	$gz = (extension_loaded("zlib") ? "[.gz]" : "");
 	echo "<fieldset><legend>" . lang('File upload') . "</legend><div>";
 	echo ($upload_progress ? input_hidden(ini_get("session.upload_progress.name"), $upload_progress) : ""); // the field must precede the file field, https://www.php.net/session.upload-progress
-	echo "SQL$gz: " . file_input(" name='sql_file[]' multiple", "\n$execute");
+	echo "SQL$gz: " . file_input(" name='sql_file[]' multiple" . aria_label("SQL$gz"), "\n$execute");
 	echo ($upload_progress ? " <progress class='jsonly hidden' max='1' value='0'></progress>" : "");
 	echo "</div></fieldset>\n";
 	$importServerPath = adminer()->importServerPath();
@@ -433,9 +433,10 @@ if (!isset($_GET["import"]) && $history) {
 	for ($val = end($history); $val; $val = prev($history)) { // not array_reverse() to save memory
 		$key = key($history);
 		list($q, $time, $elapsed) = $val;
-		echo '<div><a href="' . h(ME . "sql=&history=$key") . '" class="hover">' . lang('Edit') . "</a>"
-			. " <span class='time' title='" . @date('Y-m-d', $time) . "'>" . @date("H:i:s", $time) . "</span>" // @ - time zone may be not set
-			. " <code class='sql jush-" . JUSH . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim(preg_replace("~^(?:$line_comment).*~m", '', $q))), 80, "</code>")
+		// the link is named by its text, the time and the query
+		echo '<div><a href="' . h(ME . "sql=&history=$key") . '" class="hover" id="history-edit-' . h($key) . '" aria-labelledby="history-edit-' . h($key) . ' history-time-' . h($key) . ' history-query-' . h($key) . '">' . lang('Edit') . "</a>"
+			. " <span class='time' id='history-time-" . h($key) . "' title='" . @date('Y-m-d', $time) . "'>" . @date("H:i:s", $time) . "</span>" // @ - time zone may be not set
+			. " <code class='sql jush-" . JUSH . "' id='history-query-" . h($key) . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim(preg_replace("~^(?:$line_comment).*~m", '', $q))), 80, "</code>")
 			. ($elapsed ? " <span class='time'>($elapsed)</span>" : "")
 			. "</div>\n"
 		;

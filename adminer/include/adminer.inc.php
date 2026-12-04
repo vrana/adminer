@@ -118,7 +118,7 @@ class Adminer {
 
 	/** Get HTML code of the donation link in the top right corner, empty string to hide it */
 	function donation(): string {
-		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'>❤️</a>";
+		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'" . aria_label(lang('Donate')) . ">❤️</a>";
 	}
 
 	/** Print the script maintaining the service worker */
@@ -183,21 +183,21 @@ class Adminer {
 	function loginForm(): void {
 		echo "<table class='layout'>\n";
 		// this is matched by compile.php
-		echo adminer()->loginFormField('driver', '<tr><th>' . lang('System') . '<td>', html_select("auth[driver]", SqlDriver::$drivers, DRIVER, on('change', 'loginDriver')));
+		echo adminer()->loginFormField('driver', '<tr><th><label for="auth-driver">' . lang('System') . '</label><td>', html_select("auth[driver]", SqlDriver::$drivers, DRIVER, " id='auth-driver'" . on('change', 'loginDriver')));
 		echo adminer()->loginFormField(
 			'server',
-			'<tr><th>' . lang('Server') . '<td>',
-			"<input name='auth[server]' value='" . h(SERVER) . "' title='" . lang('hostname[:port] or :socket') . "' placeholder='localhost' autocapitalize='off'>"
+			'<tr><th><label for="auth-server">' . lang('Server') . '</label><td>',
+			"<input name='auth[server]' id='auth-server' value='" . h(SERVER) . "' title='" . lang('hostname[:port] or :socket') . "' placeholder='localhost' autocapitalize='off'>"
 		);
 		// this is matched by compile.php
 		echo adminer()->loginFormField(
 			'username',
-			'<tr><th>' . lang('Username') . '<td>',
+			'<tr><th><label for="username">' . lang('Username') . '</label><td>',
 			'<input name="auth[username]" id="username" autofocus value="' . h($_GET["username"]) . '" autocomplete="username" autocapitalize="off">'
 				. script("fire(qs('#username').form['auth[driver]'], 'change');")
 		);
-		echo adminer()->loginFormField('password', '<tr><th>' . lang('Password') . '<td>', '<input type="password" name="auth[password]" autocomplete="current-password">');
-		echo adminer()->loginFormField('db', '<tr><th>' . lang('Database') . '<td>', '<input name="auth[db]" value="' . h($_GET["db"]) . '" autocapitalize="off">');
+		echo adminer()->loginFormField('password', '<tr><th><label for="auth-password">' . lang('Password') . '</label><td>', '<input type="password" name="auth[password]" id="auth-password" autocomplete="current-password">');
+		echo adminer()->loginFormField('db', '<tr><th><label for="auth-db">' . lang('Database') . '</label><td>', '<input name="auth[db]" id="auth-db" value="' . h($_GET["db"]) . '" autocapitalize="off">');
 		echo "</table>\n";
 		echo "<p><input type='submit' value='" . lang('Login') . "'>\n";
 		echo checkbox("auth[permanent]", 1, $_COOKIE["adminer_permanent"], lang('Permanent login')) . "\n";
@@ -355,7 +355,7 @@ class Adminer {
 			;
 		}
 		return "<p><code class='sql jush-" . JUSH . "'>" . h(str_replace("\n", " ", $query)) . "</code> <span class='time'>(" . format_time($start) . ")</span>"
-			. (support("sql") ? " <a href='" . h(ME) . "sql=" . url_escape($query) . "' class='hover'>" . lang('Edit') . "</a>" : "")
+			. (support("sql") ? " <a href='" . h(ME) . "sql=" . url_escape($query) . "' class='hover'" . aria_label(lang('Edit'), lang('SQL command')) . ">" . lang('Edit') . "</a>" : "")
 			. $return
 		;
 	}
@@ -546,7 +546,7 @@ class Adminer {
 		foreach ($select as $key => $val) {
 			$val = idx($_GET["columns"], $key, array());
 			$column = adminer()->selectColumnInput(
-				" name='columns[$i][col]' data-default=''" . on('change', ($key !== "" ? 'selectFieldChange' : 'selectAddRow')),
+				" name='columns[$i][col]'" . aria_label(lang('Column')) . " data-default=''" . on('change', ($key !== "" ? 'selectFieldChange' : 'selectAddRow')),
 				$columns,
 				$val["col"]
 			);
@@ -555,7 +555,7 @@ class Adminer {
 					"columns[$i][fun]",
 					array(-1 => "") + array_filter(array(lang('Functions') => driver()->functions, lang('Aggregation') => driver()->grouping)),
 					$val["fun"],
-					" data-default=''" . on('change', ($key !== "" ? 'helpClose' : 'selectFunAddRow'))
+					aria_label(lang('Functions')) . " data-default=''" . on('change', ($key !== "" ? 'helpClose' : 'selectFunAddRow'))
 						. on_help_value(' (.*)|$', '($1)')
 				) . "($column)"
 				: $column
@@ -576,7 +576,7 @@ class Adminer {
 		foreach ($indexes as $i => $index) {
 			if ($index["type"] == "FULLTEXT") {
 				echo "<div>(<i>" . implode("</i>, <i>", array_map('Adminer\h', $index["columns"])) . "</i>) " . h(driver()->fulltextOperator);
-				echo " <input type='search' name='fulltext[" . h($i) . "]' value='" . h(idx($_GET["fulltext"], $i)) . "' data-default=''" . on('input', 'selectFieldChange') . ">";
+				echo " <input type='search' name='fulltext[" . h($i) . "]'" . aria_label(lang('Value')) . " value='" . h(idx($_GET["fulltext"], $i)) . "' data-default=''" . on('input', 'selectFieldChange') . ">";
 				echo (JUSH == 'sql' ? checkbox("boolean[$i]", 1, isset($_GET["boolean"][$i]), "BOOL") : '');
 				echo "</div>\n";
 			}
@@ -586,14 +586,14 @@ class Adminer {
 			$i = number($i); // the key from the URL can contain anything, selectAddRow() creates keys like 01
 			if (!$val || (("$val[col]$val[val]" != "" || preg_match('~NULL$~', $val["op"])) && in_array($val["op"], $operators))) {
 				echo "<div>" . adminer()->selectColumnInput(
-					" name='where[$i][col]' data-default=''" . on('change', ($val ? 'selectFieldChange' : 'selectAddRow')),
+					" name='where[$i][col]'" . aria_label(lang('Column')) . " data-default=''" . on('change', ($val ? 'selectFieldChange' : 'selectAddRow')),
 					$columns,
 					$val["col"],
 					"(" . lang('anywhere') . ")"
 				);
 				// the first operator is selected by the browser if none is
-				echo html_select("where[$i][op]", $operators, $val["op"], " data-default='" . h(first($operators)) . "'" . on('change', 'selectFirstChange'));
-				echo "<input type='search' name='where[$i][val]' value='" . h($val["val"]) . "' data-default=''"
+				echo html_select("where[$i][op]", $operators, $val["op"], aria_label(lang('Operator')) . " data-default='" . h(first($operators)) . "'" . on('change', 'selectFirstChange'));
+				echo "<input type='search' name='where[$i][val]'" . aria_label(lang('Value')) . " value='" . h($val["val"]) . "' data-default=''"
 					. on('input', 'selectFirstChange') . on('keydown', 'selectSearchKeydown') . on('search', 'selectSearchSearch') . ">";
 				echo "</div>\n";
 			}
@@ -611,12 +611,12 @@ class Adminer {
 		$i = 0;
 		foreach ((array) $_GET["order"] as $key => $val) {
 			if ($val != "") {
-				echo "<div>" . adminer()->selectColumnInput(" name='order[$i]' data-default=''" . on('change', 'selectFieldChange'), $columns, $val);
+				echo "<div>" . adminer()->selectColumnInput(" name='order[$i]'" . aria_label(lang('Sort')) . " data-default=''" . on('change', 'selectFieldChange'), $columns, $val);
 				echo checkbox("desc[$i]", 1, isset($_GET["desc"][$key]), lang('descending')) . "</div>\n";
 				$i++;
 			}
 		}
-		echo "<div>" . adminer()->selectColumnInput(" name='order[$i]' data-default=''" . on('change', 'selectAddRow'), $columns);
+		echo "<div>" . adminer()->selectColumnInput(" name='order[$i]'" . aria_label(lang('Sort')) . " data-default=''" . on('change', 'selectAddRow'), $columns);
 		echo checkbox("desc[$i]", 1, false, lang('descending')) . "</div>\n";
 		echo "</div></fieldset>\n";
 	}
@@ -626,7 +626,7 @@ class Adminer {
 		echo "<fieldset><legend>" . lang('Limit') . "</legend><div>"; // <div> for easy styling
 		// data-default - the same value as in selectLimitProcess()
 		// 0 is printed as an empty value, both mean no limit
-		echo "<input type='number' name='limit' class='size' value='" . h($limit ?: "") . "' data-default='50'" . on('input', 'selectFieldChange') . ">";
+		echo "<input type='number' name='limit' class='size'" . aria_label(lang('Limit')) . " value='" . h($limit ?: "") . "' data-default='50'" . on('input', 'selectFieldChange') . ">";
 		echo "</div></fieldset>\n";
 	}
 
@@ -636,7 +636,7 @@ class Adminer {
 	function selectLengthPrint(string $text_length): void {
 		echo "<fieldset><legend>" . lang('Text length') . "</legend><div>";
 		// data-default - the same value as in selectLengthProcess()
-		echo "<input type='number' name='text_length' class='size' value='" . h($text_length) . "' data-default='100'>";
+		echo "<input type='number' name='text_length' class='size'" . aria_label(lang('Text length')) . " value='" . h($text_length) . "' data-default='100'>";
 		echo "</div></fieldset>\n";
 	}
 
@@ -1217,7 +1217,9 @@ class Adminer {
 	function navigation(string $missing): void {
 		echo "<h1>" . adminer()->name() . " <span class='version'>" . VERSION;
 		$new_version = $_COOKIE["adminer_version"];
-		echo " <a href='https://www.adminer.org/#download'" . target_blank() . " id='version'>" . (version_compare(VERSION, $new_version) < 0 ? h($new_version) : "") . version_iframe() . "</a>";
+		$version_text = (version_compare(VERSION, $new_version) < 0 ? h($new_version) : "") . version_iframe();
+		// an empty link would be an unnamed stop for keyboard and screen readers, verifyVersion() shows it
+		echo " <a href='https://www.adminer.org/#download'" . target_blank() . " id='version'" . ($version_text == "" ? " hidden" : "") . ">$version_text</a>";
 		echo "</span></h1>\n";
 		// this is matched by compile.php
 		switch_lang();
@@ -1414,14 +1416,14 @@ class Adminer {
 	* @param TableStatus[] $tables
 	*/
 	function tablesPrint(array $tables): void {
-		echo "<ul id='tables'" . on('mouseover', 'menuOver') . on('mouseout', 'menuOut') . ">";
+		echo "<ul id='tables'" . aria_label(lang('Tables')) . on('mouseover', 'menuOver') . on('mouseout', 'menuOut') . ">";
 		foreach ($tables as $table => $status) {
 			$table = "$table"; // do not highlight "0" as active everywhere
 			$name = adminer()->tableName($status);
 			if ($name != "" && !$status["dependent"]) {
 				echo '<li><a href="' . h(ME) . 'select=' . url_escape($table) . '"'
 					. bold($_GET["select"] == $table || $_GET["edit"] == $table, "select hover")
-					. " title='" . lang('Select data') . "'>" . lang('select') . "</a> "
+					. " title='" . lang('Select data') . "'" . aria_label(lang('Select data'), $table) . ">" . lang('select') . "</a> "
 				;
 				echo (support("table") || support("indexes")
 					? '<a href="' . h(ME) . 'table=' . url_escape($table) . '"'

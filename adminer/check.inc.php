@@ -66,7 +66,7 @@ page_header(
 
 <form method="post">
 <p><label><?php echo lang('Name'); ?>: <input name="name" value="<?php echo h($row["name"]); ?>" data-maxlength="64" autocapitalize="off"></label>
-<p><?php textarea("clause", $row["clause"]); ?>
+<p><?php textarea("clause", $row["clause"], 10, 80, JUSH, 0, lang('Condition')); ?>
 <p><input type='submit' value='<?php echo lang('Save'); ?>'>
 <?php if ($name != "") { ?>
 <input type='submit' name='drop' value='<?php echo lang('Drop'); ?>'<?php echo confirm(lang('Drop %s?', $name)); ?>>

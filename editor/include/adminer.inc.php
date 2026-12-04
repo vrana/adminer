@@ -87,7 +87,7 @@ class Adminer {
 	}
 
 	function donation(): string {
-		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'>❤️</a>";
+		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'" . aria_label(lang('Donate')) . ">❤️</a>";
 	}
 
 	function serviceWorker(): void {

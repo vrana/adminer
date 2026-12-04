@@ -51,16 +51,16 @@ page_header(
 
 <form method="post">
 <table class="layout">
-<tr><th><?php echo lang('Name'); ?><td><input name="EVENT_NAME" value="<?php echo h($row["EVENT_NAME"]); ?>" data-maxlength="64" autocapitalize="off">
-<tr><th title="datetime"><?php echo lang('Start'); ?><td><input name="STARTS" value="<?php echo h("$row[EXECUTE_AT]$row[STARTS]"); ?>">
-<tr><th title="datetime"><?php echo lang('End'); ?><td><input name="ENDS" value="<?php echo h($row["ENDS"]); ?>">
-<tr><th><?php echo lang('Every'); ?>
-<td><input type="number" name="INTERVAL_VALUE" value="<?php echo h($row["INTERVAL_VALUE"]); ?>" class="size"> <?php echo html_select("INTERVAL_FIELD", $intervals, $row["INTERVAL_FIELD"]); ?>
-<tr><th><?php echo lang('Status'); ?><td><?php echo html_select("STATUS", $statuses, $row["STATUS"]); ?>
-<tr><th><?php echo lang('Comment'); ?><td><input name="EVENT_COMMENT" value="<?php echo h($row["EVENT_COMMENT"]); ?>" data-maxlength="64">
+<tr><th><label for="EVENT_NAME"><?php echo lang('Name'); ?></label><td><input name="EVENT_NAME" id="EVENT_NAME" value="<?php echo h($row["EVENT_NAME"]); ?>" data-maxlength="64" autocapitalize="off">
+<tr><th title="datetime"><label for="STARTS"><?php echo lang('Start'); ?></label><td><input name="STARTS" id="STARTS" value="<?php echo h("$row[EXECUTE_AT]$row[STARTS]"); ?>">
+<tr><th title="datetime"><label for="ENDS"><?php echo lang('End'); ?></label><td><input name="ENDS" id="ENDS" value="<?php echo h($row["ENDS"]); ?>">
+<tr><th id="label-every"><?php echo lang('Every'); ?>
+<td><input type="number" name="INTERVAL_VALUE" aria-labelledby="label-every" value="<?php echo h($row["INTERVAL_VALUE"]); ?>" class="size"> <?php echo html_select("INTERVAL_FIELD", $intervals, $row["INTERVAL_FIELD"], "", "label-every"); ?>
+<tr><th id="label-status"><?php echo lang('Status'); ?><td><?php echo html_select("STATUS", $statuses, $row["STATUS"], "", "label-status"); ?>
+<tr><th><label for="EVENT_COMMENT"><?php echo lang('Comment'); ?></label><td><input name="EVENT_COMMENT" id="EVENT_COMMENT" value="<?php echo h($row["EVENT_COMMENT"]); ?>" data-maxlength="64">
 <tr><th><td><?php echo checkbox("ON_COMPLETION", "PRESERVE", $row["ON_COMPLETION"] == "PRESERVE", lang('On completion preserve')); ?>
 </table>
-<p><?php textarea("EVENT_DEFINITION", $row["EVENT_DEFINITION"]); ?>
+<p><?php textarea("EVENT_DEFINITION", $row["EVENT_DEFINITION"], 10, 80, JUSH, 0, lang('Definition')); ?>
 <p>
 <input type='submit' value='<?php echo lang('Save'); ?>'>
 <?php if ($EVENT != "") { ?>

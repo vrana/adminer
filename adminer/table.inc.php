@@ -90,7 +90,7 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 				echo "(<i>" . implode("</i>, <i>", array_map('Adminer\h', $foreign_key["target"])) . "</i>)";
 				echo "<td>" . h($foreign_key["on_delete"]);
 				echo "<td>" . h($foreign_key["on_update"]);
-				echo ($alterable ? '<td class="hover"><a href="' . h(ME . 'foreign=' . url_escape($TABLE) . '&name=' . url_escape($name)) . '">' . lang('Alter') . '</a>' : '');
+				echo ($alterable ? '<td class="hover"><a href="' . h(ME . 'foreign=' . url_escape($TABLE) . '&name=' . url_escape($name)) . '"' . aria_label(lang('Alter'), $name) . '>' . lang('Alter') . '</a>' : '');
 				echo "\n";
 			}
 			echo "</table>\n";
@@ -108,7 +108,7 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 			foreach ($check_constraints as $key => $val) {
 				echo "<tr" . ($key != $val ? " title='" . h($key) . "'" : "") . ">"; // SQLite identifies unnamed checks by their clause
 				echo "<td><code class='sql jush-" . JUSH . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim($val)), 80, "</code>");
-				echo "<td class='hover'><a href='" . h(ME . 'check=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'>" . lang('Alter') . "</a>";
+				echo "<td class='hover'><a href='" . h(ME . 'check=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'" . aria_label(lang('Alter'), $key) . ">" . lang('Alter') . "</a>";
 				echo "\n";
 			}
 			echo "</table>\n";
@@ -126,11 +126,11 @@ if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->su
 		echo "<table>\n";
 		foreach ($triggers as $key => $val) {
 			echo "<tr valign='top'><td>" . h($val[0]) . "<td>" . h($val[1]) . "<th>" . h($key)
-				. "<td class='hover'><a href='" . h(ME . 'trigger=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'>" . lang('Alter') . "</a>";
+				. "<td class='hover'><a href='" . h(ME . 'trigger=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'" . aria_label(lang('Alter'), $key) . ">" . lang('Alter') . "</a>";
 			$routine = $val[2];
 			if ($routine) { // PostgreSQL triggers only call a function which is what users usually want to alter
 				$routine_link = preg_replace('~&ns=[^&]*~', "&ns=" . url_escape($routine["ns"]), ME) . 'function=' . url_escape($routine["function"]) . '&name=' . url_escape($routine["name"]);
-				echo ", <a href='" . h($routine_link) . "' title='" . h($routine["name"]) . "'>" . lang('Alter function') . "</a>";
+				echo ", <a href='" . h($routine_link) . "' title='" . h($routine["name"]) . "'" . aria_label(lang('Alter function'), $routine["name"]) . ">" . lang('Alter function') . "</a>";
 			}
 			echo "\n";
 		}
