@@ -367,6 +367,12 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => '%2$s parolasının istenmesi için bu satırı %1$s dosyasına ekleyin:', // Claude Opus 5
 	'More options' => 'Diğer seçenekler', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Adminer tarafından doğrulanan bir parola ister', // Claude Opus 5
+	'Operator' => 'Operatör', // Claude Opus 5.5
+	'Value' => 'Değer', // Claude Opus 5.5
+	'Definition' => 'Tanım', // Claude Opus 5.5
+	'(opens in a new window)' => '(yeni pencerede açılır)', // Claude Opus 5.5
+	'None' => 'Hiçbiri', // Claude Opus 5.5
+	'Breadcrumb' => 'Gezinti yolu', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php tr` to update this file

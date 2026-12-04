@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'hostname[:port] or :socket' => 'hostname[:port] oder :socket',
 	'Invalid server.' => 'Ungültiger Server.',
 	'Increase %s.' => 'Erhöhen Sie %s.',
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Wert', // Claude Opus 5.5
+	'Definition' => 'Definition', // Claude Opus 5.5
+	'(opens in a new window)' => '(öffnet in einem neuen Fenster)', // Claude Opus 5.5
+	'None' => 'Keine', // Claude Opus 5.5
+	'Breadcrumb' => 'Brotkrümelnavigation', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php de` to update this file

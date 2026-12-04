@@ -287,6 +287,12 @@ Lang::$translations = array(
 	'Type has been dropped.' => 'Tipas pašalintas.',
 	'Type has been created.' => 'Tipas sukurtas.',
 	'Alter type' => 'Keisti tipą',
+	'Operator' => 'Operatorius', // Claude Opus 5.5
+	'Value' => 'Reikšmė', // Claude Opus 5.5
+	'Definition' => 'Apibrėžimas', // Claude Opus 5.5
+	'(opens in a new window)' => '(atsidaro naujame lange)', // Claude Opus 5.5
+	'None' => 'Nėra', // Claude Opus 5.5
+	'Breadcrumb' => 'Naršymo kelias', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php lt` to update this file

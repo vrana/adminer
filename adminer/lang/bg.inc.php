@@ -367,6 +367,12 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Добавете този ред в %s, за да се изисква паролата %s:',
 	'More options' => 'Още възможности',
 	'Require a password verified by Adminer' => 'Изисква парола, проверена от Adminer',
+	'Operator' => 'Оператор', // Claude Opus 5.5
+	'Value' => 'Стойност', // Claude Opus 5.5
+	'Definition' => 'Дефиниция', // Claude Opus 5.5
+	'(opens in a new window)' => '(отваря се в нов прозорец)', // Claude Opus 5.5
+	'None' => 'Няма', // Claude Opus 5.5
+	'Breadcrumb' => 'Навигационна пътека', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php bg` to update this file

@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'More options' => '추가 옵션', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Adminer가 확인하는 비밀번호를 요구합니다', // Claude Opus 5
 	'no' => '아니요', // Claude Fable 5
+	'Operator' => '연산자', // Claude Opus 5.5
+	'Value' => '값', // Claude Opus 5.5
+	'Definition' => '정의', // Claude Opus 5.5
+	'(opens in a new window)' => '(새 창에서 열림)', // Claude Opus 5.5
+	'None' => '없음', // Claude Opus 5.5
+	'Breadcrumb' => '이동 경로', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ko` to update this file

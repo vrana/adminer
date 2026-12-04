@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'yes' => 'sim', // Claude Fable 5
 	'no' => 'não', // Claude Fable 5
 	'HH:MM:SS' => 'HH:MM:SS', // Claude Fable 5
+	'Operator' => 'Operador', // Claude Opus 5.5
+	'Value' => 'Valor', // Claude Opus 5.5
+	'Definition' => 'Definição', // Claude Opus 5.5
+	'(opens in a new window)' => '(abre numa nova janela)', // Claude Opus 5.5
+	'None' => 'Nenhum', // Claude Opus 5.5
+	'Breadcrumb' => 'Trilho de navegação', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php pt` to update this file

@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'Invalid server.' => 'Неправильный сервер.', // Claude Fable 5
 	'screenshot' => 'скриншот', // Claude Fable 5
 	'Increase %s.' => 'Увеличьте %s.', // Claude Fable 5
+	'Operator' => 'Оператор', // Claude Opus 5.5
+	'Value' => 'Значение', // Claude Opus 5.5
+	'Definition' => 'Определение', // Claude Opus 5.5
+	'(opens in a new window)' => '(откроется в новом окне)', // Claude Opus 5.5
+	'None' => 'Нет', // Claude Opus 5.5
+	'Breadcrumb' => 'Навигационная цепочка', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ru` to update this file

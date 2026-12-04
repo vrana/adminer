@@ -364,6 +364,12 @@ Lang::$translations = array(
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Konfigurasikan</a> %s dalam %s.',
 	'Every plugin must <a%s>be an object</a>.' => 'Setiap pemalam mesti <a%s>merupakan objek</a>.',
 	'screenshot' => 'tangkapan skrin',
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Nilai', // Claude Opus 5.5
+	'Definition' => 'Definisi', // Claude Opus 5.5
+	'(opens in a new window)' => '(dibuka dalam tetingkap baharu)', // Claude Opus 5.5
+	'None' => 'Tiada', // Claude Opus 5.5
+	'Breadcrumb' => 'Serbuk roti', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ms` to update this file

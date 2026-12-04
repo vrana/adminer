@@ -367,6 +367,12 @@ Lang::$translations = array(
 	'%s must <a%s>return an array</a>.' => '%s 必須<a%s>回傳陣列</a>。',
 	'<a%s>Configure</a> %s in %s.' => '在 %3$s 中<a%1$s>設定</a> %2$s。',
 	'Every plugin must <a%s>be an object</a>.' => '每個外掛必須<a%s>是一個物件</a>。',
+	'Operator' => '運算子', // Claude Opus 5.5
+	'Value' => '值', // Claude Opus 5.5
+	'Definition' => '定義', // Claude Opus 5.5
+	'(opens in a new window)' => '（在新視窗中開啟）', // Claude Opus 5.5
+	'None' => '無', // Claude Opus 5.5
+	'Breadcrumb' => '導覽路徑', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php zh-tw` to update this file

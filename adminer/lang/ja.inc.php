@@ -336,6 +336,12 @@ Lang::$translations = array(
 	'hostname[:port] or :socket' => 'hostname[:port] または :socket', // Claude Fable 5
 	'Invalid server.' => '不正なサーバーです。', // Claude Fable 5
 	'Increase %s.' => '%s を増やしてください。', // Claude Fable 5
+	'Operator' => '演算子', // Claude Opus 5.5
+	'Value' => '値', // Claude Opus 5.5
+	'Definition' => '定義', // Claude Opus 5.5
+	'(opens in a new window)' => '（新しいウィンドウで開きます）', // Claude Opus 5.5
+	'None' => 'なし', // Claude Opus 5.5
+	'Breadcrumb' => 'パンくずリスト', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ja` to update this file

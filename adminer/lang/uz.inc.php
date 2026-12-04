@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'Check has been created.' => 'Tekshirish yaratildi.',
 	'Check has been altered.' => 'Tekshirish o\'zgartirildi.',
 	'Check has been dropped.' => 'Tekshirish o\'chirildi.',
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Qiymat', // Claude Opus 5.5
+	'Definition' => 'Taʼrif', // Claude Opus 5.5
+	'(opens in a new window)' => '(yangi oynada ochiladi)', // Claude Opus 5.5
+	'None' => 'Yoʻq', // Claude Opus 5.5
+	'Breadcrumb' => 'Navigatsiya yoʻli', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php uz` to update this file

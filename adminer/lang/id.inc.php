@@ -367,6 +367,12 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Tambahkan baris ini ke %s agar sandi %s diwajibkan:', // Claude Opus 5
 	'More options' => 'Opsi lainnya', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Mewajibkan sandi yang diverifikasi oleh Adminer', // Claude Opus 5
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Nilai', // Claude Opus 5.5
+	'Definition' => 'Definisi', // Claude Opus 5.5
+	'(opens in a new window)' => '(terbuka di jendela baru)', // Claude Opus 5.5
+	'None' => 'Tidak ada', // Claude Opus 5.5
+	'Breadcrumb' => 'Remah roti', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php id` to update this file

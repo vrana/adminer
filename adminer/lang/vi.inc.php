@@ -366,6 +366,12 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Thêm dòng này vào %s để yêu cầu mật khẩu %s:', // Claude Opus 5
 	'More options' => 'Tùy chọn khác', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Yêu cầu mật khẩu được Adminer xác minh', // Claude Opus 5
+	'Operator' => 'Toán tử', // Claude Opus 5.5
+	'Value' => 'Giá trị', // Claude Opus 5.5
+	'Definition' => 'Định nghĩa', // Claude Opus 5.5
+	'(opens in a new window)' => '(mở trong cửa sổ mới)', // Claude Opus 5.5
+	'None' => 'Không có', // Claude Opus 5.5
+	'Breadcrumb' => 'Đường dẫn điều hướng', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php vi` to update this file

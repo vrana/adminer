@@ -367,6 +367,12 @@ Lang::$translations = array(
 	'%s must <a%s>return an array</a>.' => '%s måste <a%s>returnera en array</a>.', // Claude Fable 5
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Konfigurera</a> %s i %s.', // Claude Fable 5
 	'Every plugin must <a%s>be an object</a>.' => 'Varje plugin måste <a%s>vara ett objekt</a>.', // Claude Opus 5
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Värde', // Claude Opus 5.5
+	'Definition' => 'Definition', // Claude Opus 5.5
+	'(opens in a new window)' => '(öppnas i ett nytt fönster)', // Claude Opus 5.5
+	'None' => 'Ingen', // Claude Opus 5.5
+	'Breadcrumb' => 'Brödsmulor', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php sv` to update this file

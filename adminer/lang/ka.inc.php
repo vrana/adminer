@@ -291,6 +291,12 @@ Lang::$translations = array(
 	'Unknown error.' => 'უცნობი შეცდომა.',
 	'The database does not support passwords.' => 'ბაზაში არაა მხარდაჭერილი პაროლი.',
 	'Disable %s or enable the %s or %s extension.' => 'გათიშეთ %s ან ჩართეთ %s ან %s გაფართოება.',
+	'Operator' => 'ოპერატორი', // Claude Opus 5.5
+	'Value' => 'მნიშვნელობა', // Claude Opus 5.5
+	'Definition' => 'განსაზღვრება', // Claude Opus 5.5
+	'(opens in a new window)' => '(იხსნება ახალ ფანჯარაში)', // Claude Opus 5.5
+	'None' => 'არცერთი', // Claude Opus 5.5
+	'Breadcrumb' => 'ნავიგაციის ბილიკი', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ka` to update this file

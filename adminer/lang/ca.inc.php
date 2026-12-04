@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'Require a password verified by Adminer' => 'Requereix una contrasenya verificada per Adminer',
 	'yes' => 'sí',
 	'no' => 'no',
+	'Operator' => 'Operador', // Claude Opus 5.5
+	'Value' => 'Valor', // Claude Opus 5.5
+	'Definition' => 'Definició', // Claude Opus 5.5
+	'(opens in a new window)' => '(s\'obre en una finestra nova)', // Claude Opus 5.5
+	'None' => 'Cap', // Claude Opus 5.5
+	'Breadcrumb' => 'Ruta de navegació', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ca` to update this file

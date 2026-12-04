@@ -368,6 +368,12 @@ Lang::$translations = array(
 	'Inherited by' => 'Nasljeđeno od',
 	'Shadow tables' => 'Sjenovite tablice', // Claude Opus 5
 	'Invalid server.' => 'Neispravan poslužitelj.', // Claude Fable 5
+	'Operator' => 'Operator', // Claude Opus 5.5
+	'Value' => 'Vrijednost', // Claude Opus 5.5
+	'Definition' => 'Definicija', // Claude Opus 5.5
+	'(opens in a new window)' => '(otvara se u novom prozoru)', // Claude Opus 5.5
+	'None' => 'Nijedan', // Claude Opus 5.5
+	'Breadcrumb' => 'Putanja navigacije', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php hr` to update this file

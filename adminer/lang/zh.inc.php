@@ -367,6 +367,12 @@ Lang::$translations = array(
 	'%s must <a%s>return an array</a>.' => '%s 必须<a%s>返回一个数组</a>。', // Claude Fable 5
 	'<a%s>Configure</a> %s in %s.' => '在 %3$s 中<a%1$s>配置</a> %2$s。', // Claude Fable 5
 	'Every plugin must <a%s>be an object</a>.' => '每个插件必须<a%s>是一个对象</a>。', // Claude Opus 5
+	'Operator' => '运算符', // Claude Opus 5.5
+	'Value' => '值', // Claude Opus 5.5
+	'Definition' => '定义', // Claude Opus 5.5
+	'(opens in a new window)' => '（在新窗口中打开）', // Claude Opus 5.5
+	'None' => '无', // Claude Opus 5.5
+	'Breadcrumb' => '面包屑导航', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php zh` to update this file

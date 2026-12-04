@@ -284,6 +284,12 @@ Lang::$translations = array(
 	'Saving…' => 'שומר…',
 	'yes' => 'כן',
 	'no' => 'לא',
+	'Operator' => 'אופרטור', // Claude Opus 5.5
+	'Value' => 'ערך', // Claude Opus 5.5
+	'Definition' => 'הגדרה', // Claude Opus 5.5
+	'(opens in a new window)' => '(נפתח בחלון חדש)', // Claude Opus 5.5
+	'None' => 'ללא', // Claude Opus 5.5
+	'Breadcrumb' => 'פירורי לחם', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php he` to update this file

@@ -292,6 +292,12 @@ Lang::$translations = array(
 	'There is a space in the entered password, which might be the cause.' => 'Parole satur atstarpi, kas varētu būt lieka.',
 	'Unknown error.' => 'Nezināma kļūda.',
 	'The database does not support passwords.' => 'Datubāze neatbalsta paroli.',
+	'Operator' => 'Operators', // Claude Opus 5.5
+	'Value' => 'Vērtība', // Claude Opus 5.5
+	'Definition' => 'Definīcija', // Claude Opus 5.5
+	'(opens in a new window)' => '(atveras jaunā logā)', // Claude Opus 5.5
+	'None' => 'Nav', // Claude Opus 5.5
+	'Breadcrumb' => 'Navigācijas ceļš', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php lv` to update this file

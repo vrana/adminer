@@ -335,6 +335,12 @@ Lang::$translations = array(
 	'Add this line to %s to require the password %s:' => 'Engada esta liña a %s para requirir o contrasinal %s:', // Claude Opus 5
 	'More options' => 'Máis opcións', // Claude Opus 5
 	'Require a password verified by Adminer' => 'Require un contrasinal verificado por Adminer', // Claude Opus 5
+	'Operator' => 'Operador', // Claude Opus 5.5
+	'Value' => 'Valor', // Claude Opus 5.5
+	'Definition' => 'Definición', // Claude Opus 5.5
+	'(opens in a new window)' => '(ábrese nunha nova xanela)', // Claude Opus 5.5
+	'None' => 'Ningún', // Claude Opus 5.5
+	'Breadcrumb' => 'Ruta de navegación', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php gl` to update this file

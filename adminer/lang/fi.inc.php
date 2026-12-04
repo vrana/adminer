@@ -368,6 +368,12 @@ Lang::$translations = array(
 	'Increase %s.' => 'Kasvata %s.',
 	'<a%s>Configure</a> %s in %s.' => '<a%s>Määritä</a> %s tiedostossa %s.',
 	'Every plugin must <a%s>be an object</a>.' => 'Jokaisen lisäosan täytyy <a%s>olla objekti</a>.',
+	'Operator' => 'Operaattori', // Claude Opus 5.5
+	'Value' => 'Arvo', // Claude Opus 5.5
+	'Definition' => 'Määritelmä', // Claude Opus 5.5
+	'(opens in a new window)' => '(avautuu uuteen ikkunaan)', // Claude Opus 5.5
+	'None' => 'Ei mitään', // Claude Opus 5.5
+	'Breadcrumb' => 'Murupolku', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php fi` to update this file
