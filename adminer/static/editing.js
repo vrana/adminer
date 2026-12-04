@@ -418,7 +418,7 @@ function editingAddRow(focus) {
 	for (const [i, tag] of tags.entries()) {
 		tags2[i].name = tag.name.replace(/[0-9.]+/, x);
 		tags2[i].selectedIndex = (/\[(generated)/.test(tag.name) ? 0 : tag.selectedIndex);
-		for (const attr of [ 'id', 'aria-describedby' ]) {
+		for (const attr of ['id', 'aria-describedby']) {
 			if (/^field-/.test(tag.getAttribute(attr))) {
 				tags2[i].setAttribute(attr, 'field-' + x);
 			}
@@ -693,7 +693,7 @@ function indexesAddRow() {
 	const row = cloneNode(tr);
 	for (const tag of qsa('select, input, button', row)) {
 		tag.name = tag.name.replace(/\[\d+/, '$&1'); // indexes[$j] and drop_col[$j]
-		for (const attr of [ 'id', 'aria-describedby' ]) {
+		for (const attr of ['id', 'aria-describedby']) {
 			if (/^index-/.test(tag.getAttribute(attr))) {
 				tag.setAttribute(attr, tag.getAttribute(attr).replace(/\d+/, '$&1'));
 			}

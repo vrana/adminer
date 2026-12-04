@@ -187,7 +187,7 @@ function bold(bool $bold, string $class = ""): string {
 function row_label(array $unique_array): string {
 	$return = array();
 	foreach (array_slice($unique_array, 0, 3, true) as $key => $val) {
-		$val = ($val === null ? "NULL" : (is_bool($val) ? ($val ? "t" : "f") : (is_utf8("$val") ? preg_replace('~^(.{40}).+~su', '\1…', "$val") : lang('%d byte(s)', strlen($val)))));
+		$val = ($val === null ? "NULL" : (is_utf8($val) ? preg_replace('~^(.{40}).+~su', '\1…', $val) : lang('%d byte(s)', strlen($val))));
 		$return[] = "$key = $val";
 	}
 	return implode(", ", $return) . (count($unique_array) > 3 ? ", …" : "");
