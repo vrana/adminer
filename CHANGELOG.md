@@ -1,4 +1,5 @@
 ## Adminer dev
+- Copy the whole query longer than 10,000 characters from the SQL command message
 - Select: Ignore sorting by columns not grouped or aggregated in a select with an aggregation function
 - MySQL: Don't store NULL in inserted and imported geometries (bug #1393, regression from 4.8.2)
 - MySQL: Allow setting SRID of columns and don't drop it in Alter table
