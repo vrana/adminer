@@ -218,7 +218,7 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 				foreach ($cols as $column => $val) {
 					$link .= "&set[" . url_escape(bracket_escape($column)) . "]=" . url_escape($row[$val]);
 				}
-				echo "<a href='" . h($link) . "' title='" . lang('New item') . "'>+</a> ";
+				echo "<a href='" . h($link) . "'" . title_label(lang('New item'), $table) . ">+</a> ";
 			}
 		}
 	}

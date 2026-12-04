@@ -373,6 +373,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(відкривається в новому вікні)', // Claude Opus 5.5
 	'None' => 'Немає', // Claude Opus 5.5
 	'Breadcrumb' => 'Навігаційний ланцюжок', // Claude Opus 5.5
+	'unknown' => 'невідомо', // Claude Opus 5.5
+	'approximately' => 'приблизно', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php uk` to update this file

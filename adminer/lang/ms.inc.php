@@ -370,6 +370,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(dibuka dalam tetingkap baharu)', // Claude Opus 5.5
 	'None' => 'Tiada', // Claude Opus 5.5
 	'Breadcrumb' => 'Serbuk roti', // Claude Opus 5.5
+	'unknown' => 'tidak diketahui', // Claude Opus 5.5
+	'approximately' => 'lebih kurang', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ms` to update this file

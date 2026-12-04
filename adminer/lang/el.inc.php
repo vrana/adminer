@@ -373,6 +373,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(ανοίγει σε νέο παράθυρο)', // Claude Opus 5.5
 	'None' => 'Κανένα', // Claude Opus 5.5
 	'Breadcrumb' => 'Διαδρομή πλοήγησης', // Claude Opus 5.5
+	'unknown' => 'άγνωστο', // Claude Opus 5.5
+	'approximately' => 'περίπου', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php el` to update this file

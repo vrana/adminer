@@ -315,6 +315,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(در پنجره جدید باز می‌شود)', // Claude Opus 5.5
 	'None' => 'هیچ‌کدام', // Claude Opus 5.5
 	'Breadcrumb' => 'مسیر راهبری', // Claude Opus 5.5
+	'unknown' => 'نامشخص', // Claude Opus 5.5
+	'approximately' => 'تقریباً', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php fa` to update this file

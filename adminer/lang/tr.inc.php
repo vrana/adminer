@@ -373,6 +373,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(yeni pencerede açılır)', // Claude Opus 5.5
 	'None' => 'Hiçbiri', // Claude Opus 5.5
 	'Breadcrumb' => 'Gezinti yolu', // Claude Opus 5.5
+	'unknown' => 'bilinmiyor', // Claude Opus 5.5
+	'approximately' => 'yaklaşık', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php tr` to update this file

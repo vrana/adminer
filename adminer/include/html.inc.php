@@ -202,6 +202,16 @@ function aria_label(string $label, string $object = ""): string {
 	return " aria-label='" . h($object != "" ? "$label: $object" : $label) . "'";
 }
 
+/** Get the accessible name of a control and the same tooltip, a title differing from the name would be read again as its description
+* @param string $label plain text
+* @param string $object plain text
+* @return string HTML attributes including the leading space
+*/
+function title_label(string $label, string $object = ""): string {
+	$text = h($object != "" ? "$label: $object" : $label);
+	return " title='$text' aria-label='$text'";
+}
+
 /** Escape string for JavaScript apostrophes */
 function js_escape(string $string): string {
 	// the HTML parser doesn't understand JS escaping so < must not stay in the string at all,

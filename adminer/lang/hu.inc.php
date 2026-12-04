@@ -341,6 +341,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(új ablakban nyílik meg)', // Claude Opus 5.5
 	'None' => 'Nincs', // Claude Opus 5.5
 	'Breadcrumb' => 'Morzsamenü', // Claude Opus 5.5
+	'unknown' => 'ismeretlen', // Claude Opus 5.5
+	'approximately' => 'körülbelül', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php hu` to update this file

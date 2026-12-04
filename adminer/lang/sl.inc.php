@@ -372,6 +372,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(odpre se v novem oknu)', // Claude Opus 5.5
 	'None' => 'Brez', // Claude Opus 5.5
 	'Breadcrumb' => 'Drobtine', // Claude Opus 5.5
+	'unknown' => 'neznano', // Claude Opus 5.5
+	'approximately' => 'približno', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php sl` to update this file

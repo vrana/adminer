@@ -341,6 +341,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(abre numa nova janela)', // Claude Opus 5.5
 	'None' => 'Nenhum', // Claude Opus 5.5
 	'Breadcrumb' => 'Trilho de navegação', // Claude Opus 5.5
+	'unknown' => 'desconhecido', // Claude Opus 5.5
+	'approximately' => 'aproximadamente', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php pt` to update this file

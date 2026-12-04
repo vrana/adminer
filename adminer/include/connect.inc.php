@@ -66,8 +66,8 @@ if (
 				// the databases are sorted by name, except in MS SQL which doesn't order them at all
 				. "<th" . (JUSH != 'mssql' ? " aria-sort='ascending'" : "") . ">" . lang('Database')
 				. (get_session("dbs") !== null ? " - <a href='" . h(ME) . "refresh=1'>" . lang('Refresh') . "</a>" : "")
-				. "<th>" . lang('Collation')
-				. "<th>" . lang('Tables')
+				. "<th><span id='th-collation'>" . lang('Collation') . "</span><span id='action-collation' hidden>" . lang('Alter database') . "</span>"
+				. "<th><span id='th-tables'>" . lang('Tables') . "</span><span id='action-tables' hidden>" . lang('Database schema') . "</span>"
 				. "<th>" . lang('Size') . " - <a href='" . h(ME) . "dbsize=1'" . on('click', 'ajaxSetHtml', ME . "script=connect") . ">" . lang('Compute') . "</a>"
 				. "<tbody>\n"
 			;
@@ -79,10 +79,10 @@ if (
 				echo "<tr>" . (support("database") ? "<td class='hover'>" . checkbox("db[]", $db, in_array($db, (array) $_POST["db"]), "", "", "", $id) : "");
 				echo "<th><a href='$root' id='$id'>" . h($db) . "</a>";
 				$collation = h(db_collation($db, array()));
-				// the visible text of these links is a value so they are named by it and by the database, the title describes the action
-				echo "<td>" . (support("database") ? "<a href='$root" . ($scheme ? "&amp;ns=" : "") . "&amp;database=' id='collation-" . h($db) . "' aria-labelledby='collation-" . h($db) . " $id' title='" . lang('Alter database') . "'>$collation</a>" : $collation);
-				echo "<td align='right'><a href='$root&amp;schema=' id='tables-" . h($db) . "' aria-labelledby='tables-" . h($db) . " $id' title='" . lang('Database schema') . "'>" . ($_GET["dbsize"] ? format_number($tables) : "?") . "</a>";
-				echo "<td align='right' id='size-" . h($db) . "'>" . ($_GET["dbsize"] ? db_size($db) : "?");
+				// the visible text of these links is a value so they are named by the action, the database, the column and the value
+				echo "<td" . (support("database") ? " title='" . lang('Alter database') . "'><a href='$root" . ($scheme ? "&amp;ns=" : "") . "&amp;database=' aria-labelledby='action-collation $id th-collation collation-" . h($db) . "'><span id='collation-" . h($db) . "'>$collation</span></a>" : ">$collation");
+				echo "<td align='right' title='" . lang('Database schema') . "'><a href='$root&amp;schema=' aria-labelledby='action-tables $id th-tables tables-" . h($db) . "'><span id='tables-" . h($db) . "'>" . ($_GET["dbsize"] ? format_number($tables) : sr_symbol('?', lang('unknown'))) . "</span></a>";
+				echo "<td align='right' id='size-" . h($db) . "'>" . ($_GET["dbsize"] ? db_size($db) : sr_symbol('?', lang('unknown')));
 				echo "\n";
 			}
 

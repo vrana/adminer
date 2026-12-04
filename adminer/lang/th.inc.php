@@ -262,6 +262,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(เปิดในหน้าต่างใหม่)', // Claude Opus 5.5
 	'None' => 'ไม่มี', // Claude Opus 5.5
 	'Breadcrumb' => 'เส้นทางนำทาง', // Claude Opus 5.5
+	'unknown' => 'ไม่ทราบ', // Claude Opus 5.5
+	'approximately' => 'ประมาณ', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php th` to update this file

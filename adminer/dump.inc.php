@@ -259,7 +259,7 @@ echo "<tr><th>" . lang('Data') . "<td>" . html_select('data_style', $data_style,
 $prefixes = array();
 if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has none to list even with an empty ns in the URL
 	echo "<thead><tr><th style='text-align: left;'>";
-	echo "<label class='block'><input type='checkbox' id='check-schemas' checked class='jsonly' title='" . lang('All') . "'"
+	echo "<label class='block'><input type='checkbox' id='check-schemas' checked class='jsonly'" . title_label(lang('All'), lang('Schema')) . ""
 		. on('click', 'formCheck', '^schemas\[') . ">" . lang('Schema') . "</label>";
 	echo "<tbody>\n";
 	foreach (adminer()->schemas() as $schema) {
@@ -270,9 +270,9 @@ if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has n
 } elseif (DB != "") {
 	$checked = ($TABLE != "" ? "" : " checked");
 	echo "<thead><tr>";
-	echo "<th style='text-align: left;'><label class='block'><input type='checkbox' id='check-tables'$checked class='jsonly' title='" . lang('All') . "'"
+	echo "<th style='text-align: left;'><label class='block'><input type='checkbox' id='check-tables'$checked class='jsonly'" . title_label(lang('All'), lang('Table')) . ""
 		. on('click', 'formCheck', '^tables\[') . ">" . lang('Table') . "</label>";
-	echo "<th style='text-align: right;'><label class='block'>" . lang('Data') . "<input type='checkbox' id='check-data'$checked class='jsonly' title='" . lang('All') . "'"
+	echo "<th style='text-align: right;'><label class='block'>" . lang('Data') . "<input type='checkbox' id='check-data'$checked class='jsonly'" . title_label(lang('All'), lang('Data')) . ""
 		. on('click', 'formCheck', '^data\[') . "></label>";
 	echo "<tbody>\n";
 
@@ -300,7 +300,7 @@ if ($_GET["ns"] === "" && support("scheme")) { // a driver without schemas has n
 	echo "<thead><tr><th style='text-align: left;'>";
 	echo "<label class='block'>"
 		. ($databases
-			? "<input type='checkbox' id='check-databases'" . ($TABLE == "" ? " checked" : "") . " class='jsonly' title='" . lang('All') . "'" . on('click', 'formCheck', '^databases\[') . ">"
+			? "<input type='checkbox' id='check-databases'" . ($TABLE == "" ? " checked" : "") . " class='jsonly'" . title_label(lang('All'), lang('Database')) . on('click', 'formCheck', '^databases\[') . ">"
 			: "")
 		. lang('Database')
 		. "</label>"

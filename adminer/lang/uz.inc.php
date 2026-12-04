@@ -341,6 +341,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(yangi oynada ochiladi)', // Claude Opus 5.5
 	'None' => 'Yoʻq', // Claude Opus 5.5
 	'Breadcrumb' => 'Navigatsiya yoʻli', // Claude Opus 5.5
+	'unknown' => 'nomaʼlum', // Claude Opus 5.5
+	'approximately' => 'taxminan', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php uz` to update this file

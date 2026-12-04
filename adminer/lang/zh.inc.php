@@ -373,6 +373,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '（在新窗口中打开）', // Claude Opus 5.5
 	'None' => '无', // Claude Opus 5.5
 	'Breadcrumb' => '面包屑导航', // Claude Opus 5.5
+	'unknown' => '未知', // Claude Opus 5.5
+	'approximately' => '约', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php zh` to update this file

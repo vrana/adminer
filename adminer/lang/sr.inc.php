@@ -373,6 +373,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(отвара се у новом прозору)', // Claude Opus 5.5
 	'None' => 'Ниједан', // Claude Opus 5.5
 	'Breadcrumb' => 'Путања навигације', // Claude Opus 5.5
+	'unknown' => 'непознато', // Claude Opus 5.5
+	'approximately' => 'приближно', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php sr` to update this file

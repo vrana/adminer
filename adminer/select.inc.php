@@ -417,7 +417,7 @@ if (!$columns && support("table")) {
 				. on('click', 'tableClick') . on('dblclick', 'tableClick') . on('keydown', 'editingKeydown') . ">\n";
 			echo "<thead><tr>" . (!$group && $select
 				? ""
-				: "<td class='hover check sticky'><input type='checkbox' id='all-page' class='jsonly' title='" . lang('All rows on this page') . "'" . on('click', 'formCheck', '^check') . ">");
+				: "<td class='hover check sticky'><input type='checkbox' id='all-page' class='jsonly'" . title_label(lang('All rows on this page')) . "" . on('click', 'formCheck', '^check') . ">");
 			$names = array();
 			$rank = 1;
 			foreach ($result_columns as $key => $val) {
@@ -436,9 +436,9 @@ if (!$columns && support("table")) {
 					$sortable = isset($field["privileges"]["order"]) || $val["fun"];
 					echo ($sortable ? "<a href='" . h($href . ($sorted && $sort_column == $order[0] ? $desc : '')) . "'>$fun</a>" : $fun);
 					echo doc_link(array(JUSH => idx($field, "doc")));
-					$menu = ($sortable ? "<a href='" . h($href . $desc) . "' title='" . lang('descending') . "'" . aria_label(lang('descending'), $key) . " class='text'> ↓</a>" : '');
+					$menu = ($sortable ? "<a href='" . h($href . $desc) . "'" . title_label(lang('descending'), $key) . " class='text'> ↓</a>" : '');
 					if (!$val["fun"] && isset($field["privileges"]["where"])) {
-						$menu .= "<a href='#fieldset-search' title='" . lang('Search') . "'" . aria_label(lang('Search'), $key) . " class='text jsonly'" . on('click', 'selectSearch', $key) . "> =</a>";
+						$menu .= "<a href='#fieldset-search'" . title_label(lang('Search'), $key) . " class='text jsonly'" . on('click', 'selectSearch', $key) . "> =</a>";
 					}
 					echo ($menu ? "<span class='column'>$menu</span>" : "");
 				}

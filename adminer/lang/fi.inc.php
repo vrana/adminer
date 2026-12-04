@@ -374,6 +374,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(avautuu uuteen ikkunaan)', // Claude Opus 5.5
 	'None' => 'Ei mitään', // Claude Opus 5.5
 	'Breadcrumb' => 'Murupolku', // Claude Opus 5.5
+	'unknown' => 'tuntematon', // Claude Opus 5.5
+	'approximately' => 'noin', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php fi` to update this file

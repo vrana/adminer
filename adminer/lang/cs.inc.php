@@ -378,6 +378,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(otevře se v novém okně)', // Claude Opus 5.5
 	'None' => 'Žádný', // Claude Opus 5.5
 	'Breadcrumb' => 'Drobečková navigace', // Claude Opus 5.5
+	'unknown' => 'neznámé', // Claude Opus 5.5
+	'approximately' => 'přibližně', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php cs` to update this file

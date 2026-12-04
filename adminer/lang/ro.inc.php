@@ -341,6 +341,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(se deschide într-o fereastră nouă)', // Claude Opus 5.5
 	'None' => 'Niciuna', // Claude Opus 5.5
 	'Breadcrumb' => 'Fir de navigare', // Claude Opus 5.5
+	'unknown' => 'necunoscut', // Claude Opus 5.5
+	'approximately' => 'aproximativ', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ro` to update this file

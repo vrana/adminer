@@ -260,6 +260,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(புதிய சாளரத்தில் திறக்கும்)', // Claude Opus 5.5
 	'None' => 'ஏதுமில்லை', // Claude Opus 5.5
 	'Breadcrumb' => 'வழிச்சுவடு', // Claude Opus 5.5
+	'unknown' => 'தெரியவில்லை', // Claude Opus 5.5
+	'approximately' => 'தோராயமாக', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ta` to update this file

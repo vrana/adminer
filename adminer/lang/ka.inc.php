@@ -297,6 +297,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(იხსნება ახალ ფანჯარაში)', // Claude Opus 5.5
 	'None' => 'არცერთი', // Claude Opus 5.5
 	'Breadcrumb' => 'ნავიგაციის ბილიკი', // Claude Opus 5.5
+	'unknown' => 'უცნობია', // Claude Opus 5.5
+	'approximately' => 'დაახლოებით', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ka` to update this file

@@ -373,6 +373,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(terbuka di jendela baru)', // Claude Opus 5.5
 	'None' => 'Tidak ada', // Claude Opus 5.5
 	'Breadcrumb' => 'Remah roti', // Claude Opus 5.5
+	'unknown' => 'tidak diketahui', // Claude Opus 5.5
+	'approximately' => 'kira-kira', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php id` to update this file

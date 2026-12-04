@@ -398,7 +398,7 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 		if ($type == "TABLE") {
 			echo (JUSH == "sql" && min_version(8, 99)
 				? "<input type='number' name='fields[$i][srid]'" . option_types((string) $field["type"], geometry_type())
-					. " value='" . h($field["srid"]) . "' min='0' placeholder='(SRID)' title='SRID'>"
+					. " value='" . h($field["srid"]) . "' min='0' placeholder='(SRID)'" . title_label("SRID") . ">"
 				: ""
 			);
 			echo "<td><label class='block'>" . checkbox("fields[$i][null]", 1, $field["null"], "", " aria-describedby='field-$i'", "", "label-null") . "</label>";

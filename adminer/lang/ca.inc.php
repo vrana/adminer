@@ -341,6 +341,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(s\'obre en una finestra nova)', // Claude Opus 5.5
 	'None' => 'Cap', // Claude Opus 5.5
 	'Breadcrumb' => 'Ruta de navegació', // Claude Opus 5.5
+	'unknown' => 'desconegut', // Claude Opus 5.5
+	'approximately' => 'aproximadament', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ca` to update this file

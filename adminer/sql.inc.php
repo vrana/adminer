@@ -388,7 +388,7 @@ if (!isset($_GET["import"])) {
 }
 ?>>
 <?php
-$execute = "<input type='submit' value='" . lang('Execute') . "' title='Ctrl+Enter'>";
+$execute = "<input type='submit' value='" . lang('Execute') . "' title='Ctrl+Enter' aria-keyshortcuts='Control+Enter'>";
 if (!isset($_GET["import"])) {
 	$q = $_GET["sql"]; // overwrite $q from if ($_POST) to save memory
 	if ($_POST) {

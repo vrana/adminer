@@ -187,7 +187,7 @@ class Adminer {
 		echo adminer()->loginFormField(
 			'server',
 			'<tr><th><label for="auth-server">' . lang('Server') . '</label><td>',
-			"<input name='auth[server]' id='auth-server' value='" . h(SERVER) . "' title='" . lang('hostname[:port] or :socket') . "' placeholder='localhost' autocapitalize='off'>"
+			"<input name='auth[server]' id='auth-server' value='" . h(SERVER) . "' title='" . lang('hostname[:port] or :socket') . "' aria-describedby='auth-server-hint' placeholder='localhost' autocapitalize='off'><span id='auth-server-hint' hidden>" . lang('hostname[:port] or :socket') . "</span>"
 		);
 		// this is matched by compile.php
 		echo adminer()->loginFormField(
@@ -1423,7 +1423,7 @@ class Adminer {
 			if ($name != "" && !$status["dependent"]) {
 				echo '<li><a href="' . h(ME) . 'select=' . url_escape($table) . '"'
 					. bold($_GET["select"] == $table || $_GET["edit"] == $table, "select hover")
-					. " title='" . lang('Select data') . "'" . aria_label(lang('Select data'), $table) . ">" . lang('select') . "</a> "
+					. title_label(lang('Select data'), $table) . ">" . lang('select') . "</a> "
 				;
 				echo (support("table") || support("indexes")
 					? '<a href="' . h(ME) . 'table=' . url_escape($table) . '"'
@@ -1431,7 +1431,7 @@ class Adminer {
 							in_array($table, array($_GET["table"], $_GET["create"], $_GET["indexes"], $_GET["foreign"], $_GET["trigger"], $_GET["check"], $_GET["view"])),
 							(is_view($status) ? "view" : "structure")
 						)
-						. " title='" . lang('Show structure') . "'>$name</a>"
+						. title_label(lang('Show structure'), $table) . ">$name</a>"
 					: "<span>$name</span>"
 				) . "\n";
 			}

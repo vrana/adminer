@@ -130,7 +130,7 @@ if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->su
 			$routine = $val[2];
 			if ($routine) { // PostgreSQL triggers only call a function which is what users usually want to alter
 				$routine_link = preg_replace('~&ns=[^&]*~', "&ns=" . url_escape($routine["ns"]), ME) . 'function=' . url_escape($routine["function"]) . '&name=' . url_escape($routine["name"]);
-				echo ", <a href='" . h($routine_link) . "' title='" . h($routine["name"]) . "'" . aria_label(lang('Alter function'), $routine["name"]) . ">" . lang('Alter function') . "</a>";
+				echo ", <a href='" . h($routine_link) . "'" . title_label(lang('Alter function'), $routine["name"]) . ">" . lang('Alter function') . "</a>";
 			}
 			echo "\n";
 		}

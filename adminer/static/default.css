@@ -59,6 +59,7 @@ input.required, input.maxlength, textarea.maxlength { box-shadow: 1px 1px 1px re
 .block { display: block; }
 .version { color: #777; font-size: 62%; }
 .js .hidden, .nojs .jsonly, .insecure .icon-copy { display: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden] { display: none !important; } /* the browser hides [hidden] only by a UA rule which any skin setting display would beat */
 .column { position: absolute; background: var(--lit); padding: .27em 0 .33em; padding-inline-end: 1ex; margin-top: -.37em; border-width: 1px; border-inline-start-width: 0; border-radius: 0 8px 8px 0; }
 th:not(:hover) .column { display: none; }

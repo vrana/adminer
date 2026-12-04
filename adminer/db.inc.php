@@ -111,7 +111,7 @@ if (adminer()->homepage()) {
 			echo "<div class='scrollable'>\n";
 			echo "<table class='nowrap checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 			echo '<thead><tr>';
-			echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly" title="' . lang('All') . '"' . on('click', 'formCheck', '^(tables|views)\[') . '>';
+			echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly"' . title_label(lang('All'), lang('Tables and views')) . on('click', 'formCheck', '^(tables|views)\[') . '>';
 			// without $order, the tables are sorted by name, except in SQLite and MongoDB which put the sqlite_ and system. tables last
 			echo '<th class="sticky"' . (!$order && !preg_match('~^(sqlite|mongo)$~', JUSH) ? " aria-sort='ascending'" : '') . '><a href="' . h(substr($me, 0, -1)) . '">' . lang('Table') . '</a>';
 			$columns = array("Engine" => array(lang('Engine') . doc_link(array('sql' => 'storage-engines.html'))));
@@ -155,6 +155,7 @@ if (adminer()->homepage()) {
 			foreach ($columns as $key => $column) {
 				echo "<th" . ($order == $key ? " aria-sort='" . (in_array($key, $asc_columns) ? "ascending" : "descending") . "'" : "")
 					. "><a href='" . h($me) . "order=$key'>" . preg_replace('~^[^<]+~', "<span id='th-$key'>\\0</span>", $column[0]) . "</a>" // the id names the values of the column, the label precedes doc_link()
+					. ($column[1] ? "<span id='action-$key' hidden>$column[2]</span>" : "") // the action of the links in the column
 				;
 			}
 			echo "<tbody>\n";
@@ -174,14 +175,14 @@ if (adminer()->homepage()) {
 				$id = h("Table-" . $name);
 				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", "", "", $id); // "$name" to check numeric table names
 				echo '<th class="sticky">' . (support("table") || support("indexes")
-					? "<a href='" . h(ME) . "table=" . url_escape($name) . "' title='" . lang('Show structure') . "' id='$id'>" . h($name) . '</a>'
-					: h($name)
+					? "<a href='" . h(ME) . "table=" . url_escape($name) . "'" . title_label(lang('Show structure'), $name) . "><span id='$id'>" . h($name) . '</span></a>'
+					: "<span id='$id'>" . h($name) . "</span>"
 				);
 				if ($view && !preg_match('~materialized~i', $status['Engine'])) {
 					$title = lang('View');
 					echo '<td colspan="' . (count($columns) - (support("comment") ? 2 : 1)) . '">'
-						. (support("view") ? "<a href='" . h(ME) . "view=" . url_escape($name) . "' title='" . lang('Alter view') . "'>$title</a>" : $title);
-					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "' title='" . lang('Select data') . "'" . aria_label(lang('Select data'), $name) . ">?</a>";
+						. (support("view") ? "<a href='" . h(ME) . "view=" . url_escape($name) . "'" . title_label(lang('Alter view'), $name) . ">$title</a>" : $title);
+					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "'" . title_label(lang('Select data'), $name) . ">?</a>";
 					if (support("comment")) {
 						echo '<td>' . h($status['Comment']);
 					}
@@ -193,12 +194,13 @@ if (adminer()->homepage()) {
 						}
 					}
 					foreach ($columns as $key => $column) {
-						$id = " id='$key-" . h($name) . "'";
-						$labelled_by = " aria-labelledby='$key-" . h($name) . " th-$key Table-" . h($name) . "'"; // the value, the column and the table, the title describes the action
+						$id = " id='$key-" . h($name) . "'"; // the value is replaced by ajaxSetHtml()
+						$labelled_by = " aria-labelledby='action-$key Table-" . h($name) . " th-$key $key-" . h($name) . "'"; // the action, the table, the column and the value
+						$val = idx($status, $key, '?');
 						echo ($column[1]
-							? "<td align='right'>" . ($key == "Index_length" && $status["invalid_index"] ? "<span class='error'>INVALID</span> " : "")
-								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$id$labelled_by title='$column[2]'>" . format_status($status, $key) . "</a>"
-							: "<td$id>" . h(idx($status, $key, '?')) . ($key == "Comment" && $status["Error"] ? " <span class='error'>" . h($status["Error"]) . "</span>" : "")
+							? "<td align='right' title='$column[2]'>" . ($key == "Index_length" && $status["invalid_index"] ? "<span class='error'>INVALID</span> " : "")
+								. "<a href='" . h(ME . "$column[1]=") . url_escape($name) . "'$labelled_by><span$id>" . format_status($status, $key) . "</span></a>"
+							: "<td$id>" . ($val === '?' ? sr_symbol('?', lang('unknown')) : h($val)) . ($key == "Comment" && $status["Error"] ? " <span class='error'>" . h($status["Error"]) . "</span>" : "")
 						);
 					}
 					$tables++;
@@ -270,7 +272,7 @@ if (adminer()->homepage()) {
 					$name = ($row["SPECIFIC_NAME"] == $row["ROUTINE_NAME"] ? "" : "&name=" . url_escape($row["ROUTINE_NAME"])); // not computed on the pages to be able to print the header first
 					echo '<tr>';
 					echo '<th><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'callf=' : 'call=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
-						. ' title="' . ($row["DTD_IDENTIFIER"] == "trigger" ? lang('Triggers') : lang('Call')) . '">' . h($row["ROUTINE_NAME"]) . '</a>'
+						. title_label(($row["DTD_IDENTIFIER"] == "trigger" ? lang('Triggers') : lang('Call')), $row["ROUTINE_NAME"]) . '>' . h($row["ROUTINE_NAME"]) . '</a>'
 					;
 					echo '<td>' . h($row["ROUTINE_TYPE"]);
 					echo '<td>' . h($row["DTD_IDENTIFIER"]);

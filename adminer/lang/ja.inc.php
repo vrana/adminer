@@ -342,6 +342,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '（新しいウィンドウで開きます）', // Claude Opus 5.5
 	'None' => 'なし', // Claude Opus 5.5
 	'Breadcrumb' => 'パンくずリスト', // Claude Opus 5.5
+	'unknown' => '不明', // Claude Opus 5.5
+	'approximately' => '約', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ja` to update this file

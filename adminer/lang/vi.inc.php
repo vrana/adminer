@@ -372,6 +372,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(mở trong cửa sổ mới)', // Claude Opus 5.5
 	'None' => 'Không có', // Claude Opus 5.5
 	'Breadcrumb' => 'Đường dẫn điều hướng', // Claude Opus 5.5
+	'unknown' => 'không xác định', // Claude Opus 5.5
+	'approximately' => 'khoảng', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php vi` to update this file

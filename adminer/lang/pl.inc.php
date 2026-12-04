@@ -378,6 +378,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(otwiera się w nowym oknie)', // Claude Opus 5.5
 	'None' => 'Brak', // Claude Opus 5.5
 	'Breadcrumb' => 'Ścieżka nawigacji', // Claude Opus 5.5
+	'unknown' => 'nieznane', // Claude Opus 5.5
+	'approximately' => 'około', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php pl` to update this file

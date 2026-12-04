@@ -293,6 +293,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(atsidaro naujame lange)', // Claude Opus 5.5
 	'None' => 'Nėra', // Claude Opus 5.5
 	'Breadcrumb' => 'Naršymo kelias', // Claude Opus 5.5
+	'unknown' => 'nežinoma', // Claude Opus 5.5
+	'approximately' => 'apytiksliai', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php lt` to update this file

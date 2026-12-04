@@ -179,13 +179,13 @@ foreach ($row["indexes"] as $index) {
 		$i = 1;
 		foreach ($index["columns"] as $key => $column) {
 			echo "<span>" . select_input(
-				" name='indexes[$j][columns][$i]' title='" . lang('Column') . "'"
+				" name='indexes[$j][columns][$i]'" . title_label(lang('Column')) . ""
 					. on('change', 'indexesChangeColumn', $name_patterns),
 				($fields && ($column == "" || $fields[$column]) ? array_combine($fields_keys, $fields_keys) : array()),
 				$column
 			);
 			echo " <span$idxopts>";
-			echo ($lengths ? "<input type='number' name='indexes[$j][lengths][$i]' class='size' value='" . h(idx($index["lengths"], $key)) . "' title='" . lang('Length') . "'>" : "");
+			echo ($lengths ? "<input type='number' name='indexes[$j][lengths][$i]' class='size' value='" . h(idx($index["lengths"], $key)) . "'" . title_label(lang('Length')) . ">" : "");
 			if ($opclasses) {
 				$opclass = idx($index["opclasses"], $key);
 				echo html_select(

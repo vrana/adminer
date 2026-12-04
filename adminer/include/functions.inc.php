@@ -841,16 +841,24 @@ function format_number($val): string {
 */
 function format_status(array $table_status, string $key): string {
 	$val = idx($table_status, $key, '?'); // "?" if the value is not known yet, null if it doesn't apply to the table
+	if ($val === '?' || (is_numeric($val) && $val < 0)) { // PostgreSQL returns -1 for a table which was never analyzed
+		return sr_symbol('?', lang('unknown'));
+	}
 	if (!is_numeric($val)) {
 		return h($val);
-	}
-	if ($val < 0) {
-		return '?'; // PostgreSQL returns -1 for a table which was never analyzed
 	}
 	// these engines estimate the number of rows, even 0 can be reported for a non-empty table
 	$approximate = ($key == "Rows" && (JUSH == "sqlite" || $table_status["Engine"] == (JUSH == "pgsql" ? "table" : "InnoDB")));
 	$val = in_array($key, array("Data_length", "Index_length", "Data_free")) ? adminer()->formatSizeValue($val) : format_number($val);
-	return ($approximate ? "~ " : "") . $val;
+	return ($approximate ? sr_symbol('~', lang('approximately')) . " " : "") . $val;
+}
+
+/** Get a symbol shown to sighted users with its meaning for screen readers
+* @param string $symbol HTML
+* @param string $meaning plain text
+*/
+function sr_symbol(string $symbol, string $meaning): string {
+	return "<span aria-hidden='true'>$symbol</span><span class='sr-only'>" . h($meaning) . "</span>";
 }
 
 /** Generate friendly URL */

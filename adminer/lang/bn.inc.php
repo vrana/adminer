@@ -311,6 +311,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(নতুন উইন্ডোতে খোলে)', // Claude Opus 5.5
 	'None' => 'কোনোটিই নয়', // Claude Opus 5.5
 	'Breadcrumb' => 'ব্রেডক্রাম্ব', // Claude Opus 5.5
+	'unknown' => 'অজানা', // Claude Opus 5.5
+	'approximately' => 'প্রায়', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php bn` to update this file

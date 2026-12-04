@@ -50,10 +50,11 @@ page_header(
 ?>
 
 <form role="none" method="post">
+<span id="datetime-hint" hidden>datetime</span>
 <table class="layout">
 <tr><th><label for="EVENT_NAME"><?php echo lang('Name'); ?></label><td><input name="EVENT_NAME" id="EVENT_NAME" value="<?php echo h($row["EVENT_NAME"]); ?>" data-maxlength="64" autocapitalize="off">
-<tr><th title="datetime"><label for="STARTS"><?php echo lang('Start'); ?></label><td><input name="STARTS" id="STARTS" value="<?php echo h("$row[EXECUTE_AT]$row[STARTS]"); ?>">
-<tr><th title="datetime"><label for="ENDS"><?php echo lang('End'); ?></label><td><input name="ENDS" id="ENDS" value="<?php echo h($row["ENDS"]); ?>">
+<tr><th title="datetime"><label for="STARTS"><?php echo lang('Start'); ?></label><td><input name="STARTS" id="STARTS" aria-describedby="datetime-hint" value="<?php echo h("$row[EXECUTE_AT]$row[STARTS]"); ?>">
+<tr><th title="datetime"><label for="ENDS"><?php echo lang('End'); ?></label><td><input name="ENDS" id="ENDS" aria-describedby="datetime-hint" value="<?php echo h($row["ENDS"]); ?>">
 <tr><th id="label-every"><?php echo lang('Every'); ?>
 <td><input type="number" name="INTERVAL_VALUE" aria-labelledby="label-every" value="<?php echo h($row["INTERVAL_VALUE"]); ?>" class="size"> <?php echo html_select("INTERVAL_FIELD", $intervals, $row["INTERVAL_FIELD"], "", "label-every"); ?>
 <tr><th id="label-status"><?php echo lang('Status'); ?><td><?php echo html_select("STATUS", $statuses, $row["STATUS"], "", "label-status"); ?>

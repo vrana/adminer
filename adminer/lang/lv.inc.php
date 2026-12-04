@@ -298,6 +298,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(atveras jaunā logā)', // Claude Opus 5.5
 	'None' => 'Nav', // Claude Opus 5.5
 	'Breadcrumb' => 'Navigācijas ceļš', // Claude Opus 5.5
+	'unknown' => 'nezināms', // Claude Opus 5.5
+	'approximately' => 'aptuveni', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php lv` to update this file

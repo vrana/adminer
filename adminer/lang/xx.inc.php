@@ -378,6 +378,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(xx)',
 	'None' => 'Xx',
 	'Breadcrumb' => 'Xx',
+	'unknown' => 'xx',
+	'approximately' => 'xx',
 );
 
 // run `php ../../lang.php xx` to update this file

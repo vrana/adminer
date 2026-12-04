@@ -341,6 +341,8 @@ Lang::$translations = array(
 	'(opens in a new window)' => '(새 창에서 열림)', // Claude Opus 5.5
 	'None' => '없음', // Claude Opus 5.5
 	'Breadcrumb' => '이동 경로', // Claude Opus 5.5
+	'unknown' => '알 수 없음', // Claude Opus 5.5
+	'approximately' => '약', // Claude Opus 5.5
 );
 
 // run `php ../../lang.php ko` to update this file
