@@ -19,8 +19,20 @@ if ($_POST && !process_fields($row["fields"]) && !$error) {
 	$create = create_routine($routine, $row);
 	$location = substr(ME, 0, -1);
 	$message = lang('Routine has been altered.');
+	$fields = $row["fields"];
+	ksort($fields); // the same order as in create_routine()
+	$fields = array_values($fields);
+	$removed_default = false; // PostgreSQL can't remove a parameter default by OR REPLACE
+	if (JUSH == "pgsql" && $old_routine) {
+		foreach ($old_routine["fields"] as $i => $field) {
+			if ($field["default"] != "" && $fields[$i]["default"] == "") {
+				$removed_default = true;
+				break;
+			}
+		}
+	}
 
-	if (!$_POST["drop"] && $old_id == $new_id && connection()->flavor != "mysql") {
+	if (!$_POST["drop"] && $old_id == $new_id && !$removed_default && connection()->flavor != "mysql") {
 		queries_redirect($location, $message, queries(substr_replace($create, (JUSH == "mssql" ? ' OR ALTER' : ' OR REPLACE'), 6, 0))); // 6 - strlen('CREATE')
 	} else {
 		$temp_name = "adminer_" . uniqid();

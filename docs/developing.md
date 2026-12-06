@@ -61,6 +61,7 @@ A driver announces which features it supports by `support()`, called with one of
 - `procedure` - procedures in addition to functions
 - `processlist` - the Process list page
 - `routine` - stored functions
+- `routine_default` - default values of routine parameters
 - `scheme` - schemas inside a database
 - `sequence` - sequences (PostgreSQL)
 - `single_db` - there is only one database so the user is taken to it and the database select is not printed (Elasticsearch)

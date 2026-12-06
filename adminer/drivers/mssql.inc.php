@@ -976,7 +976,9 @@ WHERE o.schema_id = SCHEMA_ID(" . q(get_schema()) . ") AND o.name = " . q($name)
 		if (!$definition) { // the definition is NULL if the routine is created WITH ENCRYPTION
 			return array();
 		}
-		$return = array("definition" => preg_replace('~^(?:[^[]|\[[^]]*])*\s+AS\s+(?=\S)~isU', '', $definition), "fields" => array()); //! comments; (?=\S) - all whitespace with U
+		preg_match('~^((?:[^[]|\[[^]]*])*\s+AS\s+)(?=\S)(.*)\z~isU', $definition, $match); //! comments; (?=\S) - all whitespace with U
+		$header = $match[1];
+		$return = array("definition" => $match[2], "fields" => array());
 		foreach (
 			get_rows("SELECT p.name, TYPE_NAME(p.user_type_id) [type], p.max_length, p.precision, p.scale, p.is_output
 FROM sys.parameters p
@@ -993,6 +995,11 @@ ORDER BY p.parameter_id") as $row
 				"full_type" => $field_type . ($length != "" ? "($length)" : ""),
 				"null" => true,
 				"inout" => ($row["is_output"] ? "OUTPUT" : ""),
+				// sys.parameters has the default only for CLR routines, T-SQL allows only a constant or NULL
+				"default" => ($row["name"] != "" && preg_match('~' . preg_quote($row["name"], "~") . '\s(?:[^=,(\'@]|\([^)]*\))*=\s*(N?\'(?:[^\']|\'\')*+\'|[-+]?[\w.]+)~i', $header, $match)
+					? $match[1]
+					: null
+				),
 			);
 			if ($field["field"] == "") {
 				$return["returns"] = $field; // the return value of a function has no name
@@ -1138,6 +1145,9 @@ ORDER BY o.name");
 	}
 
 	function support(string $feature): bool {
-		return preg_match('~^(check|comment|columns|database|drop_col|dump|fast_status|indexes|descidx|procedure|routine|scheme|sql|table|transaction_ddl|trigger|view|view_trigger)$~', $feature);
+		return preg_match(
+			'~^(check|comment|columns|database|drop_col|dump|fast_status|indexes|descidx|procedure|routine|routine_default|scheme|sql|table|transaction_ddl|trigger|view|view_trigger)$~',
+			$feature
+		);
 	}
 }

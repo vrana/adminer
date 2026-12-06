@@ -1129,7 +1129,7 @@ if (!defined('Adminer\DRIVER')) {
 	* @return Routine|array{} empty if the routine doesn't exist
 	*/
 	function routine(string $name, string $type): array {
-		$rows = get_rows("SELECT PARAMETER_NAME, DTD_IDENTIFIER, PARAMETER_MODE, COLLATION_NAME
+		$rows = get_rows("SELECT PARAMETER_NAME, DTD_IDENTIFIER, PARAMETER_MODE, COLLATION_NAME" . (support("routine_default") ? ", PARAMETER_DEFAULT" : "") . "
 FROM information_schema.PARAMETERS
 WHERE SPECIFIC_SCHEMA = DATABASE() AND ROUTINE_TYPE = '$type' AND SPECIFIC_NAME = " . q($name) . "
 ORDER BY ORDINAL_POSITION");
@@ -1146,6 +1146,7 @@ ORDER BY ORDINAL_POSITION");
 				"full_type" => $full_type,
 				"inout" => ($type == "FUNCTION" ? "" : $row["PARAMETER_MODE"]), // FUNCTION parameters are always IN
 				"collation" => $row["COLLATION_NAME"],
+				"default" => $row["PARAMETER_DEFAULT"],
 			);
 		}
 		$return = connection()->query("SELECT
@@ -1349,6 +1350,7 @@ WHERE ROUTINE_SCHEMA = DATABASE() AND ROUTINE_TYPE = '$type' AND ROUTINE_NAME = 
 				. (min_version(8) ? '|descidx' : '')
 				. (min_version('8.0.16', '10.2.1') ? '|check' : '')
 				. (min_version(8, 99) ? '|fast_status' : '') // MySQL 8 reads table stats from the data dictionary; MariaDB still opens all tables
+				. (min_version(99, '11.8') ? '|routine_default' : '')
 				. ')$~',
 			$feature
 		);

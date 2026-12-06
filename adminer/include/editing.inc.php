@@ -351,7 +351,7 @@ function default_value(array $field): string {
 /** Print table interior for fields editing
 * @param (Field|RoutineField)[] $fields
 * @param list<string> $collations
-* @param 'TABLE'|'PROCEDURE' $type
+* @param 'TABLE'|'PROCEDURE'|'FUNCTION' $type
 * @param string[] $foreign_keys
 */
 function edit_fields(array $fields, array $collations, $type = "TABLE", array $foreign_keys = array()): void {
@@ -364,6 +364,9 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 	echo "<th id='label-type'>" . lang('Type') . "<textarea id='enum-edit' rows='4' cols='12' wrap='off' hidden></textarea>" . script("qs('#enum-edit').onblur = editingLengthBlur;");
 	echo "<th id='label-length'>" . lang('Length');
 	echo "<th>" . lang('Options'); // no label required, options have their own label
+	if ($type != "TABLE" && support("routine_default")) {
+		echo "<th id='label-default'>" . lang('Default value');
+	}
 	if ($type == "TABLE") {
 		echo "<th id='label-null'>NULL\n";
 		echo "<th><input type='radio' name='auto_increment_col' value=''><abbr id='label-ai' title='" . lang('Auto Increment') . "'>A_I</abbr>";
@@ -394,6 +397,9 @@ function edit_fields(array $fields, array $collations, $type = "TABLE", array $f
 		}
 		echo input_hidden("fields[$i][orig]", $orig);
 		edit_type("fields[$i]", $field, $collations, $foreign_keys);
+		if ($type != "TABLE" && support("routine_default")) {
+			echo "<td><input name='fields[$i][default]' value='" . h($field["default"]) . "' aria-labelledby='label-default'>";
+		}
 		if ($type == "TABLE") {
 			echo (JUSH == "sql" && min_version(8, 99)
 				? "<input type='number' name='fields[$i][srid]'" . option_types((string) $field["type"], geometry_type())
@@ -522,10 +528,11 @@ function create_routine($routine, array $row): string {
 	foreach ($fields as $field) {
 		if ($field["field"] != "") {
 			$inout = (preg_match("~^(" . driver()->inout . ")\$~", $field["inout"]) ? $field["inout"] : "");
+			$default = (support("routine_default") && $field["default"] != "" ? (JUSH == "mssql" ? " = " : " DEFAULT ") . $field["default"] : ""); // an SQL expression
 			// T-SQL prefixes the parameters by @ which can't be escaped (SQL injection), it puts OUTPUT after the type and accepts no COLLATE
 			$set[] = "\n  " . (JUSH == "mssql"
-				? "@$field[field]" . process_type($field) . ($inout ? " $inout" : "")
-				: ($inout ? "$inout " : "") . idf_escape($field["field"]) . process_type($field, routine_collate($field["collation"]))
+				? "@$field[field]" . process_type($field) . $default . ($inout ? " $inout" : "")
+				: ($inout ? "$inout " : "") . idf_escape($field["field"]) . process_type($field, routine_collate($field["collation"])) . $default
 			);
 		}
 	}
