@@ -24,7 +24,11 @@ class AdminerLoginServers extends Adminer\Plugin {
 		return array(Adminer\idx($this->servers[Adminer\SERVER], "server"), $_GET["username"], Adminer\get_password());
 	}
 
-	function login($login, $password) {
+	function login(
+		$login,
+		#[\SensitiveParameter]
+		$password
+	) {
 		if (!$this->servers[Adminer\SERVER]) {
 			return false;
 		}

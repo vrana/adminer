@@ -17,7 +17,11 @@ function adminer_object() {
 			return 'adminer_test';
 		}
 
-		function login($login, $password) {
+		function login(
+			$login,
+			#[\SensitiveParameter]
+			$password
+		) {
 			// username: 'admin', password: anything
 			return ($login == 'admin');
 		}

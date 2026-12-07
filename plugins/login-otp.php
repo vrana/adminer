@@ -31,7 +31,11 @@ class AdminerLoginOtp extends Adminer\Plugin {
 		}
 	}
 
-	function login($login, $password) {
+	function login(
+		$login,
+		#[\SensitiveParameter]
+		$password
+	) {
 		if (isset($_SESSION["otp"])) {
 			if ($this->otpValid()) {
 				Adminer\restart_session();

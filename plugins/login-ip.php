@@ -18,7 +18,11 @@ class AdminerLoginIp extends Adminer\Plugin {
 		$this->forwarded_for = $forwarded_for;
 	}
 
-	function login($login, $password) {
+	function login(
+		$login,
+		#[\SensitiveParameter]
+		$password
+	) {
 		// a proxy appends the client to X-Forwarded-For, the preceding values are sent by the client itself
 		$forwarded_for = preg_replace('~.*, *~', '', strval($_SERVER["HTTP_X_FORWARDED_FOR"]));
 		return $this->matchPrefix($_SERVER["REMOTE_ADDR"], $this->ips)

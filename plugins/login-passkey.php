@@ -35,7 +35,11 @@ class AdminerLoginPasskey extends Adminer\Plugin {
 		}
 	}
 
-	function login($login, $password) {
+	function login(
+		$login,
+		#[\SensitiveParameter]
+		$password
+	) {
 		if ($this->verifiedPassword($password) !== null) {
 			return true; // the passkey has verified the user
 		}

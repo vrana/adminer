@@ -23,7 +23,11 @@ class AdminerLoginTable extends Adminer\Plugin {
 		$this->database = $database;
 	}
 
-	function login($login, $password) {
+	function login(
+		$login,
+		#[\SensitiveParameter]
+		$password
+	) {
 		$hash = Adminer\get_val("SELECT password_hash FROM " . Adminer\idf_escape($this->database) . ".login WHERE login = " . Adminer\q($login));
 		return password_verify($password, (string) $hash);
 	}
