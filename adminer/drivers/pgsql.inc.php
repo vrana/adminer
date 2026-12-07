@@ -12,7 +12,7 @@ if (isset($_GET["pgsql"])) {
 			public $timeout = 0;
 			private $link, $string;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$db = adminer()->database();
 				$port = $server["port"];
 				$host = ($server["host"] ?: $server["socket"]); // the socket is passed as the host directory
@@ -170,7 +170,7 @@ if (isset($_GET["pgsql"])) {
 			public $timeout = 0;
 			private $string, $username, $password, $database;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$db = adminer()->database();
 				$port = $server["port"];
 				$host = ($server["host"] ?: $server["socket"]); // the socket is passed as the host directory
@@ -295,7 +295,7 @@ if (isset($_GET["pgsql"])) {
 			return array("=", "<", ">", "<=", ">=", "!=", "~", "~*", "!~", "LIKE", "LIKE %%", "ILIKE", "ILIKE %%", "IN", "BETWEEN", "IS NULL", "NOT LIKE", "NOT ILIKE", "NOT IN", "IS NOT NULL", "SQL");
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			$connection = parent::connect($server, $username, $password);
 			if (is_string($connection)) {
 				return $connection;

@@ -26,7 +26,7 @@ class Password {
 	}
 
 	/** @return bool|void */
-	function login(string $login, string $password) {
+	function login(string $login, #[\SensitiveParameter] string $password) {
 		if ($this->passwordMatches($password)) {
 			return true; // we have verified the password ourselves
 		}

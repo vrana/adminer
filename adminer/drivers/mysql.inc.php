@@ -16,7 +16,7 @@ if (!defined('Adminer\DRIVER')) {
 				parent::init();
 			}
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				mysqli_report(MYSQLI_REPORT_OFF); // stays between requests, required since PHP 8.1
 				$port = $server["port"];
 				$empty = ("$server[host]$port$server[socket]" == ""); // use the settings from php.ini
@@ -113,7 +113,7 @@ if (!defined('Adminer\DRIVER')) {
 		class Db extends SqlDb {
 			/** @var resource */ private $link;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				if (ini_bool("mysql.allow_local_infile")) {
 					return lang('Disable %s or enable the %s or %s extension.', "'mysql.allow_local_infile'", "MySQLi", "PDO_MySQL");
 				}
@@ -215,7 +215,7 @@ if (!defined('Adminer\DRIVER')) {
 		class Db extends PdoDb {
 			public $extension = "PDO_MySQL";
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$options = array(\PDO::MYSQL_ATTR_LOCAL_INFILE => false);
 				if (isset($_GET["select"])) { // we don't have SqlDb::$untrusted here yet
 					$options[1012] = false; // 1012 - PDO::MYSQL_ATTR_MULTI_STATEMENTS available since PHP 5.5.21, can be set only when connecting
@@ -280,7 +280,7 @@ if (!defined('Adminer\DRIVER')) {
 			return array("=", "<", ">", "<=", ">=", "!=", "&", "LIKE", "LIKE %%", "REGEXP", "IN", "BETWEEN", "FIND_IN_SET", "IS NULL", "NOT LIKE", "NOT REGEXP", "NOT IN", "IS NOT NULL", "SQL");
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			$connection = parent::connect($server, $username, $password);
 			if (is_string($connection)) {
 				// windows-1252 - the same as MySQL latin1

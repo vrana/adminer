@@ -21,7 +21,7 @@ if (isset($_GET["oracle"])) {
 			private $link, $transaction = false;
 			private $query_timeout = 0; // milliseconds set by timeout(), limits all queries
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$this->link = @oci_new_connect($username, $password, easy_connect($server), "AL32UTF8");
 				if ($this->link) {
 					$this->server_info = oci_server_version($this->link);
@@ -166,7 +166,7 @@ if (isset($_GET["oracle"])) {
 			public $timeout = 0; // seconds, limits the next query only
 			private $query_timeout = 0; // milliseconds set by timeout(), limits all queries
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				return $this->dsn("oci:dbname=//" . easy_connect($server) . ";charset=AL32UTF8", $username, $password);
 			}
 
@@ -220,7 +220,7 @@ if (isset($_GET["oracle"])) {
 			return array("=", "<", ">", "<=", ">=", "!=", "LIKE", "LIKE %%", "IN", "BETWEEN", "IS NULL", "NOT LIKE", "NOT IN", "IS NOT NULL", "SQL");
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			$connection = parent::connect($server, $username, $password);
 			if (is_object($connection)) {
 				$connection->query("ALTER SESSION SET CURSOR_SHARING = FORCE" // convert the literals to binds so that a dictionary query compiled for one table is reused for the others

@@ -20,7 +20,7 @@ abstract class SqlDb {
 	* @param Server $server
 	* @return string error message
 	*/
-	abstract function attach(array $server, string $username, string $password): string;
+	abstract function attach(array $server, string $username, #[\SensitiveParameter] string $password): string;
 
 	/** Quote string to use in SQL
 	* @return string escaped string enclosed in '

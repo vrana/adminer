@@ -10,7 +10,7 @@ if (isset($_GET["simpledb"])) {
 		class Db extends SqlDb {
 			public $extension = "SimpleXML", $server_info = '2009-04-15', $timeout, $next;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				return '';
 			}
 

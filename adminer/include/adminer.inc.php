@@ -214,7 +214,7 @@ class Adminer {
 	/** Authorize the user
 	* @return mixed true for success, string for error message, false for unknown error
 	*/
-	function login(string $login, string $password) {
+	function login(string $login, #[\SensitiveParameter] string $password) {
 		if ($password == "") {
 			return lang('Adminer does not support accessing a database without a password.') . require_password_link(null);
 		}

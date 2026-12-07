@@ -2,6 +2,9 @@
 - Alter routine: Edit default values of parameters in MariaDB 11.8+, PostgreSQL and MS SQL
 - Call: Prefill default values of parameters
 - PostgreSQL: Allow NULL in routine calls
+### Internal
+- Require PHP 8.0 to run from source
+- Hide passwords in stack traces on PHP 8.2+
 
 ## Adminer 6.3.2 (released 2026-12-04)
 - Copy the whole query longer than 10,000 characters from the SQL command message

@@ -124,7 +124,7 @@ if (isset($_GET["elastic"])) {
 				return false;
 			}
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$this->url = ($server["scheme"] ?: "http") . "://" . urlencode($username) . ":" . urlencode($password)
 					. "@" . url_host($server["host"]) . ":" . ($server["port"] ?: 9200) . rtrim($server["path"], "/") // the path is used by a reverse proxy
 				;
@@ -196,7 +196,7 @@ if (isset($_GET["elastic"])) {
 			return ""; // the repository and the source archive load adminer/static/jush/modules/jush-elastic.js
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			$connection = parent::connect($server, $username, $password); // servers accepting any password are refused by Adminer::login()
 			if (is_string($connection)) {
 				return $connection;

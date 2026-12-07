@@ -28,7 +28,7 @@ if (isset($_GET["mssql"])) {
 				$this->error = rtrim($this->error);
 			}
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				sqlsrv_configure("WarningsReturnAsErrors", 0); // a message from the server would stop sqlsrv_next_result(), e.g. between the result sets of sp_helpdb
 				$connection_info = array("UID" => $username, "PWD" => $password, "CharacterSet" => "UTF-8", "ReturnDatesAsStrings" => true); // DateTime would lose fractional seconds and the offset
 				if (isset($_GET["sql"]) && !self::$instance) {
@@ -296,7 +296,7 @@ if (isset($_GET["mssql"])) {
 				public $timeout = 0; // seconds, limits the next query only
 				private $query_timeout = 0; // seconds set by timeout(), limits all queries
 
-				function attach(array $server, string $username, string $password): string {
+				function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 					$port = $server["port"];
 					$dsn = "sqlsrv:Server=$server[host]" . ($port ? ",$port" : "")
 						. (isset($_GET["sql"]) && !self::$instance ? ";MultipleActiveResultSets=0" : ""); // the same as in SQLSRV
@@ -331,7 +331,7 @@ if (isset($_GET["mssql"])) {
 			class Db extends MssqlDb {
 				public $extension = "PDO_DBLIB";
 
-				function attach(array $server, string $username, string $password): string {
+				function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 					$port = $server["port"];
 					$socket = $server["socket"];
 					$options = array(
@@ -374,7 +374,7 @@ if (isset($_GET["mssql"])) {
 			return array("=", "<", ">", "<=", ">=", "!=", "LIKE", "LIKE %%", "IN", "BETWEEN", "IS NULL", "NOT LIKE", "NOT IN", "IS NOT NULL");
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			if ($server == "") {
 				$server = "localhost:1433";
 			}

@@ -146,7 +146,7 @@ class Adminer {
 		return $heading . $value . "\n";
 	}
 
-	function login(string $login, string $password) {
+	function login(string $login, #[\SensitiveParameter] string $password) {
 		if ($password == "") {
 			return lang('Adminer does not support accessing a database without a password.');
 		}

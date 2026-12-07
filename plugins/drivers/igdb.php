@@ -20,7 +20,7 @@ if (isset($_GET["igdb"])) {
 			private $username;
 			private $token;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$this->username = $username;
 				$key = $_COOKIE["adminer_key"];
 				$hash = md5($password); // the cached token must not be used with a different secret, otherwise any password would be accepted
@@ -199,7 +199,7 @@ if (isset($_GET["igdb"])) {
 			return get_temp_dir() . "/adminer-igdb-api.html";
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			$filename = self::docsFilename();
 			if (!file_exists($filename) || filemtime($filename) < time() - 7 * 24 * 60 * 60) {
 				list($contents, $status) = get_url("https://api-docs.igdb.com/", stream_context_create(array('http' => array('ignore_errors' => true))));

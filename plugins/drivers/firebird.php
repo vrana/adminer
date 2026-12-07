@@ -14,7 +14,7 @@ if (isset($_GET["firebird"])) {
 		class Db extends PdoDb {
 			public $extension = "PDO_Firebird";
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$host = $server["host"] . ($server["port"] != "" ? "/" . $server["port"] : "");
 				// dbname is 'host/port:/path/to/your.fdb', a server without a path is a local file or an alias from databases.conf
 				$return = $this->dsn("firebird:charset=UTF8;dbname=$host" . ($server["path"] != "" ? ":" . $server["path"] : ""), $username, $password);

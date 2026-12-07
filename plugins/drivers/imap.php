@@ -24,7 +24,7 @@ if (isset($_GET["imap"])) {
 			private $mailbox;
 			private $imap;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$this->mailbox = "{" . "$server[host]:" . ($server["port"] ?: 993) . "/ssl}";
 				$this->imap = @imap_open($this->mailbox, $username, $password, OP_HALFOPEN, 1);
 				return ($this->imap ? '' : imap_last_error());

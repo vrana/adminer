@@ -11,7 +11,7 @@ if (isset($_GET["sqlite"])) {
 			public $extension = "SQLite3";
 			private $link;
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$this->link = new \SQLite3($server["path"]);
 				if (method_exists($this->link, 'setAuthorizer')) { // PHP 8.0+
 					$this->link->setAuthorizer(array($this, 'authorize'));
@@ -75,7 +75,7 @@ if (isset($_GET["sqlite"])) {
 		abstract class SqliteDb extends PdoDb {
 			public $extension = "PDO_SQLite";
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				$return = $this->dsn(DRIVER . ":" . $server["path"], "", "", array(), (class_exists('Pdo\Sqlite') ? 'Pdo\Sqlite' : 'PDO'));
 				if (!$return && method_exists($this->pdo, 'setAuthorizer')) { // PHP 8.5+
 					$this->pdo->setAuthorizer(array($this, 'authorize'));
@@ -107,7 +107,7 @@ if (isset($_GET["sqlite"])) {
 			private $attaching = false;
 			private $total_changes = 0; // total_changes() after the last statement reporting affected rows
 
-			function attach(array $server, string $username, string $password): string {
+			function attach(array $server, string $username, #[\SensitiveParameter] string $password): string {
 				parent::attach($server, $username, $password);
 				$this->total_changes = 0; // counted per connection
 				$this->query("PRAGMA foreign_keys = 1");
@@ -186,7 +186,7 @@ if (isset($_GET["sqlite"])) {
 			return $return;
 		}
 
-		static function connect(string $server, string $username, string $password) {
+		static function connect(string $server, string $username, #[\SensitiveParameter] string $password) {
 			return parent::connect(":memory:", "", ""); // the password is refused by Adminer::login()
 		}
 

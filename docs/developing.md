@@ -105,8 +105,8 @@ Simple conditional checks may use `JUSH`, but for complex logic, methods in `Dri
 ## Backwards Compatibility
 
 Adminer is highly conservative regarding PHP version requirements.
-Source codes require PHP 7.4 to take advantage of type declarations.
-These type declarations are stripped during compilation to be compatible with PHP 5.4.
+Source codes require PHP 8.0 to take advantage of type declarations and attributes.
+These type declarations are stripped and attributes are moved to their own lines during compilation to be compatible with PHP 5.4.
 PHP 5.4 is still supported because some users cannot upgrade their servers.
 Compatibility is checked by `php54 -l` on the compiled files, which reports the syntax, and by `composer compat`, which reports the rest - a function or a constant missing in PHP 5.4.
 It uses [PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility) configured in [conf/phpcompat.xml](/conf/phpcompat.xml) and compiles both files itself.
