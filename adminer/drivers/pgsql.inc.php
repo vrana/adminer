@@ -1131,7 +1131,7 @@ WHERE r.routine_schema = current_schema() AND r.specific_name = ' . q($name)); /
 		$return["returns"] = array("type" => preg_replace('~^_(.*)~', '\1[]', "$return[type_udt_name]")); // _int4 - array of int4
 		$return["fields"] = get_rows("SELECT COALESCE(parameter_name, ordinal_position::text) AS field,
 	CASE data_type WHEN 'USER-DEFINED' THEN udt_name WHEN 'ARRAY' THEN substr(udt_name, 2) || '[]' ELSE data_type END AS type,
-	character_maximum_length AS length, parameter_mode AS inout, parameter_default AS \"default\"
+	character_maximum_length AS length, parameter_mode AS inout, parameter_default AS \"default\", TRUE AS \"null\"
 FROM information_schema.parameters
 WHERE specific_schema = current_schema() AND specific_name = " . q($name) . "
 ORDER BY ordinal_position");

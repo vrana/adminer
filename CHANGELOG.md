@@ -1,5 +1,7 @@
 ## Adminer dev
 - Alter routine: Edit default values of parameters in MariaDB 11.8+, PostgreSQL and MS SQL
+- Call: Prefill default values of parameters
+- PostgreSQL: Allow NULL in routine calls
 
 ## Adminer 6.3.2 (released 2026-12-04)
 - Copy the whole query longer than 10,000 characters from the SQL command message

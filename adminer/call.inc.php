@@ -105,12 +105,27 @@ if ($in) {
 		$name = $field["field"];
 		echo "<tr><th>" . adminer()->fieldName($field);
 		$value = idx($_POST["fields"], $name);
+		$function = idx($_POST["function"], $name, "");
 		if ($value != "") {
 			if ($field["type"] == "set") {
 				$value = implode(",", $value);
 			}
 		}
-		input($field, $value, idx($_POST["function"], $name, "")); // param name can be empty
+		$default = $field["default"];
+		if (!$_POST && $default != "") { // the default is an SQL expression, a literal is offered as a value
+			$cast = '(:::?[\w ]+)?'; // ::type - PostgreSQL, :::type - CockroachDB
+			if (preg_match("~^N?('(?:[^'\\\\]|'')*')$cast\$~", $default, $match)) { // a backslash may escape in MySQL
+				$value = idf_unescape($match[1]);
+			} elseif (preg_match("~^([-+]?[\\d.]+)$cast\$~", $default, $match)) {
+				$value = $match[1];
+			} elseif (preg_match("~^NULL$cast\$~i", $default)) {
+				$function = "NULL";
+			} else {
+				$value = $default;
+				$function = "SQL";
+			}
+		}
+		input($field, $value, $function); // param name can be empty
 		echo "\n";
 	}
 	echo "</table>\n";
