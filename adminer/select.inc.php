@@ -489,7 +489,7 @@ if (!$columns && support("table")) {
 			}
 
 			echo ($backward_keys ? "<th>" . lang('Relations') : "") . "<tbody>\n";
-
+			$text_href = h(remove_from_uri("text_length") . "&text_length=");
 			if (is_ajax()) {
 				ob_end_clean();
 			}
@@ -607,7 +607,11 @@ if (!$columns && support("table")) {
 								: "<input name='$id' value='$h_value' size='$lengths[$key]'>"
 							);
 						} else {
-							$long = strpos($html, "<i>…</i>");
+							$long = (strpos($html, "<i>…</i>") !== false); // at 0 with text_length=0
+							if ($long && !$fun && $field && $val === $edit_val) {
+								// out of the wrapping elements - a link can't be nested in the link to a related item, syntax highlighting rewrites <code>
+								$html = preg_replace('~<i>…</i>((</\w+>)*)$~', "\\1<a href='" . addcslashes($text_href, '\\$') . "'" . on('click', 'selectLoadText') . ">…</a>", $html);
+							}
 							$edit_text = adminer()->editVal($edit_val, $field); // processInput() converts it back
 							echo ($update
 								? " data-text='" . ($long ? 2 : ($text ? 1 : 0)) . "'"

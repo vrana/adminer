@@ -1005,6 +1005,23 @@ function selectClick(event, text, warning) {
 	return true;
 }
 
+/** Load the whole shortened text
+* @return {boolean} false
+* @this HTMLAnchorElement
+*/
+function selectLoadText() {
+	const a = this;
+	const td = a.closest('td');
+	const prev = a.previousElementSibling;
+	const el = (prev && !prev.matches('mark') ? prev : a.parentNode); // the ellipsis is moved out of the wrapping element, e.g. <code> or the link to a related item
+	ajax(location.href + '&' + urlEscape(td.id) + '=', request => {
+		a.remove();
+		el.textContent = request.responseText;
+		adminerHighlighter(qsa('code', td));
+	});
+	return false;
+}
+
 
 
 /** Load and display next page in select
