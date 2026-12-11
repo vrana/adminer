@@ -226,12 +226,6 @@ if (isset($_GET["mssql"])) {
 				$return->native_type = idx($types, $field["Type"], "");
 				return $return;
 			}
-
-			function seek($offset) {
-				for ($i=0; $i < $offset; $i++) {
-					sqlsrv_fetch($this->result); // SQLSRV_SCROLL_ABSOLUTE added in sqlsrv 1.1
-				}
-			}
 		}
 
 		function last_id($result): string {
@@ -379,6 +373,13 @@ if (isset($_GET["mssql"])) {
 				$server = "localhost:1433";
 			}
 			return parent::connect($server, $username, $password);
+		}
+
+		function select(string $table, array $select, array $where, array $group, array $order = array(), int $limit = 1, ?int $page = 0, bool $print = false) {
+			if ($page && !$order) {
+				$order = array("(SELECT NULL)"); // OFFSET added by limit() requires ORDER BY
+			}
+			return parent::select($table, $select, $where, $group, $order, $limit, $page, $print);
 		}
 
 		function __construct(Db $connection) {
@@ -557,7 +558,10 @@ if (isset($_GET["mssql"])) {
 	}
 
 	function limit(string $query, string $where, int $limit, int $offset = 0, string $separator = " "): string {
-		return ($limit ? " TOP (" . ($limit + $offset) . ")" : "") . " $query$where"; // seek later
+		return ($offset
+			? " $query$where$separator" . "OFFSET $offset ROWS FETCH NEXT $limit ROWS ONLY"
+			: ($limit ? " TOP ($limit)" : "") . " $query$where" // OFFSET doesn't work in DELETE and UPDATE
+		);
 	}
 
 	function limit1(string $table, string $query, string $where, string $separator = "\n"): string {

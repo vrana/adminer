@@ -138,11 +138,5 @@ if (extension_loaded('pdo')) {
 		function fetch_field(): \stdClass {
 			return (object) $this->getColumnMeta($this->_offset++); // the drivers report the type in native_type, PDO_SQLSRV in sqlsrv:decl_type
 		}
-
-		function seek($offset) {
-			for ($i=0; $i < $offset; $i++) {
-				$this->fetch();
-			}
-		}
 	}
 }

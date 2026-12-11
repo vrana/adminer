@@ -366,9 +366,6 @@ if (!$columns && support("table")) {
 	if (!is_object($result)) { // a query returning no result set can succeed, e.g. a multi-statement query in PostgreSQL
 		echo "<p class='error'>" . (adminer()->error() ?: lang('Unknown error.')) . "\n";
 	} else {
-		if (JUSH == "mssql" && $page) {
-			$result->seek($limit * $page);
-		}
 		$email_fields = array();
 		$rows = array();
 		while ($row = $result->fetch_assoc()) {

@@ -50,7 +50,6 @@ parameters:
 		-
 			identifier: impureFunction.pure # stubs of functions that are impure in other drivers
 			path: ../adminer/drivers/mysql.inc.php
-		- "~^Call to an undefined method Adminer\\\\Result::seek~" # defined in MS SQL
 		- "~^Call to an undefined method Adminer\\\\Driver::(setUserTypes|tableOid)~" # defined in PostgreSQL
 		- "~^Call to an undefined method Adminer\\\\Adminer.*::_foreignColumn~" # defined in Editor
 		- "~^Access to an undefined property Adminer\\\\Driver::\\$nsOid~" # defined in PostgreSQL

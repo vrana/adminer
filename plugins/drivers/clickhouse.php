@@ -181,10 +181,6 @@ if (isset($_GET["clickhouse"])) {
 				}
 				return $return;
 			}
-
-			function seek($offset) {
-				$this->rowOffset = max(0, (int) $offset);
-			}
 		}
 	}
 
