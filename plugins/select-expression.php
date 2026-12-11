@@ -121,7 +121,7 @@ class AdminerSelectExpression extends Adminer\Plugin {
 				$function = preg_match('~^((COUNT\(DISTINCT |[A-Z0-9_]+\()(`(?:[^`]|``)+`|"(?:[^"]|"")+")\)|COUNT\(\*\))$~', $val); // the same as in Adminer
 				$expression = (isset($fields[$val]) || $function ? null : $this->expression($val, $columns));
 				$return[] = ($expression ?: ($function ? $val : Adminer\idf_escape($val)))
-					. (isset($_GET["desc"][$key]) ? " DESC" . (Adminer\JUSH == 'pgsql' && Adminer\idx($fields[$val], "null") ? " NULLS LAST" : "") : "")
+					. (isset($_GET["desc"][$key]) ? " DESC" . (Adminer\JUSH == 'pgsql' && (!isset($fields[$val]) || $fields[$val]["null"]) ? " NULLS LAST" : "") : "")
 				;
 			}
 		}
