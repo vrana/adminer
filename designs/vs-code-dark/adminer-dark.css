@@ -1,0 +1,177 @@
+/* Adminer design VS Code Dark+ */
+/**
+ * Adminer VS Code Dark+ theme by Dragsio
+ * Inspired by Visual Studio Code Dark+ theme
+ */
+
+@import url('https://microsoft.github.io/vscode-codicons/dist/codicon.css');
+
+html {
+	--bg: #1e1e1e;
+	--fg: #d4d4d4;
+	--dim: #252526;
+	--lit: #2d2d2d;
+	--side: #252526;
+	--line: #3c3c3c;
+	--accent: #007acc;
+	--link: #3794ff;
+	--select: #094771;
+	--hover: #2a2d2e;
+	--mono: Consolas, "Cascadia Code", Menlo, "DejaVu Sans Mono", monospace;
+	color-scheme: dark;
+}
+
+body { font: 13px/1.4 "Segoe UI", system-ui, -apple-system, Ubuntu, sans-serif; min-width: 100%; }
+a, a:visited, button.link { color: var(--link); }
+a:link:hover, a:visited:hover, button.link:hover { color: #6cb6ff; }
+::selection { background: #264f78; }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+* { scrollbar-color: #4f4f4f transparent; }
+
+/* sidebar, breadcumbs and headings */
+h1 { background: var(--side); border-color: var(--line); color: #bbb; font-size: 130%; }
+#h1 { color: #ccc; font-style: normal; }
+h2 { background: var(--bg); border-bottom: 1px solid var(--line); color: #e7e7e7; font-size: 140%; }
+h3 { color: #e7e7e7; }
+#breadcrumb { background: var(--lit); color: #999; }
+#jump.fixed { background: var(--lit); }
+#menu p, #logins, #tables { border-color: var(--line); }
+#logins a, #tables a, #tables span { background: transparent; }
+#tables li { padding: 1px 4px; }
+#tables li:hover { background: var(--hover); }
+#tables a { color: #ccc; }
+#menu li:has(.active) { color: #fff; background: var(--select); font-weight: normal; }
+#menu { top: 0; }
+#menu h1 { padding-top: 0; padding-bottom: .5rem; }
+.logout { background: var(--bg); box-shadow: 0 0 5px 5px var(--bg); }
+#version, .plugins .update, #donation { color: #ce9178; }
+.version, .time, #jump-list li > small { color: #858585; }
+#donation { display: none; }
+.logout span { padding: 6px; }
+
+@media not all and (max-width: 800px) {
+	body { background: linear-gradient(to right, var(--side) calc(21em - 18px), var(--bg) 0); }
+	.rtl body, body.rtl { background: linear-gradient(to left, var(--side) calc(21em - 18px), var(--bg) 0); }
+}
+@media (max-width: 800px) {
+	#menu { background: var(--side); border-color: var(--line); }
+}
+
+/* tables */
+table, td, th, .column { border-color: var(--line); }
+div.scrollable { overflow-x: auto; }
+td, th { padding: 3px 8px; }
+th { background: var(--dim); font-weight: 600; }
+thead td, thead th { background: var(--lit); }
+thead th, thead th a { color: #ccc; }
+.odds tbody tr:nth-child(2n) { background: #222; }
+tbody tr:hover td, tbody tr:hover th,
+#edit-fields tbody tr:hover td, #edit-fields tbody tr:hover th { background: var(--hover); }
+.js .checkable .checked td, .js .checkable .checked th,
+.js .checkable .checked:hover td, .js .checkable .checked:hover th { background: var(--select); color: #fff; }
+.js .checkable .checked a { color: #9cdcfe; }
+.column, :target { background: var(--lit); }
+:target { color: #dcdcaa; }
+
+table >:first-child >:first-child > td.hover { border-inline-end-width: 1px; border-bottom-width: 1px; border-top-width: 1px; background-color: var(--lit); }
+td.hover:last-child { border-inline-end-width: 1px; border-bottom-width: 1px; background-color: initial; }
+tr:hover td.hover { background-color: var(--hover); }
+
+/* forms */
+input, select, textarea, button { font: inherit; color: #ccc; background: #3c3c3c; border: 1px solid #3c3c3c; border-radius: 2px; padding: 2px 6px; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+input[type="submit"], input[type="button"], button:not(.link):not(.icon) { background: #0e639c; border-color: #0e639c; color: #fff; cursor: pointer; }
+input[type="submit"]:hover, input[type="button"]:hover, button:not(.link):not(.icon):hover { background: #1177bb; }
+input:disabled, button:disabled { opacity: .5; cursor: default; }
+input[type="image"] { background: transparent; border: 0; padding: 0; }
+input.default { box-shadow: 0 0 0 1px var(--accent); }
+input.required, input.maxlength, textarea.maxlength { box-shadow: 0 0 0 1px #f48771; }
+input.size { width: 8ex; }
+#jump input[type="search"] { border-color: var(--line); border-radius: 2px; }
+input[type="file"] { padding: 0; }
+fieldset { border-color: var(--line); border-radius: 3px; }
+legend a { color: #ccc; }
+.footer { box-shadow: 0 -5px 10px 10px var(--bg); }
+#fieldset-search div { display: flex; gap: 5px; }
+
+/* alerts, jumps, schemas */
+.error { color: #f48771; background: #332222; border: 0; border-inline-start: 3px solid #f14c4c; }
+.message { color: #d4d4d4; background: var(--side); border: 0; border-inline-start: 3px solid var(--accent); }
+.error b { background: #472a2a; }
+mark { background: #623315; color: #fff; }
+#jump-list, #help { background: var(--side); border-color: #454545; box-shadow: 0 2px 8px #0008; }
+#jump-list .current { background: var(--select); }
+#schema .table { background: var(--side); border-color: #454545; }
+#jump input[type="search"] { padding: 0; border: none; background: none; border-radius: .5em; margin-left: .25em; }
+
+/* jushs and SQL */
+code { background: #2b2b2b; }
+pre, .sqlarea, .sql, code.jush { font-family: var(--mono); }
+.char { color: #ce9178; }
+.date { color: #b5cea8; }
+.enum { color: #4ec9b0; }
+.binary { color: #569cd6; }
+pre.jush { background: var(--bg); }
+.jush {
+	--text-color: #d4d4d4;
+	--bg-color: #1e1e1e;
+	--border-color: #3c3c3c;
+	--php-color: #dcdcaa;
+	--string-color: #ce9178;
+	--string-plain-color: #ce9178;
+	--keyword-color: #569cd6;
+	--identifier-color: #9cdcfe;
+	--value-color: #ce9178;
+	--number-color: #b5cea8;
+	--attribute-color: #4ec9b0;
+	--mark-bg-color: #ffffff14;
+}
+.jush-com, .jush-one, .jush-com_code, .jush-com_nest { color: #6a9955; }
+
+/* checkboxes */
+#content td.hover:has(input[type="checkbox"]) { border-block-end-width: 1px; border-inline-end-width: 1px; }
+#content td.hover:first-child:has(input[type="checkbox"]) { border-inline-start-width: 1px; direction: rtl; }
+#content table > :first-child > :first-child > td.hover:has(input[type="checkbox"]) { border-top-width: 1px; background-color: var(--lit); }
+
+/* hidden help: docs icons and pop-up bubble (if you want help icons, remove this section) */
+a.doc, #help { display: none !important; }
+.help { cursor: auto; }
+a.jush-help { pointer-events: none; color: inherit; text-decoration: none; }
+
+/* button icons (move, add, remove) */
+.icon.icon { background-color: #0e639c; border: 0; border-radius: 2px; filter: none; }
+.icon.icon:hover { background-color: #1177bb; }
+.icon.icon-plus { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9h10M9 4v10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
+.icon.icon-cross { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 5l8 8M13 5l-8 8' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
+.icon.icon-move { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 5h10M4 9h10M4 13h10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"); }
+
+/* menu link icons */
+#menu .links a:before { font: normal normal normal 18px / 1 codicon; display: inline-block; text-decoration: none; text-rendering: auto; text-align: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; user-select: none; -webkit-user-select: none; -ms-user-select: none; visibility: visible; vertical-align: sub; }
+#menu .links { display: flex; justify-content: space-evenly; }
+#menu .links a { visibility: hidden; display: inline-block; width: 18.2px; margin: 0; color: var(--fg); }
+#menu .links a:hover, #menu .links a.active { color: var(--link); }
+#menu .links a[href*="backups="]:before { content: "\ea98"; }
+#menu .links a[href*="sql="]:before { content: "\ea85"; }
+#menu .links a[href*="import="]:before { content: "\eac3"; }
+#menu .links a[href*="dump="]:before { content: "\eac2"; }
+#menu .links a[href*="create="]:before { content: "\ea60"; }
+
+
+/* login screen: centered, brand above the form */
+body:has([name^="auth["]) { display: flex; flex-direction: column; justify-content: center; align-items: center; box-sizing: border-box; margin: 0; padding: 20px; background: var(--bg); }
+body:has([name^="auth["]) #foot,
+body:has([name^="auth["]) #menu { display: contents; }
+body:has([name^="auth["]) #menuopen { display: none; }
+body:has([name^="auth["]) #menu h1 { order: 1; margin: 0 0 16px; padding: 0; border: 0; background: none; font-size: 220%; text-align: center; }
+body:has([name^="auth["]) #content { order: 2; box-sizing: border-box; width: 100%; max-width: 400px; margin: 0 !important; padding: 20px 24px; background: var(--side); border: 1px solid var(--line); border-radius: 6px; }
+body:has([name^="auth["]) #content h2 { margin: 0 0 16px; padding: 0 0 10px; background: none; text-align: center; }
+body:has([name^="auth["]) #content table.layout { width: 100%; }
+body:has([name^="auth["]) #content table.layout :is(input, select) { box-sizing: border-box; width: 100%; }
+body:has([name^="auth["]) #content p { text-align: center; }
+body:has([name^="auth["]) #menu form { order: 3; }
+body:has([name^="auth["]) th,
+body:has([name^="auth["]) td { border: none !important; }
+body:has([name^="auth["]) #lang { position: static; margin-top: 12px; text-align: center; }
+body:has([name^="auth["]) #lang label { padding-top: 3px; }
+body:has([name^="auth["]) #logins { order: 4; border: 0; text-align: center; list-style: none; }
