@@ -174,7 +174,8 @@ namespace {
 	check_otp($multiServer->otpValid('pgsql', 'server-a', 'alice_db', $backupCode, true, $now), 'Server A OTP validates');
 	$_SESSION['otp_verified']["pgsql\0server-a\0alice_db"] = true;
 	check_otp(empty($_SESSION['otp_verified']["pgsql\0server-b\0alice_db"]), 'Server A verification does not grant Server B');
-	check_otp($multiServer->otpValid('pgsql', 'server-b', 'alice_db', $multiServer->getOtp($slot, AdminerLoginOtp::base32Decode($rfcSecret)), true, $now), 'Server B replay slot is isolated from Server A');
+	$serverBCode = $multiServer->getOtp($slot, AdminerLoginOtp::base32Decode($rfcSecret));
+	check_otp($multiServer->otpValid('pgsql', 'server-b', 'alice_db', $serverBCode, true, $now), 'Server B replay slot is isolated from Server A');
 
 	// 6. Corrupt JSON secrets file fails closed
 	$corrupt = tempnam(sys_get_temp_dir(), 'adminer_otp_bad_') . '.json';
