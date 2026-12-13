@@ -3,6 +3,8 @@
 - Alter routine: Edit default values of parameters in MariaDB 11.8+, PostgreSQL and MS SQL
 - Call: Prefill default values of parameters
 - PostgreSQL: Allow NULL in routine calls
+### Plugins
+- Plugin login-otp: Support multiple TOTP devices, per-user and per-driver secrets, JSON secret files, and dynamic callbacks
 ### Internal
 - Require PHP 8.0 to run from source
 - Hide passwords in stack traces on PHP 8.2+
