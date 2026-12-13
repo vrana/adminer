@@ -4,6 +4,8 @@
 * Supports a single shared secret (backwards-compatible), multiple TOTP devices per user,
 * per-user or per-driver secret maps, a JSON secrets file, or a dynamic callback.
 * List this plugin after AdminerLoginServers so the driver is resolved from the selected server.
+* Note: Replay protection tracks the last used time slot per PHP session; preventing
+* cross-session replay within the time window requires external state (e.g. via a callable).
 * Examples:
 *   new AdminerLoginOtp(base64_decode("SECRET")) // single shared secret
 *   new AdminerLoginOtp(array(base64_decode("PHONE"), base64_decode("BACKUP"))) // multiple devices
@@ -55,7 +57,7 @@ class AdminerLoginOtp extends Adminer\Plugin {
 			$driver = $this->resolveDriver();
 			$server = $this->resolveServer();
 			$username = (isset($_POST["auth"]["username"]) ? (string) $_POST["auth"]["username"] : "");
-			$slotKey = $this->sessionKey($driver, $username);
+			$slotKey = $this->sessionKey($driver, $server, $username);
 			if (isset($_SESSION["otp_verified"]) && is_array($_SESSION["otp_verified"])) {
 				unset($_SESSION["otp_verified"][$slotKey]);
 			}
@@ -70,10 +72,9 @@ class AdminerLoginOtp extends Adminer\Plugin {
 
 	function loginFormField($name, $heading, $value) {
 		if ($name == 'password') {
-			$current = (isset($_SESSION["otp"]) ? (string) $_SESSION["otp"] : "");
 			return $heading . $value . "\n"
 				. "<tr><th><abbr title='" . $this->lang('One Time Password') . "'>OTP</abbr>"
-				. "<td><input type='text' name='auth[otp]' value='" . Adminer\h($current) . "'"
+				. "<td><input type='text' name='auth[otp]' value=''"
 				. " size='" . $this->digits . "' autocomplete='one-time-code' inputmode='numeric'"
 				. " maxlength='" . $this->digits . "' pattern='\\d{" . $this->digits . "}'>\n"
 			;
@@ -98,7 +99,7 @@ class AdminerLoginOtp extends Adminer\Plugin {
 			return;
 		}
 
-		$slotKey = $this->sessionKey($driver, $username);
+		$slotKey = $this->sessionKey($driver, $server, $username);
 		if (!isset($_SESSION["otp"]) && !empty($_SESSION["otp_verified"][$slotKey])) {
 			return;
 		}
@@ -160,7 +161,7 @@ class AdminerLoginOtp extends Adminer\Plugin {
 			return false;
 		}
 		if ($consume) {
-			$slotKey = $this->sessionKey($driver, $username);
+			$slotKey = $this->sessionKey($driver, $server, $username);
 			if (!isset($_SESSION["otp_last_slot"]) || !is_array($_SESSION["otp_last_slot"])) {
 				$_SESSION["otp_last_slot"] = array();
 			}
@@ -272,7 +273,7 @@ class AdminerLoginOtp extends Adminer\Plugin {
 		}
 
 		$timeSlot = (int) floor(($now !== null ? (int) $now : time()) / $this->period);
-		$slotKey = $this->sessionKey($driver, $username);
+		$slotKey = $this->sessionKey($driver, $server, $username);
 		$lastSlot = (isset($_SESSION["otp_last_slot"][$slotKey]) ? (int) $_SESSION["otp_last_slot"][$slotKey] : null);
 
 		$skews = array(0);
@@ -341,8 +342,8 @@ class AdminerLoginOtp extends Adminer\Plugin {
 		return '';
 	}
 
-	private function sessionKey($driver, $username) {
-		return $this->normalizeDriver($driver) . ':' . (string) $username;
+	private function sessionKey($driver, $server, $username) {
+		return $this->normalizeDriver($driver) . "\0" . (string) $server . "\0" . (string) $username;
 	}
 
 	private function isJsonFilePath($value) {

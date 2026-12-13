@@ -123,7 +123,13 @@ namespace {
 	$_POST = array();
 	$pGetWrong = new AdminerLoginOtp($tmp);
 	check_otp($pGetWrong->login('alice_db', 'pass') === 'Invalid OTP.', 'Redirected GET with wrong OTP returns Invalid OTP');
-	check_otp(empty($_SESSION['otp_verified']['pgsql:alice_db']), 'Failed OTP does not mark session verified');
+	check_otp(empty($_SESSION['otp_verified']["pgsql\0PostgreSQL\0alice_db"]), 'Failed OTP does not mark session verified');
+
+	// loginFormField never echoes submitted/failed OTP back into HTML
+	$_SESSION['otp'] = '123456';
+	$fieldHtml = $pGetWrong->loginFormField('password', '<tr><th>Password<td>', '<input type="password">');
+	check_otp(strpos($fieldHtml, "value=''") !== false && strpos($fieldHtml, '123456') === false, 'loginFormField does not echo OTP back into HTML');
+	unset($_SESSION['otp']);
 
 	// Valid OTP allows login and marks session verified for subsequent GET clicks
 	$liveSlot = (int) floor(time() / 30);
@@ -134,7 +140,7 @@ namespace {
 	$pGetValid = new AdminerLoginOtp($tmp);
 	check_otp($pGetValid->login('alice_db', 'pass') === null, 'Valid OTP on redirected GET allows login');
 	check_otp(!isset($_SESSION['otp']), 'Session OTP cleared after verification');
-	check_otp(!empty($_SESSION['otp_verified']['pgsql:alice_db']), 'Session marked OTP-verified');
+	check_otp(!empty($_SESSION['otp_verified']["pgsql\0PostgreSQL\0alice_db"]), 'Session marked OTP-verified for driver+server+user');
 
 	$pNextClick = new AdminerLoginOtp($tmp);
 	check_otp($pNextClick->login('alice_db', 'pass') === null, 'Subsequent GET in verified session succeeds');
@@ -152,6 +158,23 @@ namespace {
 	$pFresh = new AdminerLoginOtp($tmp);
 	check_otp($pFresh->login('alice_db', 'pass') === 'One-Time Password required.', 'Fresh session without OTP is blocked');
 	check_otp($pFresh->login('charlie_db', 'pass') === null, 'Opt-out user still logs in without OTP');
+
+	// Cross-server isolation: verifying on server A must not verify server B for same driver & username
+	$_SESSION = array();
+	$_POST = array();
+	$multiServer = new AdminerLoginOtp(function ($driver, $server, $username) use ($backupSecret, $rfcSecret) {
+		if ($server === 'server-a') {
+			return array($backupSecret);
+		}
+		if ($server === 'server-b') {
+			return array($rfcSecret);
+		}
+		return array();
+	});
+	check_otp($multiServer->otpValid('pgsql', 'server-a', 'alice_db', $backupCode, true, $now), 'Server A OTP validates');
+	$_SESSION['otp_verified']["pgsql\0server-a\0alice_db"] = true;
+	check_otp(empty($_SESSION['otp_verified']["pgsql\0server-b\0alice_db"]), 'Server A verification does not grant Server B');
+	check_otp($multiServer->otpValid('pgsql', 'server-b', 'alice_db', $multiServer->getOtp($slot, AdminerLoginOtp::base32Decode($rfcSecret)), true, $now), 'Server B replay slot is isolated from Server A');
 
 	// 6. Corrupt JSON secrets file fails closed
 	$corrupt = tempnam(sys_get_temp_dir(), 'adminer_otp_bad_') . '.json';
