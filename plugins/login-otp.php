@@ -211,7 +211,7 @@ class AdminerLoginOtp extends Adminer\Plugin {
 			$decoded = base64_decode(substr($secret, 7), true);
 			return ($decoded === false ? '' : $decoded);
 		}
-		$cleaned = strtoupper(preg_replace('/[\s-]+/', '', $secret));
+		$cleaned = preg_replace('/[\s-]+/', '', $secret);
 		if (strlen($cleaned) >= 16 && preg_match('/^[A-Z2-7]+=*$/', $cleaned)) {
 			$decoded = self::base32Decode($cleaned);
 			if ($decoded !== '') {

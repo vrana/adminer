@@ -52,6 +52,17 @@ namespace {
 	check_otp($legacy->otpValid('pgsql', '', 'anyone', '287082', false, 59), 'Legacy single secret accepts valid OTP');
 	check_otp(!$legacy->otpValid('pgsql', '', 'anyone', '000000', false, 59), 'Legacy single secret rejects wrong OTP');
 
+	// Legacy base64_decode() binary secret, lowercase raw secret, 0-arg otpValid(), and flat user=>secret map
+	$legacyBin = new AdminerLoginOtp(base64_decode('MTIzNDU2Nzg5MDEyMzQ1Njc4OTA='));
+	check_otp($legacyBin->getOtp(1) === '287082', 'Legacy base64_decode() secret matches RFC vector');
+	$legacyLower = new AdminerLoginOtp('abcdefghijklmnop');
+	check_otp($legacyLower->decodeSecret('abcdefghijklmnop') === 'abcdefghijklmnop', 'Lowercase raw secret is not misdetected as Base32');
+	$_SESSION = array('otp' => $legacyBin->getOtp((int) floor(time() / 30)));
+	check_otp($legacyBin->otpValid(), 'Legacy 0-argument otpValid() validates $_SESSION[otp]');
+	$flatSingle = new AdminerLoginOtp(array('alice_db' => $rfcSecret));
+	check_otp($flatSingle->otpValid('pgsql', '', 'alice_db', '287082', false, 59), 'Flat per-user single-secret map validates');
+	$_SESSION = array();
+
 	// Verify leading-zero padding (find first slot producing a leading zero)
 	$leadingZeroSlot = null;
 	for ($s = 0; $s < 200; $s++) {
