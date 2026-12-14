@@ -31,20 +31,6 @@ if (
 		}
 
 		page_header(lang('Select database'), $error, false);
-		echo "<p class='links'>\n";
-		foreach (
-			array(
-				'database' => lang('Create database'),
-				'privileges' => lang('Privileges'),
-				'processlist' => lang('Process list'),
-				'variables' => lang('Variables'),
-				'status' => lang('Status'),
-			) as $key => $val
-		) {
-			if (support($key)) {
-				echo "<a href='" . h(ME) . "$key='>$val</a>\n";
-			}
-		}
 		echo "<p>" . lang('%s version: %s through PHP extension %s', get_driver(DRIVER), "<b>" . h(connection()->server_info) . "</b>", "<b>" . connection()->extension . "</b>") . "\n";
 		echo "<p>" . lang('Logged in as: %s', "<b>" . h(logged_user()) . "</b>") . "\n";
 

@@ -118,7 +118,7 @@ class Adminer {
 
 	/** Get HTML code of the donation link in the top right corner, empty string to hide it */
 	function donation(): string {
-		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "'>❤️</a>";
+		return "<a href='https://www.adminer.org/donation/'" . target_blank() . " id='donation' title='" . lang('Donate') . "' aria-label='" . lang('Donate') . "'><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/></svg></a>";
 	}
 
 	/** Print the script maintaining the service worker */
@@ -1258,21 +1258,7 @@ class Adminer {
 			}
 			adminer()->syntaxHighlighting($tables);
 			adminer()->databasesPrint($missing);
-			$actions = array();
-			if (DB == "" || !$missing) {
-				if (support("sql")) {
-					$actions['sql'] = "<a href='" . h(ME) . "sql='" . bold(isset($_GET["sql"]) && !isset($_GET["import"])) . ">" . lang('SQL command') . "</a>";
-					$actions['import'] = "<a href='" . h(ME) . "import='" . bold(isset($_GET["import"])) . ">" . lang('Import') . "</a>";
-				}
-				$actions['dump'] = "<a href='" . h(ME) . "dump=" . url_escape(isset($_GET["table"]) ? $_GET["table"] : $_GET["select"]) . "' id='dump'"
-					. bold(isset($_GET["dump"])) . ">" . lang('Export') . "</a>";
-			}
 			$in_db = $_GET["ns"] !== "" && !$missing && DB != "";
-			if ($in_db && function_exists('Adminer\alter_table')) {
-				$actions['create'] = '<a href="' . h(ME) . 'create="' . bold($_GET["create"] === "") . ">" . lang('Create table') . "</a>";
-			}
-			$actions = adminer()->menuActions($actions, $missing);
-			echo ($actions ? "<p class='links'>\n" . implode("\n", $actions) . "\n" : "");
 			$sections = array(); // the sections and the links of the database and server pages offered by the Ctrl+K box
 			if ($in_db) {
 				if (function_exists('Adminer\alter_table')) {
@@ -1402,6 +1388,73 @@ class Adminer {
 		echo "</p></form>\n";
 	}
 
+	/** Render an inline Lucide SVG icon
+	* @param string $name icon identifier
+	*/
+	private function lucideIcon(string $name): string {
+		$icons = array(
+			'terminal' => '<polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>',
+			'upload' => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+			'download' => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+			'square-plus' => '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+			'database' => '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+			'shield-check' => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+			'activity' => '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+			'sliders-horizontal' => '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+			'bar-chart-2' => '<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
+		);
+		$body = idx($icons, $name);
+		return ($body
+			? "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>$body</svg>"
+			: ""
+		);
+	}
+
+	/** Print topbar navigation links above breadcrumb
+	* @param string $missing can be "auth" if there is no database connection, "db" if there is no database selected, "ns" with invalid schema
+	*/
+	function topNavigation(string $missing = ""): void {
+		$actions = array();
+		if (DB == "" || !$missing) {
+			if (support("sql")) {
+				$actions['sql'] = "<a href='" . h(ME) . "sql='" . bold(isset($_GET["sql"]) && !isset($_GET["import"])) . ">" . $this->lucideIcon('terminal') . lang('SQL command') . "</a>";
+				$actions['import'] = "<a href='" . h(ME) . "import='" . bold(isset($_GET["import"])) . ">" . $this->lucideIcon('upload') . lang('Import') . "</a>";
+			}
+			$actions['dump'] = "<a href='" . h(ME) . "dump=" . url_escape(isset($_GET["table"]) ? $_GET["table"] : $_GET["select"]) . "' id='dump'"
+				. bold(isset($_GET["dump"])) . ">" . $this->lucideIcon('download') . lang('Export') . "</a>";
+		}
+		if (DB == "" && !$missing) {
+			$server_icons = array(
+				'database' => 'database',
+				'privileges' => 'shield-check',
+				'processlist' => 'activity',
+				'variables' => 'sliders-horizontal',
+				'status' => 'bar-chart-2',
+			);
+			foreach (
+				array(
+					'database' => lang('Create database'),
+					'privileges' => lang('Privileges'),
+					'processlist' => lang('Process list'),
+					'variables' => lang('Variables'),
+					'status' => lang('Status'),
+				) as $key => $val
+			) {
+				if (support($key)) {
+					$actions[$key] = "<a href='" . h(ME) . "$key='" . bold(isset($_GET[$key])) . ">" . $this->lucideIcon($server_icons[$key]) . "$val</a>";
+				}
+			}
+		}
+		$in_db = $_GET["ns"] !== "" && !$missing && DB != "";
+		if ($in_db && function_exists('Adminer\alter_table')) {
+			$actions['create'] = '<a href="' . h(ME) . 'create="' . bold($_GET["create"] === "") . ">" . $this->lucideIcon('square-plus') . lang('Create table') . "</a>";
+		}
+		$actions = adminer()->menuActions($actions, $missing);
+		if ($actions) {
+			echo "<nav id='topbar' class='topbar' aria-label='Topbar'>\n" . implode("\n", $actions) . "\n</nav>\n";
+		}
+	}
+
 	/** Print table list in menu
 	* @param string[] $actions
 	* @return string[]
@@ -1414,6 +1467,20 @@ class Adminer {
 	* @param TableStatus[] $tables
 	*/
 	function tablesPrint(array $tables): void {
+		$count = 0;
+		foreach ($tables as $status) {
+			if (adminer()->tableName($status) != "" && !$status["dependent"]) {
+				$count++;
+			}
+		}
+		$db_url = preg_replace('~&(table|select|edit|create|indexes|foreign|trigger|check|view)=[^&]*~', '', ME);
+		echo "<div class='db-tree-header'>"
+			. "<a href='" . h(rtrim($db_url, '&')) . "' class='db-tree-title'>"
+			. $this->lucideIcon('database')
+			. "<span>" . h(DB) . "</span>"
+			. "</a>"
+			. "<span class='db-tree-count'>$count</span>"
+			. "</div>\n";
 		echo "<ul id='tables'" . on('mouseover', 'menuOver') . on('mouseout', 'menuOut') . ">";
 		foreach ($tables as $table => $status) {
 			$table = "$table"; // do not highlight "0" as active everywhere

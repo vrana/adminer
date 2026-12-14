@@ -31,7 +31,7 @@ function page_header(string $title, string $error = "", $breadcrumb = array(), s
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?php echo $title_page; ?></title>
-<link rel="stylesheet" href="<?php echo DIR; ?>static/default.css">
+<link rel="stylesheet" href="<?php echo DIR; ?>static/default.css<?php echo (defined('Adminer\DIR') ? "?v=" . @filemtime(__DIR__ . "/../static/default.css") : ""); ?>">
 <?php
 
 	$css = adminer()->css();
@@ -46,7 +46,7 @@ function page_header(string $title, string $error = "", $breadcrumb = array(), s
 	);
 	$media = " media='(prefers-color-scheme: dark)'";
 	if ($dark !== false) {
-		echo "<link rel='stylesheet'" . ($dark ? "" : $media) . " href='" . DIR . "static/dark.css'>\n";
+		echo "<link rel='stylesheet'" . ($dark ? "" : $media) . " href='" . DIR . "static/dark.css" . (defined('Adminer\DIR') ? "?v=" . @filemtime(__DIR__ . "/../static/dark.css") : "") . "'>\n";
 	}
 	echo "<meta name='color-scheme' content='" . ($dark === null ? "light dark" : ($dark ? "dark" : "light")) . "'>\n";
 
@@ -74,6 +74,9 @@ function page_header(string $title, string $error = "", $breadcrumb = array(), s
 	}
 	echo "\n<body class='";
 	adminer()->bodyClass();
+	if ($breadcrumb === null) {
+		echo " login-page";
+	}
 	echo "'>\n";
 	// the event handlers and the <html> classes are registered by functions.js
 	echo script((isset($_COOKIE["adminer_version"]) || !adminer()->verifyVersion() ? "" : "onload = partial(verifyVersion, '" . VERSION . "');\n") . "
@@ -86,6 +89,9 @@ const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 	echo "<span id='menuopen' class='jsonly'" . on('click', 'menuToggle') . "><button title='" . lang('Menu') . "' class='icon icon-move' aria-expanded='false'></button></span>\n";
 	if ($breadcrumb !== null) {
 		$jump = (class_exists('Adminer\Db') && connection()); // not on the page reporting a missing extension
+		if ($jump && method_exists('Adminer\Adminer', 'topNavigation')) {
+			adminer()->topNavigation($not_found ? ($not_found === true ? "" : $not_found) : "");
+		}
 		$link = substr(preg_replace('~\b(username|db|ns)=[^&]*&~', '', ME), 0, -1);
 		echo '<p id="breadcrumb">' . ($jump ? jump_input() : '') . '<a href="' . h($link ?: ".") . '">' . get_driver(DRIVER) . '</a> » ';
 		$link = substr(preg_replace('~&(db|ns)=[^&]*~', '', ME), 0, -1);
