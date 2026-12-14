@@ -793,7 +793,11 @@ class Adminer {
 		foreach ((array) $_GET["order"] as $key => $val) {
 			if ($val != "") {
 				// a backslash escapes the closing quote in ClickHouse
-				$return[] = (preg_match('~^((COUNT\(DISTINCT |[A-Z0-9_]+\()(`(?:[^`\\\\]|``)+`|"(?:[^"\\\\]|"")+")\)|COUNT\(\*\))$~', $val) ? $val : idf_escape($val))
+				// only the functions offered by Adminer, the link can come from another site
+				$function = preg_match('~^((COUNT\(DISTINCT |([A-Z0-9_]+)\()(`(?:[^`\\\\]|``)+`|"(?:[^"\\\\]|"")+")\)|COUNT\(\*\))$~', $val, $match)
+					&& ($match[3] == "" || in_array(strtolower($match[3]), array_merge(driver()->functions, driver()->grouping)))
+				;
+				$return[] = ($function ? $val : idf_escape($val))
 					. (isset($_GET["desc"][$key]) ? " DESC" . (JUSH == 'pgsql' && (!isset($fields[$val]) || $fields[$val]["null"]) ? " NULLS LAST" : "") : "")
 				;
 			}

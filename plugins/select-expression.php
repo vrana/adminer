@@ -118,7 +118,9 @@ class AdminerSelectExpression extends Adminer\Plugin {
 		$return = array();
 		foreach ((array) $_GET["order"] as $key => $val) {
 			if ($val != "") {
-				$function = preg_match('~^((COUNT\(DISTINCT |[A-Z0-9_]+\()(`(?:[^`]|``)+`|"(?:[^"]|"")+")\)|COUNT\(\*\))$~', $val); // the same as in Adminer
+				$function = preg_match('~^((COUNT\(DISTINCT |([A-Z0-9_]+)\()(`(?:[^`]|``)+`|"(?:[^"]|"")+")\)|COUNT\(\*\))$~', $val, $match)
+					&& ($match[3] == "" || in_array(strtolower($match[3]), array_merge(Adminer\driver()->functions, Adminer\driver()->grouping)))
+				;
 				$expression = (isset($fields[$val]) || $function ? null : $this->expression($val, $columns));
 				$return[] = ($expression ?: ($function ? $val : Adminer\idf_escape($val)))
 					. (isset($_GET["desc"][$key]) ? " DESC" . (Adminer\JUSH == 'pgsql' && (!isset($fields[$val]) || $fields[$val]["null"]) ? " NULLS LAST" : "") : "")

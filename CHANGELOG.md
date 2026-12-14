@@ -1,4 +1,5 @@
 ## Adminer dev
+- Select: Sort only by functions offered by Adminer (GHSA-g5w4-6gc3-67v9)
 - Accessibility: Add labels and landmarks for screen readers (bug #1396)
 - Select: Load the whole shortened text by clicking the ellipsis
 - Select: Load long texts in columns with :[]"= in the name
