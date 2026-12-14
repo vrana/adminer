@@ -89,7 +89,7 @@ const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 	echo "<span id='menuopen' class='jsonly'" . on('click', 'menuToggle') . "><button title='" . lang('Menu') . "' class='icon icon-move' aria-expanded='false'></button></span>\n";
 	if ($breadcrumb !== null) {
 		$jump = (class_exists('Adminer\Db') && connection()); // not on the page reporting a missing extension
-		if ($jump && method_exists('Adminer\Adminer', 'topNavigation')) {
+		if ($jump) {
 			adminer()->topNavigation($not_found ? ($not_found === true ? "" : $not_found) : "");
 		}
 		$link = substr(preg_replace('~\b(username|db|ns)=[^&]*&~', '', ME), 0, -1);
