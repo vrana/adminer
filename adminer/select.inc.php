@@ -493,6 +493,7 @@ if (!$columns && support("table")) {
 
 			foreach (adminer()->rowDescriptions($rows, $foreign_keys) as $n => $row) {
 				$unique_array = unique_array($rows[$n], $indexes);
+				$has_key = ($unique_array || $is_group); // the grouped columns identify the row
 				if (!$unique_array) {
 					$unique_array = array();
 					foreach ($rows[$n] as $key => $val) {
@@ -528,9 +529,23 @@ if (!$columns && support("table")) {
 						);
 					}
 				}
+
+				// the row is named by its displayed key cells or by its first cell
+				$idf = bracket_escape($unique_idf);
+				$label_id = function ($key) use ($idf) {
+					$id = "val[$idf][" . bracket_escape($key) . "]";
+					return (preg_match('~\s~', $id) ? "" : h($id)); // whitespace would separate the ids in aria-labelledby
+				};
+				$label_ids = array_filter(array_map($label_id, ($has_key ? array_keys(array_intersect_key($unique_array, $names)) : array())));
+				if (!$label_ids && $names) {
+					$label_ids = array_filter(array($label_id(key($names))));
+				}
+				$label_ids = implode(" ", $label_ids);
+
 				echo "<tr>" . (!$group && $select ? "" : "<td class='hover check sticky'>"
-					. ($is_group || information_schema(DB) ? "" : "<a href='" . h(ME . "edit=" . url_escape($TABLE) . $unique_idf) . "' class='edit'>" . lang('edit') . "</a> ")
-					. checkbox("check[]", substr($unique_idf, 1), in_array(substr($unique_idf, 1), (array) $_POST["check"]))
+					. ($is_group || information_schema(DB) ? "" : "<a href='" . h(ME . "edit=" . url_escape($TABLE) . $unique_idf) . "' class='edit'"
+						. ($label_ids ? " id='edit-$n' aria-labelledby='edit-$n $label_ids'" : "") . ">" . lang('edit') . "</a> ")
+					. checkbox("check[]", substr($unique_idf, 1), in_array(substr($unique_idf, 1), (array) $_POST["check"]), "", "", "", $label_ids)
 				);
 
 				foreach ($row as $key => $val) {
