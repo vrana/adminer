@@ -129,17 +129,18 @@ function query_error_line(string $text, int $offset, string $query, int $line): 
 if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())) {
 	$delimiter = driver()->delimiter;
 	$fp = false;
+	$filename = "";
 	if (!isset($_GET["import"])) {
 		$query = $_POST["query"];
 	} elseif ($_POST["webfile"]) {
 		$sql_file_path = adminer()->importServerPath();
-		$fp = @fopen((file_exists($sql_file_path)
-			? $sql_file_path
-			: "compress.zlib://$sql_file_path.gz"
-		), "rb");
+		$compressed = !file_exists($sql_file_path);
+		$filename = basename($sql_file_path) . ($compressed ? ".gz" : "");
+		$fp = @fopen(($compressed ? "compress.zlib://$sql_file_path.gz" : $sql_file_path), "rb");
 		$query = ($fp ? fread($fp, 1e6) : false);
 	} else {
 		$query = get_file("sql_file", true, $delimiter);
+		$filename = implode(", ", (array) $_FILES["sql_file"]["name"]);
 	}
 
 	if (is_string($query)) { // get_file() returns error as number, fread() as false
@@ -366,7 +367,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 			}
 			if ($_POST["only_errors"]) {
 				echo "<p class='message'>" . lang('%d query(ies) executed OK.', $commands - count($errors));
-				echo " <span class='time'>(" . format_time($total_start) . ")</span>\n";
+				echo " <span class='time'>(" . format_time($total_start) . ($filename != "" ? ", " . h($filename) : "") . ")</span>\n";
 			} elseif ($errors && $commands > 1) {
 				echo "<p class='error'>" . lang('Error in query') . ": " . implode("", $errors) . "\n";
 			}
