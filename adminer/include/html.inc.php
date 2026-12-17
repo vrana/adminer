@@ -296,8 +296,9 @@ function enum_input(string $type, string $attrs, array $field, $value, string $e
 /** Print edit input field
 * @param Field|RoutineField $field
 * @param mixed $value
+* @param string $labelled_by id of the element with the field name
 */
-function input(array $field, $value, ?string $function, ?bool $autofocus = false, ?bool $update = false): void {
+function input(array $field, $value, ?string $function, ?bool $autofocus = false, ?bool $update = false, string $labelled_by = ""): void {
 	$name = h(bracket_escape($field["field"]));
 	echo "<td class='function'>";
 	$enums = driver()->enumLength($field);
@@ -322,6 +323,10 @@ function input(array $field, $value, ?string $function, ?bool $autofocus = false
 	// the form from Select can affect more rows so it must be possible to keep the original value of each of them
 	$functions = (isset($_GET["select"]) || $reset ? array("orig" => lang('original')) : array()) + adminer()->editFunctions($field);
 	$attrs = " name='fields[$name]" . ($options ? "[]" : "") . "'" . ($autofocus ? " autofocus" : "");
+	$labelled = ($labelled_by ? " aria-labelledby='$labelled_by'" : "");
+	if (!$options) { // the options of enum and set are labelled by their values
+		$attrs .= $labelled;
+	}
 	echo driver()->unconvertFunction($field) . " ";
 	$table = $_GET["edit"] ?: $_GET["select"]; // $_GET["edit"] is not set when re-printing the form after a failed save from Select
 	if ($field["type"] == "enum") {
@@ -337,7 +342,7 @@ function input(array $field, $value, ?string $function, ?bool $autofocus = false
 			$first++;
 		}
 		echo (count($functions) > 1
-			? "<select name='function[$name]'" . on('change', 'functionChange') . on_help_value('^SQL$') . ">"
+			? "<select name='function[$name]'$labelled" . on('change', 'functionChange') . on_help_value('^SQL$') . ">"
 				. optionlist($functions, $function === null || $has_function ? $function : "") . "</select>"
 			: h(reset($functions))
 		) . "<td" . ($first && count($functions) > 1 ? on('input', 'skipOriginal', $first) : "") . ">";
@@ -350,7 +355,7 @@ function input(array $field, $value, ?string $function, ?bool $autofocus = false
 		} elseif ($field["type"] == "set") {
 			echo enum_input("checkbox", $attrs, $field, (is_string($value) ? explode(",", $value) : $value));
 		} elseif (is_blob($field) && ini_bool("file_uploads")) {
-			echo "<input type='file' name='fields-$name'>";
+			echo "<input type='file' name='fields-$name'$labelled>";
 		} elseif ($json) {
 			echo "<textarea$attrs cols='50' rows='12' class='jush-json'>\n" . h($value) . '</textarea>'; // \n to preserve the leading newline
 		} elseif (($text = preg_match('~text|lob|memo~i', $field["type"])) || preg_match("~\n~", $value)) {
@@ -540,8 +545,10 @@ function edit_form(string $table, array $fields, $row, ?bool $update, string $er
 	} else {
 		echo "<table class='layout nowrap'" . on('keydown', 'editingKeydown') . ">\n";
 		$autofocus = !$_POST;
+		$i = 0;
 		foreach ($fields as $name => $field) {
-			echo "<tr" . ($where_columns[$name] ? on('change', 'whereChange') : "") . "><th>" . adminer()->fieldName($field);
+			$label = "label-field-" . ($i++);
+			echo "<tr" . ($where_columns[$name] ? on('change', 'whereChange') : "") . "><th id='$label'>" . adminer()->fieldName($field);
 			$default = idx($_GET["set"], bracket_escape($name));
 			if ($default === null) {
 				$default = $field["default"];
@@ -598,7 +605,7 @@ function edit_form(string $table, array $fields, $row, ?bool $update, string $er
 				if ($autofocus !== false) {
 					$autofocus = ($field["auto_increment"] || $function == "now" || $function == "uuid" ? null : true); // null - don't autofocus this input but check the next one
 				}
-				input($field, $value, $function, $autofocus, $update);
+				input($field, $value, $function, $autofocus, $update, $label);
 				if ($autofocus) {
 					$autofocus = false;
 				}

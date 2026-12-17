@@ -103,7 +103,7 @@ if ($in) {
 	foreach ($in as $key) {
 		$field = $routine["fields"][$key];
 		$name = $field["field"];
-		echo "<tr><th>" . adminer()->fieldName($field);
+		echo "<tr><th id='label-field-$key'>" . adminer()->fieldName($field);
 		$value = idx($_POST["fields"], $name);
 		$function = idx($_POST["function"], $name, "");
 		if ($value != "") {
@@ -125,7 +125,7 @@ if ($in) {
 				$function = "SQL";
 			}
 		}
-		input($field, $value, $function); // param name can be empty
+		input($field, $value, $function, false, false, "label-field-$key"); // param name can be empty
 		echo "\n";
 	}
 	echo "</table>\n";
