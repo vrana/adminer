@@ -497,7 +497,8 @@ if (isset($_GET["mssql"])) {
 
 		function convertSearch(string $idf, array $val, array $field): string {
 			// these types support no comparison operator, not even LIKE, or accept no text value; the other types are converted implicitly
-			return (preg_match('~^(bit|n?text|xml|json|vector|uniqueidentifier|sql_variant|hierarchyid|geography|geometry)$~', $field["type"])
+			// rowversion is compared with the value displayed in select
+			return convert_field($field) ?: (preg_match('~^(bit|n?text|xml|json|vector|uniqueidentifier|sql_variant|hierarchyid|geography|geometry)$~', $field["type"])
 				? "CAST($idf AS nvarchar(max))"
 				: $idf
 			);
@@ -1145,10 +1146,14 @@ ORDER BY o.name");
 	}
 
 	function convert_field(array $field) {
+		if ($field["type"] == "timestamp") {
+			// rowversion as 0x and 16 hexadecimal digits, style 1 is ignored without converting to binary first
+			return "CONVERT(varchar(18), CONVERT(binary(8), " . idf_escape($field["field"]) . "), 1)";
+		}
 	}
 
 	function unconvert_field(array $field, string $return): string {
-		return $return;
+		return ($field["type"] == "timestamp" ? "CONVERT(binary(8), $return, 1)" : $return);
 	}
 
 	function support(string $feature): bool {
