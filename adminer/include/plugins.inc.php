@@ -3,7 +3,14 @@ namespace Adminer;
 
 class Plugins {
 	// these hooks expect the value to be appended to the result
-	/** @var true[] */ private static array $append = array('dumpFormat' => true, 'dumpOutput' => true, 'editRowPrint' => true, 'editFunctions' => true, 'config' => true);
+	/** @var true[] */ private static array $append = array(
+		'backwardKeys' => true,
+		'config' => true,
+		'dumpFormat' => true,
+		'dumpOutput' => true,
+		'editFunctions' => true,
+		'editRowPrint' => true,
+	);
 
 	/** @var list<object> @visibility protected(set) */ public array $plugins;
 	/** @var list<Plugin> @visibility protected(set) */ public array $disabled = array(); // optional plugins switched off

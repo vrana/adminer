@@ -6,6 +6,8 @@
 - PostgreSQL: Allow NULL in routine calls
 - PostgreSQL: Sort NULLs last also in descending order by a function
 - MS SQL: Paginate by OFFSET and FETCH instead of reading all previous rows, require SQL Server 2012
+### Plugins
+- Append backwardKeys() of all plugins, fixes row-numbers with backward-keys (bug #1402)
 ### Internal
 - Require PHP 8.0 to run from source
 - Hide passwords in stack traces on PHP 8.2+

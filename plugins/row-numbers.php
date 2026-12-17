@@ -10,7 +10,8 @@ class AdminerRowNumbers extends Adminer\Plugin {
 	static $optional = true;
 
 	function backwardKeys($table, $tableName) {
-		return array(1);
+		// a non-empty result shows the column, empty keys print no links in the other plugins appending their backward keys
+		return array("" => array("keys" => array()));
 	}
 
 	function backwardKeysPrint($backwardKeys, $row) {

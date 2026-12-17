@@ -56,7 +56,7 @@ Adminer is a database management tool deployable as a **single PHP file** (`admi
 ### Plugin system
 Plugins are PHP classes implementing any methods from `Adminer`.
 The `Plugins` manager discovers them from an `adminer-plugins/` directory or `adminer-plugins.php` file alongside the deployed PHP file.
-Most hooks short-circuit on first non-null return; `dumpFormat`, `dumpOutput`, `editRowPrint`, `editFunctions`, and `config` aggregate across all plugins.
+Most hooks short-circuit on first non-null return; `dumpFormat`, `dumpOutput`, `editRowPrint`, `editFunctions`, `config`, and `backwardKeys` aggregate across all plugins.
 
 Built-in plugins live in `plugins/`. Plugin drivers (Elasticsearch, MongoDB, Redis, etc.) live in `plugins/drivers/`.
 
