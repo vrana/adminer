@@ -48,8 +48,9 @@ $limit = adminer()->selectLimitProcess();
 if ($_GET["val"] && is_ajax()) {
 	header("Content-Type: text/plain; charset=utf-8");
 	foreach ($_GET["val"] as $unique_idf => $row) {
-		$as = convert_field($fields[key($row)]);
-		$select = array($as ?: idf_escape(key($row)));
+		$col = bracket_escape(key($row), true); // true - back
+		$as = convert_field($fields[$col]);
+		$select = array($as ?: idf_escape($col));
 		$where[] = where_check(bracket_escape($unique_idf, true), $fields); // true - back
 		$return = driver()->select($TABLE, $select, $where, $select);
 		if ($return) {
