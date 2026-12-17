@@ -567,7 +567,10 @@ function edit_form(string $table, array $fields, $row, ?bool $update, string $er
 				$value = adminer()->editVal($value, $field);
 			}
 			if (($update && !isset($field["privileges"]["update"])) || $field["generated"]) {
-				echo "<td class='function'><td>" . select_value($value, '', $field, null);
+				echo "<td class='function'><td>" . ($row === null && $field["generated"] && is_string($value) // Insert displays the generating expression
+					? "<code class='sql jush-" . JUSH . "'>" . h($value) . "</code>"
+					: select_value($value, '', $field, null)
+				);
 			} else {
 				$editable = true;
 				$function = ($_POST["save"]
