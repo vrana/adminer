@@ -19,11 +19,13 @@ if (adminer()->homepage()) {
 	echo '<th>' . lang('Rows');
 	echo "<tbody>\n";
 
+	$i = 0;
 	foreach (table_status() as $table => $row) {
 		$name = adminer()->tableName($row);
 		if ($name != "" && ($filter == "" || stripos("$table", $filter) !== false || stripos($name, h($filter)) !== false)) {
-			echo '<tr><td class="hover">' . checkbox("tables[]", $table, in_array($table, (array) $_POST["tables"], true));
-			echo "<th><a href='" . h(ME) . 'select=' . url_escape($table) . "'>$name</a>";
+			$id = "table-" . ($i++);
+			echo '<tr><td class="hover">' . checkbox("tables[]", $table, in_array($table, (array) $_POST["tables"], true), "", "", "", $id);
+			echo "<th><a href='" . h(ME) . 'select=' . url_escape($table) . "' id='$id'>$name</a>";
 			echo "<td align='right'><a href='" . h(ME . "edit=") . url_escape($table) . "'>" . format_status($row, "Rows") . "</a>";
 		}
 	}

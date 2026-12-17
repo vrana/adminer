@@ -34,9 +34,10 @@ foreach (adminer()->processList() as $i => $row) {
 		}
 		echo "<tbody>\n";
 	}
-	echo "<tr>" . (support("kill") ? "<td class='hover'>" . checkbox("kill[]", $row[JUSH == "sql" ? "Id" : "pid"], 0) : "");
+	$id_key = (JUSH == "sql" ? "Id" : "pid");
+	echo "<tr>" . (support("kill") ? "<td class='hover'>" . checkbox("kill[]", $row[$id_key], 0, "", "", "", "process-$i") : "");
 	foreach ($row as $key => $val) {
-		echo "<td>" . ($val != "" && (
+		echo "<td" . ($key == $id_key ? " id='process-$i'" : "") . ">" . ($val != "" && (
 			(JUSH == "sql" && $key == "Info" && preg_match("~Query|Killed~", $row["Command"])) ||
 			(JUSH == "pgsql" && $key == "query") ||
 			(JUSH == "oracle" && $key == "sql_text"))

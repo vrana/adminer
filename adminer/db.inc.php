@@ -168,10 +168,11 @@ if (adminer()->homepage()) {
 
 			$tables = 0;
 			$sums = array("Data_length" => 0, "Index_length" => 0, "Data_free" => 0);
+			$i = 0;
 			foreach ($tables_list as $name => $status) {
 				$view = ($full ? is_view($status) : $status !== null && !preg_match('~table|sequence~i', $status));
 				$status = ($full ? $status : array('Engine' => $status));
-				$id = h("Table-" . $name);
+				$id = "table-" . ($i++);
 				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", "", "", $id); // "$name" to check numeric table names
 				echo '<th class="sticky">' . (support("table") || support("indexes")
 					? "<a href='" . h(ME) . "table=" . url_escape($name) . "' title='" . lang('Show structure') . "' id='$id'>" . h($name) . '</a>'
@@ -265,16 +266,17 @@ if (adminer()->homepage()) {
 			if ($routines) {
 				echo "<table class='odds'>\n";
 				echo '<thead><tr><th>' . lang('Name') . '<th>' . lang('Type') . '<th>' . lang('Return type') . "<td class='hover'><tbody>\n";
-				foreach ($routines as $row) {
+				foreach ($routines as $i => $row) {
+					$id = "routine-$i";
 					$name = ($row["SPECIFIC_NAME"] == $row["ROUTINE_NAME"] ? "" : "&name=" . url_escape($row["ROUTINE_NAME"])); // not computed on the pages to be able to print the header first
 					echo '<tr>';
-					echo '<th><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'callf=' : 'call=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
+					echo "<th id='$id'><a href=\"" . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'callf=' : 'call=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
 						. ' title="' . ($row["DTD_IDENTIFIER"] == "trigger" ? lang('Triggers') : lang('Call')) . '">' . h($row["ROUTINE_NAME"]) . '</a>'
 					;
 					echo '<td>' . h($row["ROUTINE_TYPE"]);
 					echo '<td>' . h($row["DTD_IDENTIFIER"]);
-					echo '<td class="hover"><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'function=' : 'procedure=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '">'
-						. lang('Alter') . "</a>";
+					echo '<td class="hover"><a href="' . h(ME . ($row["ROUTINE_TYPE"] != "PROCEDURE" ? 'function=' : 'procedure=') . url_escape($row["SPECIFIC_NAME"]) . $name) . '"'
+						. " id='$id-alter' aria-labelledby='$id-alter $id'>" . lang('Alter') . "</a>";
 				}
 				echo "</table>\n";
 			}
@@ -325,14 +327,15 @@ if (adminer()->homepage()) {
 			if ($rows) {
 				echo "<table>\n";
 				echo "<thead><tr><th>" . lang('Name') . "<th>" . lang('Schedule') . "<th>" . lang('Start') . "<th>" . lang('End') . "<td class='hover'><tbody>\n";
-				foreach ($rows as $row) {
+				foreach ($rows as $i => $row) {
+					$id = "event-$i";
 					echo "<tr>";
-					echo "<th>" . h($row["Name"]);
+					echo "<th id='$id'>" . h($row["Name"]);
 					echo "<td>" . ($row["Execute at"]
 						? lang('At given time') . "<td>" . h($row["Execute at"])
 						: lang('Every') . " " . h($row["Interval value"]) . " " . h($row["Interval field"]) . "<td>" . h($row["Starts"]));
 					echo "<td>" . h($row["Ends"]);
-					echo '<td class="hover"><a href="' . h(ME) . 'event=' . url_escape($row["Name"]) . '">' . lang('Alter') . '</a>';
+					echo '<td class="hover"><a href="' . h(ME) . 'event=' . url_escape($row["Name"]) . "\" id='$id-alter' aria-labelledby='$id-alter $id'>" . lang('Alter') . '</a>';
 				}
 				echo "</table>\n";
 				$event_scheduler = get_val("SELECT @@event_scheduler");

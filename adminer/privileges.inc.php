@@ -19,10 +19,13 @@ echo ($grant ? "" : input_hidden("grant"));
 echo "<table class='odds'>\n";
 echo "<thead><tr><th>" . lang('Username') . "<th>" . lang('Server') . "<td class='hover'><tbody>\n";
 
+$i = 0;
 while ($row = $result->fetch_assoc()) {
-	echo '<tr><td>' . h($row["User"]);
-	echo "<td>" . h($row["Host"]);
-	echo '<td class="hover"><a href="' . h(ME . 'user=' . url_escape($row["User"]) . '&host=' . url_escape($row["Host"])) . '">' . lang('Edit') . "</a>\n";
+	$id = "user-" . ($i++);
+	echo "<tr><td id='$id'>" . h($row["User"]);
+	echo "<td id='$id-host'>" . h($row["Host"]);
+	echo '<td class="hover"><a href="' . h(ME . 'user=' . url_escape($row["User"]) . '&host=' . url_escape($row["Host"])) . '"'
+		. " id='$id-edit' aria-labelledby='$id-edit $id $id-host'>" . lang('Edit') . "</a>\n";
 }
 
 if (!$grant || DB != "") {

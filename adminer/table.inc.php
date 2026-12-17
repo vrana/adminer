@@ -74,9 +74,11 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 		if ($foreign_keys) {
 			echo "<table>\n";
 			echo "<thead><tr><th>" . lang('Source') . "<th>" . lang('Target') . "<th>" . lang('ON DELETE') . "<th>" . lang('ON UPDATE') . ($alterable ? "<td class='hover'>" : "") . "<tbody>\n";
+			$i = 0;
 			foreach ($foreign_keys as $name => $foreign_key) {
+				$id = "fk-" . ($i++);
 				echo "<tr" . (!is_int($name) ? " title='" . h($name) . "'" : "") . ">"; // SQLite and IGDB identify foreign keys by their position
-				echo "<th><i>" . implode("</i>, <i>", array_map('Adminer\h', $foreign_key["source"])) . "</i>";
+				echo "<th id='$id'><i>" . implode("</i>, <i>", array_map('Adminer\h', $foreign_key["source"])) . "</i>";
 				$link = ($foreign_key["db"] != ""
 					? preg_replace('~&db=[^&]*~', "&db=" . url_escape($foreign_key["db"]), ME)
 					: ($foreign_key["ns"] != "" ? preg_replace('~&ns=[^&]*~', "&ns=" . url_escape($foreign_key["ns"]), ME) : ME)
@@ -90,7 +92,11 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 				echo "(<i>" . implode("</i>, <i>", array_map('Adminer\h', $foreign_key["target"])) . "</i>)";
 				echo "<td>" . h($foreign_key["on_delete"]);
 				echo "<td>" . h($foreign_key["on_update"]);
-				echo ($alterable ? '<td class="hover"><a href="' . h(ME . 'foreign=' . url_escape($TABLE) . '&name=' . url_escape($name)) . '">' . lang('Alter') . '</a>' : '');
+				echo ($alterable
+					? '<td class="hover"><a href="' . h(ME . 'foreign=' . url_escape($TABLE) . '&name=' . url_escape($name)) . '"'
+						. " id='$id-alter' aria-labelledby='$id-alter $id'>" . lang('Alter') . '</a>'
+					: ''
+				);
 				echo "\n";
 			}
 			echo "</table>\n";
@@ -105,10 +111,13 @@ if (!is_view($table_status) && driver()->supportsAlterTable($table_status)) {
 		$check_constraints = driver()->checkConstraints($TABLE);
 		if ($check_constraints) {
 			echo "<table>\n";
+			$i = 0;
 			foreach ($check_constraints as $key => $val) {
+				$id = "check-" . ($i++);
 				echo "<tr" . ($key != $val ? " title='" . h($key) . "'" : "") . ">"; // SQLite identifies unnamed checks by their clause
-				echo "<td><code class='sql jush-" . JUSH . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim($val)), 80, "</code>");
-				echo "<td class='hover'><a href='" . h(ME . 'check=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'>" . lang('Alter') . "</a>";
+				echo "<td id='$id'><code class='sql jush-" . JUSH . "'>" . shorten_utf8(preg_replace('~\s+~', ' ', ltrim($val)), 80, "</code>");
+				echo "<td class='hover'><a href='" . h(ME . 'check=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "' id='$id-alter' aria-labelledby='$id-alter $id'>"
+					. lang('Alter') . "</a>";
 				echo "\n";
 			}
 			echo "</table>\n";
@@ -124,13 +133,16 @@ if (support(is_view($table_status) ? "view_trigger" : "trigger") && driver()->su
 	$triggers = triggers($TABLE);
 	if ($triggers) {
 		echo "<table>\n";
+		$i = 0;
 		foreach ($triggers as $key => $val) {
-			echo "<tr valign='top'><td>" . h($val[0]) . "<td>" . h($val[1]) . "<th>" . h($key)
-				. "<td class='hover'><a href='" . h(ME . 'trigger=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "'>" . lang('Alter') . "</a>";
+			$id = "trigger-" . ($i++);
+			echo "<tr valign='top'><td>" . h($val[0]) . "<td>" . h($val[1]) . "<th id='$id'>" . h($key)
+				. "<td class='hover'><a href='" . h(ME . 'trigger=' . url_escape($TABLE) . '&name=' . url_escape($key)) . "' id='$id-alter' aria-labelledby='$id-alter $id'>"
+				. lang('Alter') . "</a>";
 			$routine = $val[2];
 			if ($routine) { // PostgreSQL triggers only call a function which is what users usually want to alter
 				$routine_link = preg_replace('~&ns=[^&]*~', "&ns=" . url_escape($routine["ns"]), ME) . 'function=' . url_escape($routine["function"]) . '&name=' . url_escape($routine["name"]);
-				echo ", <a href='" . h($routine_link) . "' title='" . h($routine["name"]) . "'>" . lang('Alter function') . "</a>";
+				echo ", <a href='" . h($routine_link) . "' title='" . h($routine["name"]) . "' id='$id-function' aria-labelledby='$id-function $id'>" . lang('Alter function') . "</a>";
 			}
 			echo "\n";
 		}

@@ -83,12 +83,14 @@ if ($is_trigger) {
 	$triggers = driver()->routineTriggers($_GET["call"]);
 	if ($triggers) {
 		echo "<table>\n";
-		foreach ($triggers as $row) {
+		foreach ($triggers as $i => $row) {
+			$id = "trigger-$i";
 			$link = preg_replace('~&ns=[^&]*~', "&ns=" . url_escape($row["ns"]), ME);
-			echo "<tr><th>" . h($row["trigger"])
+			echo "<tr><th id='$id'>" . h($row["trigger"])
 				. "<td><a href='" . h($link . "table=" . url_escape($row["table"]) . "#triggers") . "'>"
 				. ($row["ns"] != $_GET["ns"] ? "<b>" . h($row["ns"]) . "</b>." : "") . h($row["table"]) . "</a>"
-				. "<td class='hover'><a href='" . h($link . "trigger=" . url_escape($row["table"]) . "&name=" . url_escape($row["trigger"])) . "'>" . lang('Alter') . "</a>\n"
+				. "<td class='hover'><a href='" . h($link . "trigger=" . url_escape($row["table"]) . "&name=" . url_escape($row["trigger"])) . "'"
+				. " id='$id-alter' aria-labelledby='$id-alter $id'>" . lang('Alter') . "</a>\n"
 			;
 		}
 		echo "</table>\n";
