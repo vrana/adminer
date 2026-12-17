@@ -82,12 +82,14 @@ const numberFormat = '" . js_escape(lang('#,##0')) . "';
 const numberDigits = '" . js_escape(lang('0123456789')) . "';
 const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 	echo "<div id='help' class='jush-" . JUSH . " jsonly hidden'" . on('mouseover', 'helpKeep') . on('mouseout', 'helpMouseout') . "></div>\n";
-	echo "<div id='content'>\n";
+	// #breadcrumb is inside #content for the skins, aria-owns moves it with the form of its search box in front of the main landmark for screen readers
+	echo ($breadcrumb !== null ? "<div aria-owns='breadcrumb jump-form'></div>\n" : "");
+	echo "<div id='content' role='main'>\n";
 	echo "<span id='menuopen' class='jsonly'" . on('click', 'menuToggle') . "><button title='" . lang('Menu') . "' class='icon icon-move' aria-expanded='false'></button></span>\n";
 	if ($breadcrumb !== null) {
 		$jump = (class_exists('Adminer\Db') && connection()); // not on the page reporting a missing extension
 		$link = substr(preg_replace('~\b(username|db|ns)=[^&]*&~', '', ME), 0, -1);
-		echo '<p id="breadcrumb">' . ($jump ? jump_input() : '') . '<a href="' . h($link ?: ".") . '">' . get_driver(DRIVER) . '</a> » ';
+		echo '<p id="breadcrumb" role="navigation">' . ($jump ? jump_input() : '') . '<a href="' . h($link ?: ".") . '">' . get_driver(DRIVER) . '</a> » ';
 		$link = substr(preg_replace('~&(db|ns)=[^&]*~', '', ME), 0, -1);
 		$server = adminer()->serverName(SERVER);
 		$server = ($server != "" ? $server : lang('Server'));
@@ -283,7 +285,7 @@ function page_messages(string $error): void {
 * @param ''|'auth'|'db'|'ns' $missing
 */
 function page_footer(string $missing = ""): void {
-	echo "</div>\n\n<div id='foot' class='foot'>\n<div id='menu'>\n";
+	echo "</div>\n\n<div id='foot' class='foot'>\n<div id='menu' role='navigation' aria-label='" . lang('Menu') . "'>\n";
 	adminer()->navigation($missing);
 	echo "</div>\n";
 	if ($missing != "auth") {
