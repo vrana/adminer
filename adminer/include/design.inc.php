@@ -127,7 +127,7 @@ const urlSeparators = '" . js_escape(ini_get("arg_separator.input")) . "';");
 			echo script("jumpSetup();");
 		}
 	}
-	echo "<h2>$title_all$doc</h2>\n";
+	echo "<h2 id='title'>$title_all$doc</h2>\n";
 	echo "<div id='ajaxstatus' role='status' class='jsonly'></div>\n";
 	restart_session();
 	page_messages($error);

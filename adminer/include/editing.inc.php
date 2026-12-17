@@ -134,9 +134,10 @@ function print_select_result($result, ?Db $connection2 = null, array $orgtables 
 * @param string|list<array{string}> $value
 * @param int $error_line line with an error counted from 1, printed in data-error-line for the syntax highlighters to mark it
 */
-function textarea(string $name, $value, int $rows = 10, int $cols = 80, string $jush = JUSH, int $error_line = 0): void {
+function textarea(string $name, $value, int $rows = 10, int $cols = 80, string $jush = JUSH, int $error_line = 0, string $labelled_by = ""): void {
 	echo "<textarea name='" . h($name) . "' rows='$rows' cols='$cols' class='sqlarea jush-" . h($jush) . "' spellcheck='false' wrap='off'"
 		. ($error_line ? " data-error-line='$error_line'" : "")
+		. ($labelled_by ? " aria-labelledby='$labelled_by'" : "")
 		. ">\n" // \n to preserve the leading newline
 	;
 	if (is_array($value)) {

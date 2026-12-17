@@ -400,18 +400,18 @@ if (!isset($_GET["import"])) {
 		$q = idx($history[$_GET["history"]], 0);
 	}
 	echo "<p>";
-	textarea("query", $q, 20, 80, JUSH, $error_line);
+	textarea("query", $q, 20, 80, JUSH, $error_line, "title");
 	echo ($_POST ? "" : script("qs('textarea').focus();"));
 	echo "<p>";
 	adminer()->sqlPrintAfter();
 	echo "$execute\n";
-	echo lang('Limit rows') . ": <input type='number' name='limit' class='size' value='" . h($_POST ? $_POST["limit"] : $_GET["limit"]) . "'>\n";
+	echo "<label>" . lang('Limit rows') . ": <input type='number' name='limit' class='size' value='" . h($_POST ? $_POST["limit"] : $_GET["limit"]) . "'></label>\n";
 
 } else {
 	$gz = (extension_loaded("zlib") ? "[.gz]" : "");
 	echo "<fieldset><legend>" . lang('File upload') . "</legend><div>";
 	echo ($upload_progress ? input_hidden(ini_get("session.upload_progress.name"), $upload_progress) : ""); // the field must precede the file field, https://www.php.net/session.upload-progress
-	echo "SQL$gz: " . file_input(" name='sql_file[]' multiple", "\n$execute");
+	echo "<label for='sql-file'>SQL$gz</label>: " . file_input(" name='sql_file[]' id='sql-file' multiple", "\n$execute");
 	echo ($upload_progress ? " <progress class='jsonly hidden' max='1' value='0'></progress>" : "");
 	echo "</div></fieldset>\n";
 	$importServerPath = adminer()->importServerPath();
