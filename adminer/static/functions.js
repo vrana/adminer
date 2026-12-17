@@ -155,6 +155,7 @@ function verifyVersion(current) {
 		const json = JSON.parse(request.responseText);
 		cookie('adminer_version=' + (json.version || current), 7); // empty if there's no newer version
 		qs('#version').textContent = json.version;
+		qs('#version').hidden = !json.version;
 	}, '', null); // null - a failed check must not report being offline
 }
 
