@@ -1067,7 +1067,8 @@ class Adminer {
 						$values = array();
 						foreach ($row as $val) {
 							$field = $result->fetch_field();
-							if (idx($fields[$field->name], 'generated')) {
+							// MS SQL rowversion can't be inserted; MySQL privileges are the user's, so they don't mark such a column
+							if (idx($fields[$field->name], 'generated') || (JUSH == "mssql" && isset($fields[$field->name]) && !isset($fields[$field->name]["privileges"]["insert"]))) {
 								$generated[$field->name] = true;
 								continue;
 							}

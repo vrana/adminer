@@ -6,6 +6,7 @@
 - PostgreSQL: Allow NULL in routine calls
 - PostgreSQL: Sort NULLs last also in descending order by a function
 - MS SQL: Paginate by OFFSET and FETCH instead of reading all previous rows, require SQL Server 2012
+- MS SQL: Export computed columns without type and skip rowversion in exported data (bug #1401)
 ### Plugins
 - Append backwardKeys() of all plugins, fixes row-numbers with backward-keys (bug #1402)
 ### Internal

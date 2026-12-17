@@ -1080,6 +1080,9 @@ ORDER BY o.name");
 				$primary = true;
 			}
 			unset($val[5]); // comments are set separately
+			if ($field["generated"]) {
+				unset($val[1], $val[2]); // a computed column has no type and nullability
+			}
 			$fields[] = implode("", $val);
 			if ($field["comment"] != "") {
 				$comments .= ";\n\n$property, @level2type = N'Column', @level2name = " . q($name) . ", @value = " . q($field["comment"]);
