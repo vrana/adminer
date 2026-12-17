@@ -134,9 +134,13 @@ class Adminer {
 
 	function loginForm(): void {
 		echo "<table class='layout'>\n";
-		echo adminer()->loginFormField('username', '<tr><th>' . lang('Username') . '<td>', input_hidden("auth[driver]", "server")
-			. '<input name="auth[username]" autofocus value="' . h($_GET["username"]) . '" autocomplete="username" autocapitalize="off">');
-		echo adminer()->loginFormField('password', '<tr><th>' . lang('Password') . '<td>', '<input type="password" name="auth[password]" autocomplete="current-password">');
+		echo adminer()->loginFormField('username', '<tr><th id="label-username">' . lang('Username') . '<td>', input_hidden("auth[driver]", "server")
+			. '<input name="auth[username]" aria-labelledby="label-username" autofocus value="' . h($_GET["username"]) . '" autocomplete="username" autocapitalize="off">');
+		echo adminer()->loginFormField(
+			'password',
+			'<tr><th id="label-password">' . lang('Password') . '<td>',
+			'<input type="password" name="auth[password]" aria-labelledby="label-password" autocomplete="current-password">'
+		);
 		echo "</table>\n";
 		echo "<p><input type='submit' value='" . lang('Login') . "'>\n";
 		echo checkbox("auth[permanent]", 1, $_COOKIE["adminer_permanent"], lang('Permanent login')) . "\n";

@@ -183,21 +183,33 @@ class Adminer {
 	function loginForm(): void {
 		echo "<table class='layout'>\n";
 		// this is matched by compile.php
-		echo adminer()->loginFormField('driver', '<tr><th>' . lang('System') . '<td>', html_select("auth[driver]", SqlDriver::$drivers, DRIVER, on('change', 'loginDriver')));
+		echo adminer()->loginFormField(
+			'driver',
+			'<tr><th id="label-driver">' . lang('System') . '<td>',
+			html_select("auth[driver]", SqlDriver::$drivers, DRIVER, on('change', 'loginDriver'), 'label-driver')
+		);
 		echo adminer()->loginFormField(
 			'server',
-			'<tr><th>' . lang('Server') . '<td>',
-			"<input name='auth[server]' value='" . h(SERVER) . "' title='" . lang('hostname[:port] or :socket') . "' placeholder='localhost' autocapitalize='off'>"
+			'<tr><th id="label-server">' . lang('Server') . '<td>',
+			"<input name='auth[server]' aria-labelledby='label-server' value='" . h(SERVER) . "' title='" . lang('hostname[:port] or :socket') . "' placeholder='localhost' autocapitalize='off'>"
 		);
 		// this is matched by compile.php
 		echo adminer()->loginFormField(
 			'username',
-			'<tr><th>' . lang('Username') . '<td>',
-			'<input name="auth[username]" id="username" autofocus value="' . h($_GET["username"]) . '" autocomplete="username" autocapitalize="off">'
+			'<tr><th id="label-username">' . lang('Username') . '<td>',
+			'<input name="auth[username]" id="username" aria-labelledby="label-username" autofocus value="' . h($_GET["username"]) . '" autocomplete="username" autocapitalize="off">'
 				. script("fire(qs('#username').form['auth[driver]'], 'change');")
 		);
-		echo adminer()->loginFormField('password', '<tr><th>' . lang('Password') . '<td>', '<input type="password" name="auth[password]" autocomplete="current-password">');
-		echo adminer()->loginFormField('db', '<tr><th>' . lang('Database') . '<td>', '<input name="auth[db]" value="' . h($_GET["db"]) . '" autocapitalize="off">');
+		echo adminer()->loginFormField(
+			'password',
+			'<tr><th id="label-password">' . lang('Password') . '<td>',
+			'<input type="password" name="auth[password]" aria-labelledby="label-password" autocomplete="current-password">'
+		);
+		echo adminer()->loginFormField(
+			'db',
+			'<tr><th id="label-db">' . lang('Database') . '<td>',
+			'<input name="auth[db]" aria-labelledby="label-db" value="' . h($_GET["db"]) . '" autocapitalize="off">'
+		);
 		echo "</table>\n";
 		echo "<p><input type='submit' value='" . lang('Login') . "'>\n";
 		echo checkbox("auth[permanent]", 1, $_COOKIE["adminer_permanent"], lang('Permanent login')) . "\n";

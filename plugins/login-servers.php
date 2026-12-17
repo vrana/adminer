@@ -38,7 +38,7 @@ class AdminerLoginServers extends Adminer\Plugin {
 		if ($name == 'driver') {
 			return '';
 		} elseif ($name == 'server') {
-			return $heading . Adminer\html_select("auth[server]", array_keys($this->servers), Adminer\SERVER) . "\n";
+			return $heading . Adminer\html_select("auth[server]", array_keys($this->servers), Adminer\SERVER, "", "label-server") . "\n";
 		}
 	}
 

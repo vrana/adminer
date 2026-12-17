@@ -324,7 +324,7 @@ if ($vendor) {
 	}
 	if ($project != "editor" && count(Adminer\SqlDriver::$drivers) == 1) {
 		$file = replace(
-			'html_select("auth[driver]", SqlDriver::$drivers, DRIVER, on(\'change\', \'loginDriver\'))',
+			'html_select("auth[driver]", SqlDriver::$drivers, DRIVER, on(\'change\', \'loginDriver\'), \'label-driver\')',
 			'input_hidden("auth[driver]", "' . ($vendor == "mysql" ? "server" : $vendor) . '") . "' . reset(Adminer\SqlDriver::$drivers) . '"',
 			$file
 		);

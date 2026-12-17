@@ -28,8 +28,9 @@ class AdminerLoginOtp extends Adminer\Plugin {
 	function loginFormField($name, $heading, $value) {
 		if ($name == 'password') {
 			return $heading . $value . "\n"
-				. "<tr><th><abbr title='" . $this->lang('One Time Password') . "'>OTP</abbr>"
-				. "<td><input name='auth[otp]' value='" . Adminer\h($_SESSION["otp"]) . "' size='6' autocomplete='one-time-code' inputmode='numeric' maxlength='6' pattern='\d{6}'>\n"
+				. "<tr><th id='label-otp'><abbr title='" . $this->lang('One Time Password') . "'>OTP</abbr>"
+				. "<td><input name='auth[otp]' aria-labelledby='label-otp' value='" . Adminer\h($_SESSION["otp"]) . "' size='6'"
+					. " autocomplete='one-time-code' inputmode='numeric' maxlength='6' pattern='\d{6}'>\n"
 			;
 		}
 	}
