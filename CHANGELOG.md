@@ -2,6 +2,7 @@
 - Select: Load the whole shortened text by clicking the ellipsis
 - Alter routine: Edit default values of parameters in MariaDB 11.8+, PostgreSQL and MS SQL
 - Call: Prefill default values of parameters
+- Import: Print the name of the imported file
 - PostgreSQL: Allow NULL in routine calls
 - PostgreSQL: Sort NULLs last also in descending order by a function
 - MS SQL: Paginate by OFFSET and FETCH instead of reading all previous rows, require SQL Server 2012
