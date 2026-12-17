@@ -341,16 +341,16 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 
 	function selectSearchPrint(array $where, array $columns, array $indexes, ?array $tableStatus = null): void {
 		$where = (array) $_GET["where"];
-		echo '<fieldset id="fieldset-search"><legend>' . lang('Search') . "</legend><div>\n";
+		echo '<fieldset id="fieldset-search"><legend id="legend-search">' . lang('Search') . "</legend><div>\n";
 		$fields = fields($_GET["select"]);
 		foreach ($this->searchColumns($fields) as $i => $name) {
 			$field = $fields[$name];
 			$val = idx($where[$i], "val");
-			echo "<div>" . h($columns[$name]);
+			echo "<div><span id='label-where$i'>" . h($columns[$name]) . "</span>";
 			if ($field["type"] == "enum" || like_bool($field)) { //! set - uses 1 << $i and FIND_IN_SET()
 				echo ": ";
 				echo (like_bool($field)
-					? "<select name='where[$i][val]' data-default=''>" . optionlist(array("" => "", lang('no'), lang('yes')), $val, true) . "</select>"
+					? "<select name='where[$i][val]' aria-labelledby='label-where$i' data-default=''>" . optionlist(array("" => "", lang('no'), lang('yes')), $val, true) . "</select>"
 					: enum_input("checkbox", " name='where[$i][val][]'", $field, (array) $val, lang('empty'))
 				);
 			} else {
@@ -358,7 +358,7 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 				if ($field["null"]) {
 					$options[0] = '(' . lang('empty') . ')';
 				}
-				echo ": <select name='where[$i][val]' data-default=''>" . optionlist($options, $val, true) . "</select>";
+				echo ": <select name='where[$i][val]' aria-labelledby='label-where$i' data-default=''>" . optionlist($options, $val, true) . "</select>";
 			}
 			echo "</div>\n";
 			unset($columns[$name]);
@@ -366,16 +366,18 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 		$i = 0;
 		foreach ($where as $key => $val) {
 			if ($key >= 0 && ($val["col"] == "" || $columns[$val["col"]]) && "$val[col]$val[val]" != "") {
-				echo "<div><select name='where[$i][col]' data-default=''><option value=''>(" . lang('anywhere') . ")" . optionlist($columns, $val["col"], true) . "</select>";
-				echo html_select("where[$i][op]", array(-1 => "") + adminer()->operators($tableStatus), $val["op"], " data-default=''");
-				echo "<input type='search' name='where[$i][val]' value='" . h($val["val"]) . "' data-default=''"
+				echo "<div><select name='where[$i][col]' aria-labelledby='legend-search' data-default=''>"
+					. "<option value=''>(" . lang('anywhere') . ")" . optionlist($columns, $val["col"], true) . "</select>";
+				echo html_select("where[$i][op]", array(-1 => "") + adminer()->operators($tableStatus), $val["op"], " data-default=''", 'legend-search');
+				echo "<input type='search' name='where[$i][val]' aria-labelledby='legend-search' value='" . h($val["val"]) . "' data-default=''"
 					. on('keydown', 'selectSearchKeydown') . on('search', 'selectSearchSearch') . "></div>\n";
 				$i++;
 			}
 		}
-		echo "<div><select name='where[$i][col]' data-default=''" . on('change', 'selectAddRow') . "><option value=''>(" . lang('anywhere') . ")" . optionlist($columns, null, true) . "</select>";
-		echo html_select("where[$i][op]", array(-1 => "") + adminer()->operators($tableStatus), null, " data-default=''");
-		echo "<input type='search' name='where[$i][val]' data-default=''"
+		echo "<div><select name='where[$i][col]' aria-labelledby='legend-search' data-default=''" . on('change', 'selectAddRow') . ">"
+			. "<option value=''>(" . lang('anywhere') . ")" . optionlist($columns, null, true) . "</select>";
+		echo html_select("where[$i][op]", array(-1 => "") + adminer()->operators($tableStatus), null, " data-default=''", 'legend-search');
+		echo "<input type='search' name='where[$i][val]' aria-labelledby='legend-search' data-default=''"
 			. on('change', 'selectFirstChange') . on('keydown', 'selectSearchKeydown') . on('search', 'selectSearchSearch') . "></div>\n";
 		echo "</div></fieldset>\n";
 	}
@@ -393,8 +395,9 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 			}
 		}
 		if ($orders) {
-			echo '<fieldset><legend>' . lang('Sort') . "</legend><div>";
-			echo "<select name='index_order' data-default=''>" . optionlist(array("" => "") + $orders, (idx($_GET["order"], 0) != "" ? "" : $_GET["index_order"]), true) . "</select>";
+			echo '<fieldset><legend id="legend-sort">' . lang('Sort') . "</legend><div>";
+			echo "<select name='index_order' aria-labelledby='legend-sort' data-default=''>"
+				. optionlist(array("" => "") + $orders, (idx($_GET["order"], 0) != "" ? "" : $_GET["index_order"]), true) . "</select>";
 			echo "</div></fieldset>\n";
 		}
 		if ($_GET["order"]) {
@@ -406,9 +409,9 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 	}
 
 	function selectLimitPrint(int $limit): void {
-		echo "<fieldset><legend>" . lang('Limit') . "</legend><div>"; // <div> for easy styling
+		echo "<fieldset><legend id='legend-limit'>" . lang('Limit') . "</legend><div>"; // <div> for easy styling
 		// data-default - the same value as in selectLimitProcess()
-		echo html_select("limit", array("", "50", "100"), (string) $limit, " data-default='50'");
+		echo html_select("limit", array("", "50", "100"), (string) $limit, " data-default='50'", 'legend-limit');
 		echo "</div></fieldset>\n";
 	}
 

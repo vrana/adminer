@@ -169,7 +169,7 @@ function confirm(string $message = ""): string {
 * @param bool $visible
 */
 function print_fieldset(string $id, string $legend, $visible = false): void {
-	echo "<fieldset><legend>";
+	echo "<fieldset><legend id='legend-$id'>";
 	echo "<a href='#fieldset-$id' class='toggle'>$legend</a>";
 	echo "</legend>";
 	echo "<div id='fieldset-$id'" . ($visible ? "" : " class='hidden'") . ">\n";
