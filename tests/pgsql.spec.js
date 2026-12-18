@@ -271,7 +271,7 @@ test('Composite type', async () => {
 	await expect(page.locator('body')).toContainText('Query executed OK');
 	const select = '/adminer/?pgsql=&username=ODBC&db=adminer_test&ns=public&select=composites&order[0]=id';
 	await goto(page, select);
-	await link(page, 'edit').click(); // the row is identified by the composite value, which has to be cast in the condition
+	await link(page, 'edit (1,x)').click(); // the row is identified by the composite value, which has to be cast in the condition
 	await expect(page.locator('[name="fields[val]"]')).toHaveValue('one');
 	await page.locator('[name="fields[val]"]').fill('uno');
 	await button(page, 'Save').click();
@@ -529,7 +529,7 @@ test('Procedures', async () => {
 	await button(page, 'Call').click();
 	await expect(page.locator('body')).toContainText('Routine has been called,');
 	await link(page, 'public').click();
-	await link(page, 'Alter').click();
+	await link(page, 'Alter insert_album').click();
 	await expect(page.locator('#fieldset-options')).toBeVisible(); // the characteristics are not default
 	await expect(page.locator('[name="options[SECURITY]"]')).toHaveValue('SECURITY DEFINER');
 	await page.locator('[name="drop"]').click();
@@ -634,7 +634,7 @@ test('Partitioned rows', async () => {
 	await expect(page.locator('body')).toContainText('Query executed OK');
 	const select = '/adminer/?pgsql=&username=ODBC&db=adminer_test&ns=public&select=parts&order[0]=id';
 	await goto(page, select);
-	await link(page, 'edit').click(); // the table has no unique key, so the row is identified by the ctid, which is unique only within a partition
+	await link(page, 'edit 1').click(); // the table has no unique key, so the row is identified by the ctid, which is unique only within a partition
 	await page.locator('[name="fields[val]"]').fill('uno');
 	await button(page, 'Save').click();
 	await expect(page.locator('body')).toContainText('Item has been updated.');

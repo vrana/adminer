@@ -102,7 +102,7 @@ test('Select', async () => {
 
 test('Update', async () => {
 	await goto(page, '/tests/elastic.php?elastic=localhost&username=ODBC&db=data&select=interprets');
-	await link(page, 'edit').click();
+	await link(page, /^edit /).click(); // named by the random _id
 	await page.locator('[name="fields[albums]"]').fill('1');
 	await button(page, 'Save').click();
 	await expect(page.locator('body')).toContainText('Item has been updated.');

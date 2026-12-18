@@ -491,7 +491,7 @@ test('Events', async () => {
 	await setValue(page, 'EVENT_DEFINITION', 'DELETE FROM albums WHERE interprets = 0');
 	await button(page, 'Save').click();
 	await expect(page.locator('body')).toContainText('Event has been created.');
-	await link(page, 'Alter').click();
+	await link(page, 'Alter no_albums').click();
 	await page.locator('[name="drop"]').click();
 	await expect(page.locator('body')).toContainText('Event has been dropped.');
 });
@@ -519,7 +519,7 @@ test('Procedures', async () => {
 	await button(page, 'Call').click();
 	await expect(page.locator('body')).toContainText('Routine has been called,');
 	await link(page, 'adminer_test').click();
-	await link(page, 'Alter').click();
+	await link(page, 'Alter insert_album').click();
 	await expect(page.locator('#fieldset-options')).toBeVisible(); // the characteristics are not default
 	await expect(page.locator('[name="options[DETERMINISTIC]"]')).toHaveValue('DETERMINISTIC');
 	await expect(page.locator('[name="options[SQL_DATA_ACCESS]"]')).toHaveValue('MODIFIES SQL DATA');

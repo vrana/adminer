@@ -420,7 +420,7 @@ test('Procedures', async () => {
 	await button(page, 'Call').click();
 	await expect(page.locator('body')).toContainText('Routine has been called,');
 	await link(page, 'public').click();
-	await link(page, 'Alter').click();
+	await link(page, 'Alter insert_album').click();
 	await page.locator('[name="drop"]').click();
 	await expect(page.locator('body')).toContainText('Routine has been dropped.');
 	await goto(page, '/adminer/?pgsql=localhost%3A26257&username=ODBC&db=adminer_test&ns=public&sql=DROP+PROCEDURE+%22insert_album%22');

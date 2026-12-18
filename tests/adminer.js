@@ -66,7 +66,7 @@ export async function goto(page, url) {
 
 /** Get the first link with the given text - Adminer prints some links both in the content and in the menu
 * @param {import('@playwright/test').Page} page
-* @param {string} text
+* @param {string|RegExp} text
 * @return {import('@playwright/test').Locator}
 */
 export function link(page, text) {
