@@ -997,15 +997,34 @@ function helpMouseover(text, side, event) {
 		helpClose();
 	} else if (window.jush && (!helpIgnore || this != target)) {
 		helpOpen = 1;
-		const help = qs('#help');
-		help.textContent = text;
-		jush.highlight_tag([help]);
-		alterClass(help, 'hidden');
-		const rect = target.getBoundingClientRect();
-		const body = document.documentElement;
-		help.style.top = (body.scrollTop + rect.top - (side ? (help.offsetHeight - target.offsetHeight) / 2 : help.offsetHeight)) + 'px';
-		help.style.left = (body.scrollLeft + rect.left - (side ? help.offsetWidth : (help.offsetWidth - target.offsetWidth) / 2)) + 'px';
+		helpShow(text, side, target, true);
 	}
+}
+
+/** Display text in the help box
+* @param {string} text
+* @param {number} side 1 to display on left side, 0 on top
+* @param {HTMLElement} target
+* @param {boolean} highlight whether the text is an SQL command
+*/
+function helpShow(text, side, target, highlight) {
+	const help = qs('#help');
+	help.textContent = text;
+	if (highlight) {
+		jush.highlight_tag([help]);
+	}
+	alterClass(help, 'hidden');
+	const rect = target.getBoundingClientRect();
+	const body = document.documentElement;
+	// the visible part of a page wider than the touch screen; unsupported in Chrome < 61, Safari < 13, Firefox < 91
+	const viewport = window.visualViewport || {offsetLeft: 0, offsetTop: 0, width: body.clientWidth};
+	let top = rect.top - (side ? (help.offsetHeight - target.offsetHeight) / 2 : help.offsetHeight);
+	if (top < viewport.offsetTop && !side) { // e.g. in the sticky table header
+		top = rect.bottom;
+	}
+	const left = rect.left - (side ? help.offsetWidth : (help.offsetWidth - target.offsetWidth) / 2);
+	help.style.top = (body.scrollTop + top) + 'px';
+	help.style.left = (body.scrollLeft + Math.max(viewport.offsetLeft, Math.min(left, viewport.offsetLeft + viewport.width - help.offsetWidth))) + 'px';
 }
 
 /** Display help with the hovered value
@@ -1044,4 +1063,51 @@ function helpKeep() {
 /** Close help */
 function helpClose() {
 	alterClass(qs('#help'), 'hidden', true);
+}
+
+
+
+let titleOpen; // element with the displayed title
+
+/** Display title of the tapped text, close it by another tap
+* @param {MouseEvent} event
+*/
+function titleClick(event) {
+	const target = event.target;
+	const el = !target.closest('a, input, select, textarea, label, button:not(.info)') // these handle the tap themselves
+		&& target.closest('span[title], abbr[title], p[title], tr[title], td[title], th[title], .info');
+	if (titleOpen) {
+		helpClose();
+	}
+	titleOpen = (el && el.title && el != titleOpen ? el : null);
+	if (titleOpen) {
+		helpShow(el.title, 0, (el.matches('tr') ? target : el), false); // target - the row can be wider than the screen
+	}
+}
+
+/** Add buttons displaying title of links, inputs and code (jush links it to the documentation) where the tap does something else */
+function titleButtons() {
+	for (const el of qsa('a span[title]:not([title=""]), code[title], input[name="auth[server]"]')) {
+		const control = el.closest('a') || el;
+		const next = control.nextElementSibling;
+		if (!next || !next.matches('.info')) { // not added by the previous call
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'link info'; // link - skins don't style it as a regular button
+			button.title = el.title;
+			button.setAttribute('aria-label', el.title); // the name would be the question mark from CSS otherwise
+			control.after(button);
+		}
+	}
+}
+
+if (matchMedia('(hover: none)').matches) { // touch devices don't display title
+	addEvent(document, 'click', titleClick);
+	// add the buttons already during parsing, they would move the displayed columns later
+	const titleObserver = new MutationObserver(titleButtons);
+	titleObserver.observe(document, {childList: true, subtree: true});
+	addEvent(document, 'DOMContentLoaded', () => {
+		titleObserver.disconnect();
+		titleButtons(); // disconnect() drops the undelivered changes
+	});
 }

@@ -15,6 +15,9 @@ a.text:hover, a.icon-copy:hover { text-decoration: none; }
 a.jush-help:hover { color: inherit; }
 button.link { font: inherit; padding: 0; border: 0; background: none; color: blue; cursor: pointer; }
 button.link:hover { color: red; text-decoration: underline; }
+button.link.info { position: relative; margin-inline-start: .4em; width: 1.3em; height: 1.3em; border-radius: 50%; font-size: 70%; text-decoration: none; color: var(--bg); background: #999; opacity: .6; }
+.info::before { content: "?"; }
+.info::after { content: ""; position: absolute; top: -8px; right: -8px; bottom: -8px; left: -8px; } /* to be easily tapped */
 h1 { font-size: 150%; margin: 0; padding: .8em .667em; border-bottom: 1px solid #999; font-weight: normal; color: #777; background: var(--dim); }
 h2 { font-size: 150%; margin: 0 0 20px; margin-inline-start: -18px; padding: .8em 1em; border-bottom: 1px solid var(--fg); font-weight: normal; background: var(--lit); }
 h2 .doc { float: right; position: sticky; right: 20px; }
@@ -133,7 +136,7 @@ td.check { text-align: end; } /* to display the checkboxes next to the data */
 #schema { margin-inline-start: 60px; position: relative; user-select: none; -webkit-user-select: none; }
 #schema .table { border: 1px solid silver; padding: 0 2px; cursor: move; position: absolute; box-sizing: border-box; }
 #schema .references { position: absolute; }
-#help { position: absolute; border: 1px solid #999; background: var(--dim); padding: 5px; font-family: monospace; z-index: 2; }
+#help { position: absolute; border: 1px solid #999; background: var(--dim); padding: 5px; font-family: monospace; z-index: 3; box-sizing: border-box; width: max-content; max-width: 90vw; white-space: pre-line; } /* z-index to cover the menu on small screens */
 
 /* inlined here and not in compile.php because otherwise the development version flickers a little bit when loading the images */
 .icon-plus { background-image: url(data:image/gif;base64,R0lGODlhEgASAIEAMe7u7gAAgJmZmQAAACH5BAEAAAEALAAAAAASABIAAQIhhI+py+0PTQjxzCopvm/6rykgCHGVGaFliLXuI8TyTMsFADs=); }
@@ -175,7 +178,12 @@ td.check { text-align: end; } /* to display the checkboxes next to the data */
 	.rtl #breadcrumb { left: auto !important; right: 48px; }
 }
 
+@media (hover: none) {
+	span[title], abbr[title], p[title], tr[title], td[title], th[title] { cursor: pointer; } /* iOS doesn't dispatch click on other elements */
+}
+
 @media print {
+	.info { display: none; }
 	#lang, #menu, .logout { display: none; }
 	#content { margin-inline-start: 1em; }
 	#breadcrumb { left: 1em; }

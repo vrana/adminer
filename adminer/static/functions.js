@@ -297,7 +297,7 @@ function tableClick(event) {
 	}
 	// dblclick undoes the check by the first click of the double click - the user is only selecting a word
 	let click = (event.type == 'dblclick' || getSelection().isCollapsed);
-	let el = event.target.closest('tr, table, a, input, textarea'); // the other elements handle the click themselves
+	let el = event.target.closest('tr, table, a, button, input, textarea'); // the other elements handle the click themselves
 	if (el && !el.matches('tr')) {
 		if (el.type != 'checkbox') {
 			return;
