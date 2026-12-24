@@ -1230,6 +1230,14 @@ class Adminer {
 		return true;
 	}
 
+	/** Change columns of the tables overview
+	* @param array{string, 1?: string, 2?: string}[] $columns [$key => [$title, $link, $link_title]], $title and $link_title are HTML, $link is a URL parameter, $key "Name" is the table name
+	* @return array{string, 1?: string, 2?: string}[]
+	*/
+	function tablesColumns(array $columns): array {
+		return $columns;
+	}
+
 	/** Print navigation after Adminer title
 	* @param string $missing can be "auth" if there is no database connection, "db" if there is no database selected, "ns" with invalid schema
 	*/

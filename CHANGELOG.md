@@ -1,5 +1,7 @@
 ## Adminer dev
 - Display tooltips on touch devices after tapping the text or the question mark
+### Plugins
+- Method tablesColumns() (bug #1405)
 
 ## Adminer 6.3.3 (released 2026-12-18)
 - Select: Sort only by functions offered by Adminer (GHSA-g5w4-6gc3-67v9)

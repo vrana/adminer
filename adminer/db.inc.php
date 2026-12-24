@@ -112,9 +112,10 @@ if (adminer()->homepage()) {
 			echo "<table class='nowrap checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 			echo '<thead><tr>';
 			echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly" title="' . lang('All') . '"' . on('click', 'formCheck', '^(tables|views)\[') . '>';
-			// without $order, the tables are sorted by name, except in SQLite and MongoDB which put the sqlite_ and system. tables last
-			echo '<th class="sticky"' . (!$order && !preg_match('~^(sqlite|mongo)$~', JUSH) ? " aria-sort='ascending'" : '') . '><a href="' . h(substr($me, 0, -1)) . '">' . lang('Table') . '</a>';
-			$columns = array("Engine" => array(lang('Engine') . doc_link(array('sql' => 'storage-engines.html'))));
+			$columns = array(
+				"Name" => (support("table") || support("indexes") ? array(lang('Table'), "table", lang('Show structure')) : array(lang('Table'))),
+				"Engine" => array(lang('Engine') . doc_link(array('sql' => 'storage-engines.html'))),
+			);
 			$collations = collations();
 			if ($collations) {
 				$columns["Collation"] = array(lang('Collation') . doc_link(array('sql' => 'charset-charsets.html', 'mariadb' => 'supported-character-sets-and-collations/')));
@@ -151,6 +152,11 @@ if (adminer()->homepage()) {
 					lang('Comment') . doc_link(array('sql' => 'show-table-status.html', 'pgsql' => 'functions-info.html#FUNCTIONS-INFO-COMMENT-TABLE', 'cockroach' => 'comment-on')),
 				);
 			}
+			$columns = adminer()->tablesColumns($columns);
+			$name_column = $columns["Name"];
+			unset($columns["Name"]); // printed separately, it is always the first column
+			// without $order, the tables are sorted by name, except in SQLite and MongoDB which put the sqlite_ and system. tables last
+			echo '<th class="sticky"' . (!$order && !preg_match('~^(sqlite|mongo)$~', JUSH) ? " aria-sort='ascending'" : '') . '><a href="' . h(substr($me, 0, -1)) . "\">$name_column[0]</a>";
 			$asc_columns = array('Engine', 'Collation', 'Comment'); // the other columns are sorted descending
 			foreach ($columns as $key => $column) {
 				echo "<th" . ($order == $key ? " aria-sort='" . (in_array($key, $asc_columns) ? "ascending" : "descending") . "'" : "")
@@ -174,16 +180,18 @@ if (adminer()->homepage()) {
 				$status = ($full ? $status : array('Engine' => $status));
 				$id = "table-" . ($i++);
 				echo '<tr><td class="hover">' . checkbox(($view ? "views[]" : "tables[]"), $name, in_array("$name", $tables_views, true), "", "", "", $id); // "$name" to check numeric table names
-				echo '<th class="sticky">' . (support("table") || support("indexes")
-					? "<a href='" . h(ME) . "table=" . url_escape($name) . "' title='" . lang('Show structure') . "' id='$id'>" . h($name) . '</a>'
+				echo '<th class="sticky">' . ($name_column[1]
+					? "<a href='" . h(ME . "$name_column[1]=") . url_escape($name) . "' title='$name_column[2]' id='$id'>" . h($name) . '</a>'
 					: h($name)
 				);
 				if ($view && !preg_match('~materialized~i', $status['Engine'])) {
 					$title = lang('View');
-					echo '<td colspan="' . (count($columns) - (support("comment") ? 2 : 1)) . '">'
+					echo '<td colspan="' . (count($columns) - ($columns["Rows"] ? 1 : 0) - ($columns["Comment"] ? 1 : 0)) . '">'
 						. (support("view") ? "<a href='" . h(ME) . "view=" . url_escape($name) . "' title='" . lang('Alter view') . "'>$title</a>" : $title);
-					echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "' title='" . lang('Select data') . "'>?</a>";
-					if (support("comment")) {
+					if ($columns["Rows"]) {
+						echo "<td align='right'><a href='" . h(ME) . "select=" . url_escape($name) . "' title='" . lang('Select data') . "'>?</a>";
+					}
+					if ($columns["Comment"]) {
 						echo '<td>' . h($status['Comment']);
 					}
 				} else {
@@ -207,8 +215,8 @@ if (adminer()->homepage()) {
 			}
 
 			echo "<tr><td class='hover'><th class='sticky'>" . lang('%d in total', count($tables_list));
-			echo "<td>" . h(JUSH == "sql" ? get_val("SELECT @@default_storage_engine") : "");
-			echo ($collations ? "<td>" . h(db_collation(DB, $collations)) : '');
+			echo ($columns["Engine"] ? "<td>" . h(JUSH == "sql" ? get_val("SELECT @@default_storage_engine") : "") : "");
+			echo ($columns["Collation"] ? "<td>" . h(db_collation(DB, $collations)) : '');
 			if ($full && function_exists('Adminer\db_status')) {
 				$sums = db_status();
 			}

@@ -15,8 +15,16 @@ if (adminer()->homepage()) {
 	echo "<table class='nowrap checkable odds'" . on('click', 'tableClick') . on('dblclick', 'tableClick') . ">\n";
 	echo '<thead><tr>';
 	echo '<td class="hover"><input id="check-all" type="checkbox" class="jsonly"' . on('click', 'formCheck', '^tables\[') . '>';
-	echo '<th>' . lang('Table');
-	echo '<th>' . lang('Rows');
+	$columns = adminer()->tablesColumns(array(
+		"Name" => array(lang('Table'), "select", lang('Select data')),
+		"Rows" => array(lang('Rows'), "edit", lang('New item')),
+	));
+	$name_column = $columns["Name"];
+	unset($columns["Name"]); // printed separately, it is always the first column
+	echo "<th>$name_column[0]";
+	foreach ($columns as $column) {
+		echo "<th>$column[0]";
+	}
 	echo "<tbody>\n";
 
 	$i = 0;
@@ -25,8 +33,11 @@ if (adminer()->homepage()) {
 		if ($name != "" && ($filter == "" || stripos("$table", $filter) !== false || stripos($name, h($filter)) !== false)) {
 			$id = "table-" . ($i++);
 			echo '<tr><td class="hover">' . checkbox("tables[]", $table, in_array($table, (array) $_POST["tables"], true), "", "", "", $id);
-			echo "<th><a href='" . h(ME) . 'select=' . url_escape($table) . "' id='$id'>$name</a>";
-			echo "<td align='right'><a href='" . h(ME . "edit=") . url_escape($table) . "'>" . format_status($row, "Rows") . "</a>";
+			echo "<th>" . ($name_column[1] ? "<a href='" . h(ME . "$name_column[1]=") . url_escape($table) . "' title='$name_column[2]' id='$id'>$name</a>" : $name);
+			foreach ($columns as $key => $column) {
+				$val = format_status($row, $key);
+				echo "<td align='right'>" . ($column[1] ? "<a href='" . h(ME . "$column[1]=") . url_escape($table) . "' title='$column[2]'>$val</a>" : $val);
+			}
 		}
 	}
 
