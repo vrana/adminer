@@ -2,9 +2,7 @@
 namespace Adminer;
 
 $line_comment = driver()->lineComment();
-// MySQL and MariaDB execute the content of /*! */, only MariaDB of /*M! */; \z - the rest can be in the next chunk of the file
-$comment = '/\*' . (JUSH == "sql" ? '(?!' . (connection()->flavor == 'maria' ? 'M?' : '') . '(?:!|\z))' : '');
-$space = "(?:\\s|\xEF\xBB\xBF|$comment" . "[\s\S]*?\\*/|(?:$line_comment)[^\n]*\n?|--\r?\n)"; // BOM - SQLite skips it
+$space = "(?:\\s|\xEF\xBB\xBF|" . driver()->blockComment() . "[\s\S]*?\\*/|(?:$line_comment)[^\n]*\n?|--\r?\n)"; // BOM - SQLite skips it
 // PHP doesn't support setting SQLITE_LIMIT_ATTACHED; SQLite skips empty statements, a leading ; is possible with DELIMITER
 $sqlite_attach = "~^(?:$space|;)*+(ATTACH|VACUUM\\b.*\\bINTO)\\b~is";
 
@@ -174,9 +172,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 		}
 		$commands = 0;
 		$errors = array();
-		$parse = '[\'"' . (JUSH == "sql" || JUSH == "clickhouse" ? '`' : (JUSH == "sqlite" ? '`[' : (JUSH == "mssql" ? '[' : ''))) . ']'
-			. "|$comment|$line_comment|\$" . (JUSH == "pgsql" ? '|\$([a-zA-Z]\w*)?\$' : '')
-		;
+		$quote_start = driver()->quoteStart();
 		$total_start = microtime(true);
 
 		while ($query != "") {
@@ -193,7 +189,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 				$meta = true;
 				$offset = strlen($match[0]);
 			} else {
-				preg_match("($delimiter\\s*|$parse)", $query, $match, PREG_OFFSET_CAPTURE, $offset); // always matches
+				preg_match("($delimiter\\s*|$quote_start|\$)", $query, $match, PREG_OFFSET_CAPTURE, $offset); // always matches
 				list($found, $pos) = $match[0];
 				if (!$found && $fp && !feof($fp)) {
 					$query .= fread($fp, 1e5);
@@ -204,22 +200,14 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 					$offset = $pos + strlen($found);
 
 					if ($found && !preg_match("(^$delimiter)", $found)) { // find matching quote or comment end
-						$c_style_escapes = driver()->hasCStyleEscapes() || (JUSH == "pgsql" && ($pos > 0 && strtolower($query[$pos - 1]) == "e"));
-
-						$pattern =
-							($found == '/*' ? '\*/' :
-							($found == '[' ? (JUSH == "mssql" ? ']]|](?!\z)' : ']') : // \z - the second ] can be in the next chunk of the file
-							(preg_match("~^(?:$line_comment)~", $found) ? "\n" :
-							preg_quote($found) . ($c_style_escapes && (JUSH != "sql" || $found != '`') ? '|\\\\.' : '')))) // \ is an ordinary character in `` in MySQL
-						;
-
-						while (preg_match("($pattern|\$)s", $query, $match, PREG_OFFSET_CAPTURE, $offset)) {
+						$quote_end = driver()->quoteEnd($found);
+						while (preg_match("($quote_end|\$)s", $query, $match, PREG_OFFSET_CAPTURE, $offset)) {
 							$s = $match[0][0];
 							if (!$s && $fp && !feof($fp)) {
 								$query .= fread($fp, 1e5);
 							} else {
 								$offset = $match[0][1] + strlen($s);
-								if (!$s || ($s[0] != "\\" && $s != "]]")) {
+								if (!$match[1]) { // not an escape sequence
 									break;
 								}
 							}

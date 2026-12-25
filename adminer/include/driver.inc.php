@@ -366,6 +366,24 @@ abstract class SqlDriver {
 		return "--";
 	}
 
+	/** Get regular expression matching the start of a block comment ignored by the server */
+	function blockComment(): string {
+		return '/\*';
+	}
+
+	/** Get regular expression matching the start of a comment or a quoted string or identifier */
+	function quoteStart(): string {
+		return "['\"]|" . $this->blockComment() . "|" . $this->lineComment();
+	}
+
+	/** Get regular expression matching the end of what quoteStart() found, with escape sequences in the first group */
+	function quoteEnd(string $start): string {
+		return ($start == '/*' ? '\*/'
+			: (preg_match("(^" . $this->lineComment() . ")", $start) ? "\n"
+			: preg_quote($start) . ($this->hasCStyleEscapes() ? '|(\\\\.)' : '')))
+		;
+	}
+
 	/** Get supported engines
 	* @return list<string>
 	*/

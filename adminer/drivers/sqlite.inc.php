@@ -234,6 +234,14 @@ if (isset($_GET["sqlite"])) {
 			return $engine != "" && !in_array($engine, array_merge(array("view"), $this->engines()));
 		}
 
+		function quoteStart(): string {
+			return "[`[]|" . parent::quoteStart();
+		}
+
+		function quoteEnd(string $start): string {
+			return ($start == '[' ? ']' : parent::quoteEnd($start));
+		}
+
 		function supportsIndex(array $table_status): bool {
 			return !is_view($table_status) && !$this->isVirtual($table_status); // CREATE INDEX is rejected on a virtual table
 		}

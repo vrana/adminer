@@ -539,6 +539,14 @@ ORDER BY c.relname, a.attnum", $this->conn);
 			return $c_style;
 		}
 
+		function quoteStart(): string {
+			return "(?<![\\w\$\x80-\xFF])[eE]'|\\\$(?:[a-zA-Z]\\w*)?\\\$|" . parent::quoteStart();
+		}
+
+		function quoteEnd(string $start): string {
+			return (preg_match("~^e'~i", $start) ? "'|(\\\\.)" : parent::quoteEnd($start));
+		}
+
 		function hasEstimatedRows(): bool {
 			return true; // EXPLAIN
 		}

@@ -218,6 +218,10 @@ if (isset($_GET["clickhouse"])) {
 			return true;
 		}
 
+		function quoteStart(): string {
+			return "`|" . parent::quoteStart();
+		}
+
 		function supportsAlterIndex(array $table_status): bool {
 			return false; // indexes are listed for information only, altering them requires ClickHouse specific syntax
 		}

@@ -524,6 +524,19 @@ if (!defined('Adminer\DRIVER')) {
 			return "#|-- "; // MySQL requires a space after --
 		}
 
+		function blockComment(): string {
+			// the server executes the content of /*! */, only MariaDB of /*M! */; \z - the rest can be in the next chunk of the file
+			return '/\*(?!' . ($this->conn->flavor == 'maria' ? 'M?' : '') . '(?:!|\z))';
+		}
+
+		function quoteStart(): string {
+			return "`|" . parent::quoteStart();
+		}
+
+		function quoteEnd(string $start): string {
+			return ($start == '`' ? '`' : parent::quoteEnd($start)); // \ is an ordinary character in ``
+		}
+
 		function engines(): array {
 			$return = array();
 			foreach (get_rows("SHOW ENGINES") as $row) {

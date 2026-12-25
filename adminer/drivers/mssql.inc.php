@@ -530,6 +530,14 @@ if (isset($_GET["mssql"])) {
 			}
 		}
 
+		function quoteStart(): string {
+			return '\[|' . parent::quoteStart();
+		}
+
+		function quoteEnd(string $start): string {
+			return ($start == '[' ? '(]])|](?!\z)' : parent::quoteEnd($start)); // \z - the second ] can be in the next chunk of the file
+		}
+
 		function isSystem(string $db, string $schema = ""): bool {
 			return ($schema != ""
 				// the fixed schemas present in every database, dbo is the default user schema
