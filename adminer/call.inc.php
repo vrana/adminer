@@ -66,6 +66,8 @@ if (!$error && $_POST) {
 			$result = connection()->store_result();
 			if (is_object($result)) {
 				print_select_result($result, $connection2);
+			} elseif (connection()->error) {
+				echo "<p class='error'>" . adminer()->error() . "\n";
 			} else {
 				echo "<p class='message'>" . lang('Routine has been called, %d row(s) affected.', $affected)
 					. " <span class='time'>" . @date("H:i:s") . "</span>\n" // @ - time zone may be not set

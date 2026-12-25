@@ -279,10 +279,6 @@ if (isset($_GET["oracle"])) {
 			return strtolower(parent::typeName($field)); // OCI8 and PDO_OCI report the type names in upper case
 		}
 
-		function hasCStyleEscapes(): bool {
-			return true;
-		}
-
 		function errorLine(string $query): int {
 			$offset = (isset($this->conn->error_offset) ? $this->conn->error_offset : 0); // only OCI8 reports it
 			return ($offset ? substr_count($query, "\n", 0, min($offset, strlen($query))) + 1 : 0);

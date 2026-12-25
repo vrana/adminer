@@ -2,7 +2,9 @@
 namespace Adminer;
 
 $line_comment = driver()->lineComment();
-$space = "(?:\\s|\xEF\xBB\xBF|/\\*[\s\S]*?\\*/|(?:$line_comment)[^\n]*\n?|--\r?\n)"; // BOM - SQLite skips it
+// MySQL and MariaDB execute the content of /*! */, only MariaDB of /*M! */; \z - the rest can be in the next chunk of the file
+$comment = '/\*' . (JUSH == "sql" ? '(?!' . (connection()->flavor == 'maria' ? 'M?' : '') . '(?:!|\z))' : '');
+$space = "(?:\\s|\xEF\xBB\xBF|$comment" . "[\s\S]*?\\*/|(?:$line_comment)[^\n]*\n?|--\r?\n)"; // BOM - SQLite skips it
 // PHP doesn't support setting SQLITE_LIMIT_ATTACHED; SQLite skips empty statements, a leading ; is possible with DELIMITER
 $sqlite_attach = "~^(?:$space|;)*+(ATTACH|VACUUM\\b.*\\bINTO)\\b~is";
 
@@ -172,7 +174,9 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 		}
 		$commands = 0;
 		$errors = array();
-		$parse = '[\'"' . (JUSH == "sql" ? '`' : (JUSH == "sqlite" ? '`[' : (JUSH == "mssql" ? '[' : ''))) . ']|/\*|' . $line_comment . '|$' . (JUSH == "pgsql" ? '|\$([a-zA-Z]\w*)?\$' : '');
+		$parse = '[\'"' . (JUSH == "sql" || JUSH == "clickhouse" ? '`' : (JUSH == "sqlite" ? '`[' : (JUSH == "mssql" ? '[' : ''))) . ']'
+			. "|$comment|$line_comment|\$" . (JUSH == "pgsql" ? '|\$([a-zA-Z]\w*)?\$' : '')
+		;
 		$total_start = microtime(true);
 
 		while ($query != "") {
@@ -204,9 +208,9 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 
 						$pattern =
 							($found == '/*' ? '\*/' :
-							($found == '[' ? ']' :
+							($found == '[' ? (JUSH == "mssql" ? ']]|](?!\z)' : ']') : // \z - the second ] can be in the next chunk of the file
 							(preg_match("~^(?:$line_comment)~", $found) ? "\n" :
-							preg_quote($found) . ($c_style_escapes ? '|\\\\.' : ''))))
+							preg_quote($found) . ($c_style_escapes && (JUSH != "sql" || $found != '`') ? '|\\\\.' : '')))) // \ is an ordinary character in `` in MySQL
 						;
 
 						while (preg_match("($pattern|\$)s", $query, $match, PREG_OFFSET_CAPTURE, $offset)) {
@@ -215,7 +219,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 								$query .= fread($fp, 1e5);
 							} else {
 								$offset = $match[0][1] + strlen($s);
-								if (!$s || $s[0] != "\\") {
+								if (!$s || ($s[0] != "\\" && $s != "]]")) {
 									break;
 								}
 							}
@@ -233,7 +237,7 @@ if (!$error && $_POST && !(isset($_GET["import"]) && adminer()->importProcess())
 							$meta = false;
 						}
 						$code = "<code class='jush-" . JUSH . "'>" . adminer()->sqlCommandQuery($q) . "</code>";
-						if (preg_match("~^$space*+\$~", $q) && !preg_match('~/\*M?!~', $q)) { // non-executable comment
+						if (preg_match("~^$space*+\$~", $q)) { // non-executable comment
 							echo ($_POST["only_errors"] ? "" : "<pre>$code</pre>\n");
 							continue;
 						}

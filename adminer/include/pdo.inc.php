@@ -76,7 +76,15 @@ if (extension_loaded('pdo')) {
 				return false;
 			}
 			$result->_offset = 0;
-			return @$result->nextRowset(); // @ - PDO_PgSQL doesn't support it
+			$return = @$result->nextRowset(); // @ - PDO_PgSQL doesn't support it
+			list(, $errno, $error) = $result->errorInfo();
+			if (!$return && $error != "") { // empty if there are no more results
+				$this->errno = $errno;
+				$this->error = $error;
+				$this->multi = false; // report the error in the next iteration and stop there
+				return true;
+			}
+			return $return;
 		}
 
 		function inTransaction(): bool {

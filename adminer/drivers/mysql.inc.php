@@ -75,7 +75,8 @@ if (!defined('Adminer\DRIVER')) {
 			}
 
 			function next_result() {
-				return self::more_results() && parent::next_result(); // triggers E_STRICT on PHP < 7.4 otherwise
+				// more_results() - triggers E_STRICT on PHP < 7.4 otherwise; errno - report the error in the next iteration and stop there
+				return self::more_results() && (parent::next_result() || $this->errno);
 			}
 
 			function quote(string $string): string {

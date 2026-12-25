@@ -354,10 +354,11 @@ test('SQL file import', async () => {
 		name: 'test.sql',
 		mimeType: 'application/sql',
 		buffer: Buffer.from("INSERT INTO interprets (name) VALUES ('Karel');\n"
-			+ "DELIMITER ;;\nUPDATE interprets SET name = 'Karel Gott' WHERE name = 'Karel';;\nDELIMITER ;\n"),
+			+ "DELIMITER ;;\nUPDATE interprets SET name = 'Karel Gott' WHERE name = 'Karel';;\nDELIMITER ;\n"
+			+ "CREATE TABLE [x]]'] (n text);\nINSERT INTO [x]]'] VALUES ('x ; SELECT 1 ');\nDROP TABLE [x]]'];\n"),
 	});
 	await button(page, 'Execute').click();
-	await expect(page.locator('body')).toContainText('2 queries executed OK.');
+	await expect(page.locator('body')).toContainText('5 queries executed OK.');
 	await goto(page, '/adminer/?mssql=&username=ODBC&db=adminer_test&ns=dbo&sql='
 		+ encodeURIComponent('SELECT * FROM interprets'));
 	await page.locator('[name="limit"]').fill('10'); // without a limit, the export is done by JavaScript from the printed table

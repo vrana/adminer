@@ -414,10 +414,11 @@ test('SQL file import', async () => {
 		mimeType: 'application/sql',
 		buffer: Buffer.from("INSERT INTO interprets (name) VALUES ('Karel Gott');\n"
 			+ 'DELIMITER ;;\nCREATE PROCEDURE bulk_test_proc() BEGIN SELECT 1; END;;\nDELIMITER ;\n'
-			+ 'DROP PROCEDURE bulk_test_proc;\n'),
+			+ 'DROP PROCEDURE bulk_test_proc;\n'
+			+ "CREATE TABLE `x\\` (n text);\nINSERT INTO `x\\` VALUES ('x` ; SELECT 1 ');\n/*!40000 ALTER TABLE `x\\` COMMENT '*/' */;\nDROP TABLE `x\\`;\n"),
 	});
 	await button(page, 'Execute').click();
-	await expect(page.locator('body')).toContainText('test.sql: 3 queries executed OK.');
+	await expect(page.locator('body')).toContainText('test.sql: 7 queries executed OK.');
 	await goto(page, '/adminer/?username=ODBC&db=adminer_test&sql=' + encodeURIComponent('SELECT * FROM interprets'));
 	await page.locator('[name="limit"]').fill('10'); // without a limit, the export is done by JavaScript from the printed table
 	await button(page, 'Execute').click();

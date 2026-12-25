@@ -1,5 +1,6 @@
 ## Adminer dev
 - Display tooltips on touch devices after tapping the text or the question mark
+- SQL command, Import: Fix splitting queries (GHSA-g58q-jvwr-x3pg)
 - PostgreSQL PDO: Disallow NUL in the database name (GHSA-ppcf-545x-q33p)
 ### Plugins
 - Method tablesColumns() (bug #1405)
