@@ -1,4 +1,4 @@
-## Adminer dev
+## Adminer 6.3.4 (released 2026-12-25)
 - Display tooltips on touch devices after tapping the text or the question mark
 - SQL command, Import: Fix splitting queries (GHSA-g58q-jvwr-x3pg)
 - PostgreSQL PDO: Disallow NUL in the database name (GHSA-ppcf-545x-q33p)
