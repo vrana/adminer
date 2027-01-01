@@ -35,8 +35,8 @@
         "ext-session": "*"
     },
     "require-dev": {
-        "squizlabs/php_codesniffer": "4.0.4",
-        "slevomat/coding-standard": "8.32.0",
+        "squizlabs/php_codesniffer": "4.0.5",
+        "slevomat/coding-standard": "8.32.1",
         "phpcompatibility/php-compatibility": "dev-develop#e006d5f",
         "phpstan/phpstan": "2.4.1",
         "phpstan/phpstan-strict-rules": "2.1.3"

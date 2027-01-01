@@ -4,7 +4,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
-    "@stylistic/eslint-plugin": "6.1.1",
+    "@stylistic/eslint-plugin": "6.1.2",
     "eslint": "10.17.0",
     "globals": "17.15.1"
   }
