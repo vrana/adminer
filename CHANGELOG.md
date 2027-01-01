@@ -1,4 +1,4 @@
-## Adminer dev
+## Adminer 6.3.5 (released 2027-01-01)
 - Display a countdown to an announced security release
 
 ## Adminer 6.3.4 (released 2026-12-25)
