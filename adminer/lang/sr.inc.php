@@ -334,6 +334,7 @@ Lang::$translations = array(
 	'Use the %s <a%s>plugin</a> if Adminer runs behind a reverse proxy.' => 'Користите <a%2$s>додатак</a> %1$s ако Adminer ради иза обрнутог проксија.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Хвала што користите Adminer, размислите о <a%s>донацији</a>.',
 	'Donate' => 'Донирајте', // Claude Opus 5.5
+	'Security release' => 'Безбедносно издање', // Claude Opus 5.6
 	'Master password expired. <a href="https://www.adminer.org/en/extension/"%s>Implement</a> the %s method to make it permanent.' => 'Главна лозинка је истекла. <a href="https://www.adminer.org/en/extension/"%s>Имплементирајте</a> методу %s да бисте је учинили трајном.',
 	'The action will be performed after successful login with the same credentials.' => 'Радња ће бити извршена након успешне пријаве са истим подацима.',
 	'Invalid server.' => 'Неважећи сервер.',

@@ -346,6 +346,7 @@ Lang::$translations = array(
 	'Adminer does not support accessing a database without a password.' => 'Adminer не поддържа достъп до база данни без парола.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Благодарим ви, че използвате Adminer, помислете за <a%s>дарение</a>.',
 	'Donate' => 'Дарете', // Claude Opus 5.5
+	'Security release' => 'Издание за сигурност', // Claude Opus 5.6
 	'The action will be performed after successful login with the same credentials.' => 'Действието ще бъде извършено след успешно влизане със същите данни.',
 	'Invalid server.' => 'Невалиден сървър.',
 	'Connecting to privileged ports is not allowed.' => 'Свързването към привилегировани портове не е разрешено.',

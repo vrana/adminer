@@ -306,6 +306,7 @@ Lang::$translations = array(
 	'Use the %s <a%s>plugin</a> if Adminer runs behind a reverse proxy.' => 'Brug <a%2$s>pluginet</a> %1$s, hvis Adminer kører bag en omvendt proxy.', // Claude Opus 5
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Tak fordi du bruger Adminer, overvej at <a%s>donere</a>.', // Claude Fable 5
 	'Donate' => 'Donér', // Claude Opus 5.5
+	'Security release' => 'Sikkerhedsudgivelse', // Claude Opus 5.6
 	'The action will be performed after successful login with the same credentials.' => 'Handlingen udføres efter vellykket login med de samme loginoplysninger.', // Claude Fable 5
 	'Invalid server.' => 'Ugyldig server.', // Claude Fable 5
 	'Connecting to privileged ports is not allowed.' => 'Forbindelse til privilegerede porte er ikke tilladt.', // Claude Fable 5

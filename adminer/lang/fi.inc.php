@@ -327,6 +327,7 @@ Lang::$translations = array(
 
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Kiitos, kun käytät Admineriä, voit <a%s>tehdä lahjoituksen tästä</a>.',
 	'Donate' => 'Lahjoita', // Claude Opus 5.5
+	'Security release' => 'Tietoturvajulkaisu', // Claude Opus 5.6
 	'Drop %s?' => 'Poistetaanko %s?',
 	'overwrite' => 'kirjoittaen päälle',
 	'DB' => 'TK',

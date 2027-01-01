@@ -330,6 +330,7 @@ Lang::$translations = array(
 	'Full table scan' => 'Escaneo de la tabla completa',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Gracias por usar Adminer, considere <a%s>hacer una donación</a>.',
 	'Donate' => 'Donar', // Claude Opus 5.5
+	'Security release' => 'Versión de seguridad', // Claude Opus 5.6
 	'Invalid server.' => 'Servidor no válido.',
 	'Size' => 'Tamaño',
 	'Compute' => 'Calcular',

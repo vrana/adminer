@@ -6,6 +6,7 @@ Lang::$translations = array(
 	'Logout successful.' => 'Abmeldung erfolgreich.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Danke, dass Sie Adminer genutzt haben. <a%s>Spenden willkommen!</a>.',
 	'Donate' => 'Spenden', // Claude Opus 5.5
+	'Security release' => 'Sicherheitsupdate', // Claude Opus 5.6
 	'Invalid credentials.' => 'Ungültige Anmelde-Informationen.',
 	'Server' => 'Server',
 	'Username' => 'Benutzer',

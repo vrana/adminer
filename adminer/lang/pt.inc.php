@@ -299,6 +299,7 @@ Lang::$translations = array(
 	'Use the %s <a%s>plugin</a> if Adminer runs behind a reverse proxy.' => 'Utilize o <a%2$s>plugin</a> %1$s se o Adminer for executado atrás de um proxy inverso.', // Claude Opus 5
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Obrigado por usar o Adminer, considere <a%s>fazer um donativo</a>.', // Claude Fable 5
 	'Donate' => 'Doar', // Claude Opus 5.5
+	'Security release' => 'Versão de segurança', // Claude Opus 5.6
 	'Master password expired. <a href="https://www.adminer.org/en/extension/"%s>Implement</a> the %s method to make it permanent.' => 'A senha mestra expirou. <a href="https://www.adminer.org/en/extension/"%s>Implemente</a> o método %s para a tornar permanente.', // Claude Fable 5
 	'The action will be performed after successful login with the same credentials.' => 'A ação será realizada após iniciar sessão com êxito com as mesmas credenciais.', // Claude Fable 5
 	'Invalid server.' => 'Servidor inválido.', // Claude Fable 5

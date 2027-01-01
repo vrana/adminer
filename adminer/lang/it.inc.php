@@ -328,6 +328,7 @@ Lang::$translations = array(
 	'hostname[:port] or :socket' => 'hostname[:port] o :socket',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Grazie per aver usato Adminer, considera una <a%s>donazione</a>.',
 	'Donate' => 'Dona', // Claude Opus 5.5
+	'Security release' => 'Versione di sicurezza', // Claude Opus 5.6
 	'Invalid server.' => 'Server non valido.',
 	'Loaded plugins' => 'Plugin caricati',
 	'screenshot' => 'screenshot',

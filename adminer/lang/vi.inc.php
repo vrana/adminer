@@ -338,6 +338,7 @@ Lang::$translations = array(
 	'Default value' => 'Giá trị mặc định', // Claude Fable 5
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Cảm ơn bạn đã sử dụng Adminer, hãy cân nhắc <a%s>quyên góp</a>.', // Claude Fable 5
 	'Donate' => 'Ủng hộ', // Claude Opus 5.5
+	'Security release' => 'Bản phát hành bảo mật', // Claude Opus 5.6
 	'The action will be performed after successful login with the same credentials.' => 'Hành động sẽ được thực hiện sau khi đăng nhập thành công với cùng thông tin đăng nhập.', // Claude Fable 5
 	'Invalid server.' => 'Máy chủ không hợp lệ.', // Claude Fable 5
 	'Connecting to privileged ports is not allowed.' => 'Không được phép kết nối đến các cổng đặc quyền.', // Claude Fable 5

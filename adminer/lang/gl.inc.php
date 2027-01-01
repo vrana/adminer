@@ -314,6 +314,7 @@ Lang::$translations = array(
 	'Adminer does not support accessing a database without a password.' => 'Adminer non permite acceder a unha base de datos sen contrasinal.', // Claude Fable 5
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Grazas por usar Adminer, considere <a%s>facer unha doazón</a>.', // Claude Fable 5
 	'Donate' => 'Doar', // Claude Opus 5.5
+	'Security release' => 'Versión de seguridade', // Claude Opus 5.6
 	'The action will be performed after successful login with the same credentials.' => 'A acción realizarase despois de iniciar sesión correctamente coas mesmas credenciais.', // Claude Fable 5
 	'Invalid server.' => 'Servidor non válido.', // Claude Fable 5
 	'Connecting to privileged ports is not allowed.' => 'Non se permite conectar a portos privilexiados.', // Claude Fable 5

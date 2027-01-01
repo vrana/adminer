@@ -13,6 +13,7 @@ Lang::$translations = array(
 	'Logout successful.' => 'Du är nu utloggad.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Tack för att du använder Adminer, vänligen fundera över att <a%s>donera</a>.',
 	'Donate' => 'Donera', // Claude Opus 5.5
+	'Security release' => 'Säkerhetsutgåva', // Claude Opus 5.6
 	'Invalid credentials.' => 'Ogiltiga inloggningsuppgifter.',
 	'There is a space in the entered password, which might be the cause.' => 'Det finns ett mellanslag i lösenordet, vilket kan vara anledningen.',
 	'Adminer does not support accessing a database without a password.' => 'Adminer tillåter inte att ansluta till en databas utan lösenord.',

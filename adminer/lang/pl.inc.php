@@ -13,6 +13,7 @@ Lang::$translations = array(
 	'Logout successful.' => 'Wylogowano pomyślnie.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Dziękujemy za używanie Adminera, rozważ <a%s>dotację</a>.',
 	'Donate' => 'Wesprzyj', // Claude Opus 5.5
+	'Security release' => 'Wydanie bezpieczeństwa', // Claude Opus 5.6
 	'hostname[:port] or :socket' => 'hostname[:port] lub :socket',
 	'Invalid server.' => 'Nieprawidłowy serwer.',
 	'Invalid credentials.' => 'Nieprawidłowe dane logowania.',
