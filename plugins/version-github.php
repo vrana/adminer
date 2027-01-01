@@ -14,11 +14,21 @@ class AdminerVersionGithub extends Adminer\Plugin {
 verifyVersion = () => {
 	// dummy value to prevent repeated verifications after AJAX failure
 	cookie('adminer_version=0', 1);
-	ajax('https://api.github.com/repos/vrana/adminer/releases/latest', request => {
-		const response = JSON.parse(request.responseText);
-		const version = response.tag_name.replace(/^v/, '');
+	// releases/latest would leave out the pre-releases announcing a security release
+	ajax('https://api.github.com/repos/vrana/adminer/releases?per_page=10', request => {
+		const releases = JSON.parse(request.responseText);
+		const version = releases.find(release => !release.prerelease).tag_name.replace(/^v/, '');
+		let next;
+		for (const release of releases) {
+			// the tag is created by announce.php in the release scripts, the time is in UTC
+			const match = /^announcement-(\d{4})-(\d\d)-(\d\d)-(\d\d)(\d\d)$/.exec(release.tag_name);
+			if (match && release.prerelease) {
+				next = Date.UTC(match[1], match[2] - 1, match[3], match[4], match[5]) / 1000;
+				break;
+			}
+		}
 		// we don't display the version here because we don't have version_compare(); design.inc.php will display it on the next load
-		cookie('adminer_version=' + version, 1);
+		versionCookies(version, next);
 	}, null, null);
 };
 </script>
@@ -26,7 +36,7 @@ verifyVersion = () => {
 	}
 
 	function csp(&$csp) {
-		$csp[0]["connect-src"] .= " https://api.github.com/repos/vrana/adminer/releases/latest";
+		$csp[0]["connect-src"] .= " https://api.github.com/repos/vrana/adminer/releases";
 	}
 
 	protected $translations = array(

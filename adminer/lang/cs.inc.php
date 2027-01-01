@@ -13,6 +13,7 @@ Lang::$translations = array(
 	'Logout successful.' => 'Odhlášení proběhlo v pořádku.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Díky za použití Admineru, <a%s>přispějte</a> na vývoj.',
 	'Donate' => 'Přispět',
+	'Security release' => 'Bezpečnostní vydání',
 	'hostname[:port] or :socket' => 'hostname[:port] nebo :socket',
 	'Invalid server.' => 'Neplatný server.',
 	'Invalid credentials.' => 'Neplatné přihlašovací údaje.',

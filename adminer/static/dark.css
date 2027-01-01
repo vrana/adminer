@@ -42,7 +42,7 @@ input.required, input.maxlength, textarea.maxlength { box-shadow: 1px 1px 1px re
 #menu { border-color: #a3bdd3; }
 #menu p, #logins, #tables { border-color: #326b9c; }
 #h1 { color: #ffddbf; }
-#version, .plugins .update { color: #d2b397; }
+#version, #next-release, .plugins .update { color: #d2b397; }
 #schema .table { border-color: #2a5c8a; }
 #help { border-color: #777; background: var(--lit); }
 #schema div.table a { color: #6ba4d6; }

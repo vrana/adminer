@@ -717,7 +717,7 @@ ORDER BY ORDINAL_POSITION", null, "") as $row
 		echo "<h1>" . adminer()->name() . " <span class='version'>" . VERSION;
 		$new_version = $_COOKIE["adminer_version"];
 		$version = (version_compare(VERSION, $new_version) < 0 ? h($new_version) : "") . version_iframe();
-		echo " <a href='https://www.adminer.org/editor/#download'" . target_blank() . " id='version'" . ($version ? "" : " hidden") . ">$version</a>";
+		echo " <a href='https://www.adminer.org/editor/#download'" . target_blank() . " id='version'" . ($version ? "" : " hidden") . ">$version</a>" . next_release();
 		echo "</span></h1>\n";
 		switch_lang();
 		if ($missing == "auth") {

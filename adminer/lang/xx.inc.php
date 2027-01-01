@@ -13,6 +13,7 @@ Lang::$translations = array(
 	'Logout successful.' => 'Xx.',
 	'Thanks for using Adminer. Consider <a%s>donating</a>.' => 'Xx <a%s>xx</a>.',
 	'Donate' => 'Xx',
+	'Security release' => 'Xx',
 	'hostname[:port] or :socket' => 'xx',
 	'Invalid server.' => 'Xx.',
 	'Invalid credentials.' => 'Xx.',

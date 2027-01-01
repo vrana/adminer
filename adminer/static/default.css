@@ -130,7 +130,7 @@ td.check { text-align: end; } /* to display the checkboxes next to the data */
 #ajaxstatus.sticky { position: sticky; top: 0; left: 0; z-index: 2; max-height: 40vh; overflow: auto; } /* z-index to cover the sticky thead, max-height to not cover the whole screen by a long error */
 #logo { vertical-align: baseline; margin-bottom: -3px; }
 #h1 { color: #777; text-decoration: none; font-style: italic; }
-#version, .plugins .update { color: red; }
+#version, #next-release, .plugins .update { color: red; }
 #donation { color: red; text-decoration: none; }
 #version iframe { pointer-events: none; border: 0; width: 7ex; height: 1.25em; vertical-align: text-bottom; }
 #schema { margin-inline-start: 60px; position: relative; user-select: none; -webkit-user-select: none; }

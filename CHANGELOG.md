@@ -1,4 +1,5 @@
 ## Adminer dev
+- Display a countdown to an announced security release
 
 ## Adminer 6.3.4 (released 2026-12-25)
 - Display tooltips on touch devices after tapping the text or the question mark

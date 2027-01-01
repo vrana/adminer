@@ -133,17 +133,28 @@ function formData(form, submitter, defaults) {
 
 /** Set permanent cookie
 * @param {string} assign
-* @param {number} days
+* @param {number} days can be fractional
 */
 function cookie(assign, days) {
 	const date = new Date();
-	date.setDate(date.getDate() + days);
+	date.setTime(date.getTime() + days * 864e5); // 864e5 - 1 day in milliseconds
 	document.cookie = assign
-		+ '; expires=' + date
+		+ '; expires=' + date.toUTCString() // browsers ignore the time zone
 		+ '; path=' + location.pathname.replace(/[;,]/g, encodeURIComponent) // default path is without the trailing slash
 		+ (location.protocol == 'https:' ? '; secure' : '') // the same attributes as in the server-side cookie(), HttpOnly can't be used because this cookie is read by JavaScript
 		+ '; SameSite=lax'
 	;
+}
+
+/** Remember the result of the version check; used also by the plugin version-github
+* @param {string} version
+* @param {number} [next] Unix timestamp of an announced security release, displayed by next_release() on the next page load
+*/
+function versionCookies(version, next) {
+	// check again right at the announced time, then hourly until the version is released
+	const days = (next ? Math.min(1, Math.max(1 / 24, next / 86400 - Date.now() / 864e5)) : 1);
+	cookie('adminer_version=' + version, days);
+	cookie('adminer_next=' + (next || ''), days);
 }
 
 /** Verify current Adminer version
@@ -153,7 +164,7 @@ function verifyVersion(current) {
 	cookie('adminer_version=0', 1);
 	ajax('https://www.adminer.org/version/?current=' + current, request => {
 		const json = JSON.parse(request.responseText);
-		cookie('adminer_version=' + (json.version || current), 7); // empty if there's no newer version
+		versionCookies(json.version || current, json.next); // empty if there's no newer version
 		qs('#version').textContent = json.version;
 		qs('#version').hidden = !json.version;
 	}, '', null); // null - a failed check must not report being offline

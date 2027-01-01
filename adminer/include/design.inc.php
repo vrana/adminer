@@ -254,6 +254,20 @@ function version_iframe(): string {
 	);
 }
 
+/** Get HTML link with a countdown to an announced security release
+* @return string empty if nothing is announced
+*/
+function next_release(): string {
+	$next = (int) $_COOKIE["adminer_next"];
+	if ($next <= 0) {
+		return "";
+	}
+	$minutes = max(0, floor(($next - time()) / 60)); // the release can be late
+	$countdown = ($minutes >= 48 * 60 ? floor($minutes / 24 / 60) . " d" : ($minutes >= 60 ? floor($minutes / 60) . " h" : "$minutes min"));
+	$title = lang('Security release') . ": " . gmdate("Y-m-d H:i", $next) . " UTC";
+	return " <a href='https://www.adminer.org/#download'" . target_blank() . " id='next-release' title='$title'>⏳ $countdown</a>";
+}
+
 /** Get a CSP nonce
 * @return string Base64 value
 */
